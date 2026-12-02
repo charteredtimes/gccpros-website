@@ -118,9 +118,15 @@
 .page-hero--dark .btn--ghost:hover{background:rgba(255,255,255,.1);border-color:var(--ice)}
 .ev-top{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(26px,4vw,54px);align-items:stretch;margin-top:14px}
 .ev-top__aside{min-width:0}
-.ev-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:210px;padding:40px 28px;border:1px dashed rgba(47,93,168,.34);border-radius:20px;background:var(--bg-2)}
-.ev-soon__k{margin:0;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:var(--brand)}
-.ev-soon__p{margin:0;max-width:48ch}
+.ev-gal__hero{margin:30px 0 14px;border-radius:18px;overflow:hidden;line-height:0;background:var(--bg-2)}
+.ev-gal__hero img{display:block;width:100%;height:auto}
+.ev-gal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ev-gal li{margin:0;border-radius:14px;overflow:hidden;line-height:0;background:var(--bg-2)}
+.ev-gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.ev-gal li:hover img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.ev-gal img{transition:none}.ev-gal li:hover img{transform:none}}
+@media(max-width:760px){.ev-gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:520px){.ev-gal{grid-template-columns:minmax(0,1fr);gap:10px}}
 .ev-top .ev-cd{margin:16px 0 0;max-width:none}
 @media(max-width:900px){.ev-top{grid-template-columns:minmax(0,1fr);gap:30px}.ev-top__aside{max-width:440px}}
 /* --- a dark band for the statistics --- */
@@ -212,7 +218,7 @@
 .ev-shot{margin:34px 0 0}
 .ev-shot figcaption{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
 </style>
-<script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/gcc-summit-hyderabad-2026#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/gcc-summit-hyderabad-2026&quot;,&quot;name&quot;:&quot;Hyderabad GCC Leadership Summit, 26 November 2026&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.gccpros.com/gcc-summit-hyderabad-2026#webpage","url":"https://www.gccpros.com/gcc-summit-hyderabad-2026","name":"Hyderabad GCC Leadership Summit, 26 November 2026","inLanguage":"en-IN","dateModified":"2026-11-28","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
+<script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/gcc-summit-hyderabad-2026#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/gcc-summit-hyderabad-2026&quot;,&quot;name&quot;:&quot;Hyderabad GCC Leadership Summit, 26 November 2026&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.gccpros.com/gcc-summit-hyderabad-2026#webpage","url":"https://www.gccpros.com/gcc-summit-hyderabad-2026","name":"Hyderabad GCC Leadership Summit, 26 November 2026","inLanguage":"en-IN","dateModified":"2026-12-02","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
 </head>
 <body class="gp" data-line="events">
 <!-- gp:nav -->
@@ -304,11 +310,18 @@
     <div class="shell">
       <div class="section-head"><span class="eyebrow" data-reveal>The day itself</span>
       <h2 class="h2 h2--sm" id="ev-glimpse" data-reveal style="--d:1">Glimpses from the room.</h2>
-      <p class="lede" data-reveal style="--d:2">The summit ran on Thursday, 26 November 2026. Pictures and video from the day are being put together and will appear here shortly.</p></div>
-      <div class="ev-soon" data-reveal style="--d:3">
-        <p class="ev-soon__k">Coming soon</p>
-        <p class="ev-soon__p">Photographs and clips from the floor, the roundtable and the launch of the International Council of Capability Centres.</p>
-      </div>
+      <p class="lede" data-reveal style="--d:2">The summit ran on Thursday, 26 November 2026. A few frames from the room, the stage and the panels. Video from the day follows.</p></div>
+      <figure class="ev-gal__hero" data-reveal style="--d:3">
+        <picture><source type="image/webp" srcset="/assets/img/hyd-2026/room-800.webp 800w, /assets/img/hyd-2026/room-1600.webp 1600w" sizes="(max-width:980px) 100vw, 1060px"><img src="/assets/img/hyd-2026/room-1600.jpg" srcset="/assets/img/hyd-2026/room-800.jpg 800w, /assets/img/hyd-2026/room-1600.jpg 1600w" sizes="(max-width:980px) 100vw, 1060px" width="1600" height="900" alt="GCC leaders on stage for the group photograph at the GCCPROs Leadership Summit, Hyderabad, 26 November 2026" loading="lazy" decoding="async"></picture>
+      </figure>
+      <ul class="ev-gal" data-reveal style="--d:4">
+        <li><picture><source type="image/webp" srcset="/assets/img/hyd-2026/lamp-380.webp 380w, /assets/img/hyd-2026/lamp-760.webp 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw"><img src="/assets/img/hyd-2026/lamp-760.jpg" srcset="/assets/img/hyd-2026/lamp-380.jpg 380w, /assets/img/hyd-2026/lamp-760.jpg 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw" width="760" height="507" alt="The ceremonial lamp lit to open the GCCPROs Leadership Summit in Hyderabad" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/webp" srcset="/assets/img/hyd-2026/theme-380.webp 380w, /assets/img/hyd-2026/theme-760.webp 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw"><img src="/assets/img/hyd-2026/theme-760.jpg" srcset="/assets/img/hyd-2026/theme-380.jpg 380w, /assets/img/hyd-2026/theme-760.jpg 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw" width="760" height="507" alt="The summit stage carrying the theme Skills, Customers, Ownership, with the partner logos" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/webp" srcset="/assets/img/hyd-2026/fireside-380.webp 380w, /assets/img/hyd-2026/fireside-760.webp 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw"><img src="/assets/img/hyd-2026/fireside-760.jpg" srcset="/assets/img/hyd-2026/fireside-380.jpg 380w, /assets/img/hyd-2026/fireside-760.jpg 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw" width="760" height="507" alt="The opening fireside chat, Scaling or Sustaining, on stage at the Hyderabad summit" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/webp" srcset="/assets/img/hyd-2026/numbers-380.webp 380w, /assets/img/hyd-2026/numbers-760.webp 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw"><img src="/assets/img/hyd-2026/numbers-760.jpg" srcset="/assets/img/hyd-2026/numbers-380.jpg 380w, /assets/img/hyd-2026/numbers-760.jpg 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw" width="760" height="507" alt="A keynote on why Hyderabad, beside the figure of 548 GCCs with an office in the city" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/webp" srcset="/assets/img/hyd-2026/panel-380.webp 380w, /assets/img/hyd-2026/panel-760.webp 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw"><img src="/assets/img/hyd-2026/panel-760.jpg" srcset="/assets/img/hyd-2026/panel-380.jpg 380w, /assets/img/hyd-2026/panel-760.jpg 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw" width="760" height="507" alt="The panel on customer focus, from metrics to outcomes, at the Hyderabad summit" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/webp" srcset="/assets/img/hyd-2026/partners-380.webp 380w, /assets/img/hyd-2026/partners-760.webp 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw"><img src="/assets/img/hyd-2026/partners-760.jpg" srcset="/assets/img/hyd-2026/partners-380.jpg 380w, /assets/img/hyd-2026/partners-760.jpg 760w" sizes="(max-width:520px) 100vw, (max-width:760px) 50vw, 33vw" width="760" height="507" alt="The summit podium below the logos of the five partners of the Hyderabad edition" loading="lazy" decoding="async"></picture></li>
+      </ul>
     </div>
   </section>
 
@@ -444,7 +457,7 @@
         <p>The full events programme, the Pune 2026 recap with the Chief Minister of Maharashtra, and what leaders said afterwards.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/event">See all events</a><a class="btn btn--ghost" href="/gcc-in-hyderabad">All <span data-stat="hyderabad">548</span> GCCs in Hyderabad</a></div></div>
       </div>
-      <p class="byline ev-stamp">By the <a href="/about">GCCPROs research team</a> &middot; Updated <time data-updated datetime="2026-11-28">28 November 2026</time></p>
+      <p class="byline ev-stamp">By the <a href="/about">GCCPROs research team</a> &middot; Updated <time data-updated datetime="2026-12-02">2 December 2026</time></p>
     </div>
   </section>
 </main>
