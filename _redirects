@@ -11,30 +11,30 @@
 # here either way. Moving the host is one DNS change: point the www CNAME at the new host. MX, SPF,
 # DKIM and DMARC are untouched, so mail cannot be affected, and reverting is the same single record.
 #
-# from                     to                status
-/home                     /                 301!
-/home.html                /                 301!
-/community-leaders        /council-signup   301!
-/community-leaders.html   /council-signup   301!
-/database                 /data             301!
-/database.html            /data             301!
-/database-pro             /data             301!
-/database-pro.html        /data             301!
-/gcc-database             /data             301!
-/gcc-database.html        /data             301!
-/events                   /event            301!
-/events.html              /event            301!
-/events-media             /event            301!
-/events-media.html        /event            301!
-/insights                 /event            301!
-/insights.html            /event            301!
-/insights-events          /event            301!
-/insights-events.html     /event            301!
-/book                     /research         301!
-/book.html                /research         301!
-/thought-leadership       /research         301!
-/thought-leadership.html  /research         301!
-/jobs                     /talent           301!
-/jobs.html                /talent           301!
-/opportunities            /talent           301!
-/opportunities.html       /talent           301!
+# from                        to                status
+/home                        /                 301!
+/home.html                   /                 301!
+/database                    /data             301!
+/database.html               /data             301!
+/database-pro                /data             301!
+/database-pro.html           /data             301!
+/gcc-database                /data             301!
+/gcc-database.html           /data             301!
+/events                      /event            301!
+/events.html                 /event            301!
+/events-media                /event            301!
+/events-media.html           /event            301!
+/gcc-summit-dubai-2027       /event            301!
+/gcc-summit-dubai-2027.html  /event            301!
+/insights                    /event            301!
+/insights.html               /event            301!
+/insights-events             /event            301!
+/insights-events.html        /event            301!
+/book                        /research         301!
+/book.html                   /research         301!
+/thought-leadership          /research         301!
+/thought-leadership.html     /research         301!
+/jobs                        /talent           301!
+/jobs.html                   /talent           301!
+/opportunities               /talent           301!
+/opportunities.html          /talent           301!
