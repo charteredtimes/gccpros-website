@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GCCPROs//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gcc-summit-mumbai-2027-02-12@gccpros.com
+DTSTAMP:20261203T102205Z
+SEQUENCE:0
+DTSTART:20270212T033000Z
+DTEND:20270212T123000Z
+SUMMARY:GCC Leadership Summit, Mumbai (GCCPROs)
+LOCATION:Mumbai, Maharashtra, India
+DESCRIPTION:The next Indian edition of the GCCPROs Leadership Summit, from 9:00 AM. By invitation. Details: https://www.gccpros.com/event
+URL:https://www.gccpros.com/event
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
