@@ -361,7 +361,7 @@ function showSignInState(mode) {
         '</div>' +
         // DPDP Act 2023:express consent block. Separate from the marketing
         // consent above. Mandatory for account creation.
-        '<div style="margin-top:14px;padding:12px 14px;background:#EEF3FB;border:1px solid var(--gold-soft);border-radius:3px;">' +
+        '<div style="margin-top:14px;padding:12px 14px;background:#EFF2F7;border:1px solid var(--gold-soft);border-radius:3px;">' +
           '<label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:12px;color:var(--ink);line-height:1.45;">' +
             '<input type="checkbox" id="f-dpdp" required style="margin-top:2px;flex-shrink:0;">' +
             '<span><strong>Privacy &amp; data consent (required).</strong> I have read the <a href="/privacy" target="_blank" rel="noopener" style="color:var(--gold-deep);text-decoration:underline;">Privacy Policy</a> and consent to GCCPROs processing the personal data above to (a) verify and approve my account, (b) deliver the research portal, (c) maintain security and statutory records, as described in the policy. I understand I may withdraw this consent at any time via <em>Manage my data</em>. Storage is on Supabase (Singapore). DPDP Act 2023, Section 6.</span>' +
@@ -424,7 +424,7 @@ function showSignInState(mode) {
           '<p style="font-size:12px;max-width:440px;margin:6px auto 0;">Sign in with email and password, or with Google.</p>' +
         '</div>' +
         '<div style="max-width:380px;margin:0 auto;">' +
-          '<div style="background:#EEF3FB;border:1px solid #9DC0EE;border-radius:4px;padding:10px 12px;margin-bottom:14px;font-size:11.5px;color:#1A3A6E;line-height:1.5;">Returning after a while, or migrated from the old portal? If you are facing any login issues, use <a href="#" onclick="switchMode(\'reset\');return false;" style="color:var(--gold-deep);font-weight:700;text-decoration:underline;">Forgot password?</a> to set a new one.</div>' +
+          '<div style="background:#EFF2F7;border:1px solid #A8C6E6;border-radius:4px;padding:10px 12px;margin-bottom:14px;font-size:11.5px;color:#1A3A6E;line-height:1.5;">Returning after a while, or migrated from the old portal? If you are facing any login issues, use <a href="#" onclick="switchMode(\'reset\');return false;" style="color:var(--gold-deep);font-weight:700;text-decoration:underline;">Forgot password?</a> to set a new one.</div>' +
           googleBtn + divider + signinForm +
         '</div>' +
         '<div id="signin-err" class="modal-err" style="margin-top:10px;"></div>' +
@@ -2739,9 +2739,9 @@ window.addEventListener('load',function(){try{var qs=new URLSearchParams(locatio
     var d=await call({q:q});
     wait.remove();
     if(d.needLogin){ sys('Please sign in to use the Data Bot.'); busy=false; el('gcbot-send').disabled=false; return; }
-    if(d._neterr){ var m=sys(d._aborted?'That took too long. Your answer may already be saved.':'Network hiccup. Your answer may already be saved.'); var b=document.createElement('button'); b.textContent='Recover my last answer (no charge)'; b.style.cssText='margin-top:6px;display:block;background:#fff;border:1px solid #2F5DA8;color:#2F5DA8;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer'; b.onclick=gcbotRecover; m.appendChild(b); busy=false; el('gcbot-send').disabled=false; return; }
+    if(d._neterr){ var m=sys(d._aborted?'That took too long. Your answer may already be saved.':'Network hiccup. Your answer may already be saved.'); var b=document.createElement('button'); b.textContent='Recover my last answer (no charge)'; b.style.cssText='margin-top:6px;display:block;background:#fff;border:1px solid #27477D;color:#27477D;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer'; b.onclick=gcbotRecover; m.appendChild(b); busy=false; el('gcbot-send').disabled=false; return; }
     if(d._http===401||d.error==='auth'){ sys(d.answer||'Please sign in again to use the Data Bot.'); busy=false; el('gcbot-send').disabled=false; return; }
-    if(d.insufficient){ var mm=add('gcb-a',esc(d.answer||'You need 100 credits to ask.')); try{ var bb=document.createElement('button'); bb.textContent='Buy credits'; bb.style.cssText='margin-top:6px;display:block;background:#2F5DA8;border:none;color:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer'; bb.onclick=function(){ if(typeof openBuyCredits==='function') openBuyCredits(); }; mm.appendChild(bb); }catch(e){} busy=false; el('gcbot-send').disabled=false; return; }
+    if(d.insufficient){ var mm=add('gcb-a',esc(d.answer||'You need 100 credits to ask.')); try{ var bb=document.createElement('button'); bb.textContent='Buy credits'; bb.style.cssText='margin-top:6px;display:block;background:#27477D;border:none;color:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer'; bb.onclick=function(){ if(typeof openBuyCredits==='function') openBuyCredits(); }; mm.appendChild(bb); }catch(e){} busy=false; el('gcbot-send').disabled=false; return; }
     add('gcb-a',esc(d.answer||'No answer.'));
     lastQid=d.queryId||null; setMore(!!d.hasMore && !!lastQid);
     if(d.charged) refreshBal();

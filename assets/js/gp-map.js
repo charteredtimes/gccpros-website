@@ -6,7 +6,7 @@
   var root = document.querySelector('[data-gccmap]');
   if (!root) return;
 
-  var RAMP = ['#DCE8F8', '#B9D2F2', '#9DC0EE', '#7CA3DC', '#5C8BCE', '#3C6CB8', '#2F5DA8', '#1E4478', '#0F2A55'];
+  var RAMP = ['#DCE8F8', '#BBD2E9', '#A8C6E6', '#7CA3DC', '#5C8BCE', '#3C6CB8', '#27477D', '#243F6C', '#16294A'];
   var CITY_PAGE = { 'Bengaluru': 'bengaluru', 'Pune': 'pune', 'Hyderabad': 'hyderabad', 'Mumbai': 'mumbai', 'Chennai': 'chennai' };
   var NCR = ['Gurugram', 'Noida', 'New Delhi', 'Greater Noida', 'Manesar', 'Faridabad', 'Ghaziabad'];
   /* Label text and side (r = right, l = left, b = below, t = above), placed by hand so neighbours never collide. */

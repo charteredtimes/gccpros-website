@@ -313,7 +313,7 @@
           var txt = h.label, tw = ctx.measureText(txt).width, lx = p[0] + r + 8, ly = p[1];
           ctx.globalAlpha = Math.min(1, (p[2] - 0.25) * 3);
           ctx.fillStyle = 'rgba(255,255,255,0.92)'; roundRect(lx - 6, ly - 11, tw + 12, 22, 11); ctx.fill();
-          ctx.strokeStyle = 'rgba(11,23,51,0.10)'; ctx.stroke();
+          ctx.strokeStyle = 'rgba(11,21,38,0.10)'; ctx.stroke();
           ctx.fillStyle = '#0B1733'; ctx.fillText(txt, lx, ly + 0.5); ctx.globalAlpha = 1;
         }
       });

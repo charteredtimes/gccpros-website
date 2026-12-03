@@ -660,8 +660,8 @@ a.globe-chip:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 </footer>
 <!-- /gp:footer -->
 
-<script src="/assets/js/gp.js?v=ac276d09" defer></script>
-<script src="/assets/js/gp-map.js?v=99949d9a" defer></script>
+<script src="/assets/js/gp.js?v=acf38250" defer></script>
+<script src="/assets/js/gp-map.js?v=f6ef030a" defer></script>
 <script>
 (function(){
   var f=document.getElementById('subForm'); if(!f) return;
@@ -757,7 +757,7 @@ a.globe-chip:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
     });
   });
   /* SociableKIT's free widget doesn't cache avatars: swap broken avatars for a badge, hide other broken images. */
-  var FB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23EEF3FB'/%3E%3Ctext x='24' y='32' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%232F5DA8' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E";
+  var FB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23EFF2F7'/%3E%3Ctext x='24' y='32' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%2327477D' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E";
   function handle(img){
     if (img.dataset.skfb) return; img.dataset.skfb = '1';
     function bad(){ var w = img.getBoundingClientRect().width || img.width || 0; if (w && w <= 90) img.src = FB; else img.style.display = 'none'; }

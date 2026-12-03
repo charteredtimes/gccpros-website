@@ -13,8 +13,8 @@
     { k: 'vintage', t: 'Established' },
     { k: 'city', t: 'City' }
   ];
-  var RAMP = ['#0F2A55', '#163566', '#1E4478', '#2F5DA8', '#3C6CB8', '#4A7BC4', '#5C8BCE', '#7CA3DC', '#9DC0EE', '#B9D2F2'];
-  var TEAL = '#15807A';
+  var RAMP = ['#16294A', '#152B50', '#243F6C', '#27477D', '#3C6CB8', '#4A7BC4', '#5C8BCE', '#7CA3DC', '#A8C6E6', '#BBD2E9'];
+  var TEAL = '#2E6F66';
 
   var state = { dim: 'industry', scope: 'India', table: false };
   var D = null;
@@ -86,7 +86,7 @@
       var recent = r[0] >= 2020;
       return '<rect class="atlas__yb" x="' + (x + bw * 0.14).toFixed(1) + '" y="' + y.toFixed(1) +
         '" width="' + (bw * 0.72).toFixed(1) + '" height="' + bh.toFixed(1) +
-        '" rx="2" fill="' + (recent ? TEAL : '#2F5DA8') + '" style="--i:' + i + ';--bh:' + bh.toFixed(1) + ';--by:' + y.toFixed(1) + '">' +
+        '" rx="2" fill="' + (recent ? TEAL : '#27477D') + '" style="--i:' + i + ';--bh:' + bh.toFixed(1) + ';--by:' + y.toFixed(1) + '">' +
         '<title>' + r[0] + ': ' + fmt(r[1]) + ' GCCs established</title></rect>';
     }).join('');
     var ticks = [1985, 1995, 2005, 2015, 2026].map(function (yr) {

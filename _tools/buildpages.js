@@ -6,7 +6,7 @@ const D = JSON.parse(fs.readFileSync(S + 'assets/data/gcc-atlas.json', 'utf8'));
 const SITE = 'https://www.gccpros.com';
 // cache-bust the map script by content, since sync.js only stamps gp.js/gp.css
 const MAPV = require('crypto').createHash('md5').update(fs.readFileSync(S + 'assets/js/gp-map.js')).digest('hex').slice(0, 8);
-const RAMP = ['#0F2A55', '#163566', '#1E4478', '#2F5DA8', '#3C6CB8', '#4A7BC4', '#5C8BCE', '#7CA3DC', '#9DC0EE', '#B9D2F2'];
+const RAMP = ['#16294A', '#152B50', '#243F6C', '#27477D', '#3C6CB8', '#4A7BC4', '#5C8BCE', '#7CA3DC', '#A8C6E6', '#BBD2E9'];
 
 const fmt = n => n.toLocaleString('en-IN');
 const pc = (n, d) => Math.round(n / d * 1000) / 10;
