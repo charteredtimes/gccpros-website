@@ -316,16 +316,30 @@ function cityPage(slug, C) {
   const size = T('size', C.scope), vin = T('vintage', C.scope);
   /* The year and a completeness claim, because the three sites outranking these pages carry
      both and these did not. "List" is gone on purpose: the page is a profile and the list it
-     used to promise lives in the database, one click further on. */
+     used to promise lives in the database, one click further on.
+
+     "Companies" is here because that is what people type. Search Console, 3 months to 6 Dec
+     2026: "gcc companies in hyderabad" 988 impressions against "gccs in hyderabad" 286, and the
+     same shape in every other city. The title said "GCCs in Hyderabad", so the dominant query's
+     own word was missing from it and Google had nothing to embolden. These pages rank around
+     6 to 8 and convert at 1.2 to 2.5 per cent against the 3 to 4 the position should give, so
+     the gap is the snippet, not the ranking. It does not reintroduce the "list" promise: naming
+     the thing the page profiles is not promising a list of all of them. */
   const yr = (D.meta.as_of.match(/\d{4}/) || [])[0] || '';
-  const title = `GCCs in ${C.name} ${yr}: All ${fmt(n)} Verified Centres | GCCPROs`;
+  const title = `GCC Companies in ${C.name} ${yr}: All ${fmt(n)} Verified | GCCPROs`;
   /* every clause below is a heading on the page, so the result does not oversell it */
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
     'August', 'September', 'October', 'November', 'December'];
   // as_of is ISO (2026-10-31); fall back to stripping a leading day if it is ever long form
   const iso = D.meta.as_of.match(/^(\d{4})-(\d{2})/);
   const monthYear = iso ? MONTHS[+iso[2] - 1] + ' ' + iso[1] : D.meta.as_of.replace(/^\d+\s+/, '');
-  const desc = `All ${fmt(n)} verified GCCs in ${C.name}, updated ${monthYear}: which industries run them, what work they do, how mature they are and when they arrived.`;
+  /* The old description listed the fields the page holds and never mentioned the one thing a
+     "gcc companies in <city>" searcher wants, which is company names. The page has carried a
+     "The N largest GCCs in <city>" table all along, so leading with it is both the strongest
+     reason to click and already true. The count is deliberately not stated: that table is
+     rows.length, which is smaller than 30 in the smaller cities, and a description promising
+     30 names where the page shows 12 would be worse than the vague one it replaces. */
+  const desc = `All ${fmt(n)} GCC companies in ${C.name}, verified and updated ${monthYear}. The largest named by headcount, the industries behind them and what they do.`;
 
   const body = `      <span class="eyebrow eyebrow--pill" data-reveal>GCC city profile &middot; ${esc(C.state)}</span>
       <h1 class="display split-words">GCCs in <em>${esc(C.name)}.</em></h1>
