@@ -1,0 +1,51 @@
+# Tell the answer engines whenever a page changes, not only when the nightly figures job runs.
+#
+# refresh-figures.yml pings IndexNow, but only on its own commits, so every hand-published
+# change went out silently. Two did in December 2026: the Dubai retirement and the Mumbai date
+# move, both live for days while Bing still served the old text. That matters more than its own
+# traffic, because Bing's index grounds ChatGPT search and Copilot, so whatever is stale there
+# is what an answer engine tells people about this business.
+name: IndexNow on push
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    # The nightly pings for its own commits already. Skipping bot pushes keeps one change to one
+    # submission, so the quota is spent on real editorial moves.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # GitHub Pages serves the old bytes for a minute or so after the push. Pinging before the
+      # deploy lands invites the crawler to re-read exactly the content being replaced, which is
+      # worse than not pinging at all.
+      - name: Wait for Pages to publish
+        run: sleep 150
+
+      - name: Submit the changed pages
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "No usable previous commit (new branch or force push); comparing against the parent."
+            BEFORE="${{ github.sha }}^"
+          fi
+          git diff --name-only "$BEFORE" "${{ github.sha }}" \
+            | node _tools/indexnow-changed.js --stdin
