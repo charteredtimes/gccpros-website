@@ -1,35 +1,35 @@
 {
   "meta": {
     "source": "GCCPROs verified GCC database",
-    "as_of": "2026-12-08",
-    "total_india": 2554,
-    "total_global": 4850,
+    "as_of": "2026-12-10",
+    "total_india": 2565,
+    "total_global": 4870,
     "multi_city": 884,
     "countries": 44,
     "ncr_sum": 540,
     "method": "A company that runs centres in more than one city counts once in the national and global totals, and appears in the count for each of those cities. So the city figures add up to more than the national total, and no company is counted twice within one city."
   },
   "scopes": ["India","Bengaluru","Pune","Hyderabad","Delhi NCR","Mumbai","Chennai"],
-  "scope_totals": {"India":2554,"Bengaluru":1387,"Pune":560,"Hyderabad":548,"Delhi NCR":482,"Mumbai":367,"Chennai":371},
+  "scope_totals": {"India":2565,"Bengaluru":1394,"Pune":562,"Hyderabad":553,"Delhi NCR":482,"Mumbai":367,"Chennai":371},
   "scope_note": {
     "Delhi NCR": "Gurugram, Noida, New Delhi, Greater Noida, Manesar and Faridabad together: 482 GCCs. Adding up the city figures gives 540, because some GCCs have offices in more than one of these cities."
   },
   "cities": [
-    ["Bengaluru",1387], ["Pune",560], ["Hyderabad",548], ["Chennai",371], ["Mumbai",367], ["Gurugram",320], ["Noida",135], ["New Delhi",63], ["Coimbatore",51], ["Navi Mumbai",41], ["Kolkata",39], ["Ahmedabad",35], ["Vadodara",27], ["Kochi",22], ["Thiruvananthapuram",20], ["Gandhinagar",12], ["Mohali",12], ["Thane",11], ["Greater Noida",10], ["Chandigarh",9], ["Indore",8], ["Jaipur",8], ["Manesar",7], ["Visakhapatnam",7], ["Nagpur",6], ["Mysuru",5], ["Bhubaneswar",4], ["Madurai",4], ["Mangaluru",4], ["Faridabad",3], ["Hosur",3], ["Aurangabad",2], ["Bhiwadi",2], ["Bhopal",2], ["Goa",2], ["Nashik",2], ["Surat",2]
+    ["Bengaluru",1394], ["Pune",562], ["Hyderabad",553], ["Chennai",371], ["Mumbai",367], ["Gurugram",320], ["Noida",135], ["New Delhi",63], ["Coimbatore",51], ["Navi Mumbai",41], ["Kolkata",39], ["Ahmedabad",35], ["Vadodara",27], ["Kochi",22], ["Thiruvananthapuram",20], ["Gandhinagar",12], ["Mohali",12], ["Thane",11], ["Greater Noida",10], ["Chandigarh",9], ["Indore",8], ["Jaipur",8], ["Manesar",7], ["Visakhapatnam",7], ["Nagpur",6], ["Mysuru",5], ["Bhubaneswar",4], ["Madurai",4], ["Mangaluru",4], ["Faridabad",3], ["Hosur",3], ["Aurangabad",2], ["Bhiwadi",2], ["Bhopal",2], ["Goa",2], ["Nashik",2], ["Surat",2]
   ],
   "cities_single": 20,
   "cities_one": ["Belagavi","Chengalpattu","Dehradun","Hubballi","Kalyani","Kolhapur","Kozhikode","Lalru","Lucknow","Neemrana","Panaji","Puducherry","Rajkot","Ranipet","Rohtak","Salem","Shimoga","Silvassa","Tumakuru","Vijayawada"],
   "by_country": [
-    ["India",2554], ["Philippines",344], ["Poland",298], ["Mexico",229], ["Romania",136], ["Czech Republic",116], ["Portugal",116], ["Hungary",111], ["Brazil",86], ["Vietnam",79], ["United Kingdom",78], ["Malaysia",72], ["Costa Rica",61], ["Egypt",60], ["Slovakia",60], ["South Africa",57], ["Ireland",46], ["Bulgaria",38], ["Colombia",36], ["Germany",32], ["Singapore",32], ["Lithuania",23], ["Chile",22], ["Canada",20], ["Australia",18], ["Latvia",18], ["Sri Lanka",15], ["United Arab Emirates",14], ["Estonia",13], ["Kenya",12], ["Taiwan",10], ["Netherlands",9], ["Thailand",8], ["Morocco",7], ["Argentina",5], ["Austria",3], ["Spain",3], ["Belgium",2], ["Uruguay",2], ["Greece",1], ["Italy",1], ["Serbia",1], ["Switzerland",1], ["Ukraine",1]
+    ["India",2565], ["Philippines",344], ["Poland",298], ["Mexico",229], ["Romania",137], ["Czech Republic",116], ["Portugal",116], ["Hungary",112], ["Brazil",86], ["Vietnam",80], ["United Kingdom",78], ["Malaysia",74], ["Costa Rica",61], ["Egypt",60], ["Slovakia",60], ["South Africa",57], ["Ireland",47], ["Bulgaria",38], ["Colombia",36], ["Germany",33], ["Singapore",32], ["Lithuania",23], ["Chile",22], ["Canada",20], ["Australia",18], ["Latvia",18], ["Sri Lanka",16], ["United Arab Emirates",15], ["Estonia",13], ["Kenya",12], ["Taiwan",10], ["Netherlands",9], ["Thailand",8], ["Morocco",7], ["Argentina",5], ["Austria",3], ["Spain",3], ["Belgium",2], ["Uruguay",2], ["Greece",1], ["Italy",1], ["Serbia",1], ["Switzerland",1], ["Ukraine",1]
   ],
   "dims": {
     "industry": {
       "label": "Industry",
       "note": "Each GCC is classified into exactly one industry, so these add up to the total.",
-      "India": [["Technology: SaaS & Software",396],["BFSI: Banking, FinTech & Capital Markets",313],["Industrial, Engineering & Manufacturing",186],["Technology: Semiconductors & Hardware",163],["Technology: Data, Analytics & AI",146],["Retail, Consumer & FMCG",142],["Automotive & Auto Components",128],["Professional Services & Consulting",119],["Healthcare & MedTech",114],["Technology: Cybersecurity",99],["Pharma & Life Sciences",98],["BFSI: Insurance",91],["Technology: Cloud, Infrastructure & DevTools",81],["Energy, Power & Oil & Gas",80],["Chemicals, Materials & Mining",72],["Logistics & Supply Chain",68],["Media, Advertising & Gaming",63],["Telecom & Networks",60],["Aerospace, Defense & Aviation",57],["Construction & Real Estate",34],["Education & EdTech",23],["Travel, Hospitality & Leisure",21]],
-      "Bengaluru": [["Technology: SaaS & Software",244],["BFSI: Banking, FinTech & Capital Markets",154],["Technology: Semiconductors & Hardware",117],["Technology: Data, Analytics & AI",88],["Retail, Consumer & FMCG",82],["Industrial, Engineering & Manufacturing",73],["Technology: Cybersecurity",71],["Automotive & Auto Components",69],["Healthcare & MedTech",65],["Professional Services & Consulting",63],["Pharma & Life Sciences",55],["Technology: Cloud, Infrastructure & DevTools",55],["BFSI: Insurance",39],["Telecom & Networks",39],["Aerospace, Defense & Aviation",37],["Energy, Power & Oil & Gas",34],["Media, Advertising & Gaming",33],["Logistics & Supply Chain",21],["Chemicals, Materials & Mining",15],["Construction & Real Estate",13],["Education & EdTech",10],["Travel, Hospitality & Leisure",10]],
-      "Pune": [["Technology: SaaS & Software",74],["Industrial, Engineering & Manufacturing",65],["BFSI: Banking, FinTech & Capital Markets",60],["Automotive & Auto Components",57],["Technology: Semiconductors & Hardware",32],["Professional Services & Consulting",30],["Technology: Data, Analytics & AI",26],["Energy, Power & Oil & Gas",25],["Technology: Cybersecurity",25],["Chemicals, Materials & Mining",23],["BFSI: Insurance",21],["Healthcare & MedTech",18],["Pharma & Life Sciences",17],["Technology: Cloud, Infrastructure & DevTools",17],["Logistics & Supply Chain",15],["Retail, Consumer & FMCG",15],["Construction & Real Estate",11],["Telecom & Networks",11],["Media, Advertising & Gaming",8],["Aerospace, Defense & Aviation",6],["Travel, Hospitality & Leisure",3],["Education & EdTech",1]],
-      "Hyderabad": [["Technology: SaaS & Software",94],["BFSI: Banking, FinTech & Capital Markets",79],["Pharma & Life Sciences",45],["Technology: Semiconductors & Hardware",40],["Professional Services & Consulting",33],["Technology: Data, Analytics & AI",33],["Industrial, Engineering & Manufacturing",23],["Retail, Consumer & FMCG",23],["Healthcare & MedTech",21],["BFSI: Insurance",20],["Technology: Cloud, Infrastructure & DevTools",17],["Automotive & Auto Components",16],["Logistics & Supply Chain",15],["Technology: Cybersecurity",15],["Aerospace, Defense & Aviation",14],["Chemicals, Materials & Mining",13],["Telecom & Networks",12],["Construction & Real Estate",11],["Media, Advertising & Gaming",10],["Energy, Power & Oil & Gas",8],["Travel, Hospitality & Leisure",5],["Education & EdTech",1]],
+      "India": [["Technology: SaaS & Software",397],["BFSI: Banking, FinTech & Capital Markets",315],["Industrial, Engineering & Manufacturing",187],["Technology: Semiconductors & Hardware",165],["Technology: Data, Analytics & AI",147],["Retail, Consumer & FMCG",143],["Automotive & Auto Components",128],["Professional Services & Consulting",119],["Healthcare & MedTech",114],["Pharma & Life Sciences",99],["Technology: Cybersecurity",99],["BFSI: Insurance",91],["Technology: Cloud, Infrastructure & DevTools",81],["Energy, Power & Oil & Gas",80],["Chemicals, Materials & Mining",72],["Logistics & Supply Chain",68],["Media, Advertising & Gaming",63],["Telecom & Networks",60],["Aerospace, Defense & Aviation",58],["Construction & Real Estate",35],["Education & EdTech",23],["Travel, Hospitality & Leisure",21]],
+      "Bengaluru": [["Technology: SaaS & Software",244],["BFSI: Banking, FinTech & Capital Markets",155],["Technology: Semiconductors & Hardware",118],["Technology: Data, Analytics & AI",88],["Retail, Consumer & FMCG",84],["Industrial, Engineering & Manufacturing",73],["Technology: Cybersecurity",71],["Automotive & Auto Components",69],["Healthcare & MedTech",65],["Professional Services & Consulting",64],["Pharma & Life Sciences",55],["Technology: Cloud, Infrastructure & DevTools",55],["BFSI: Insurance",39],["Telecom & Networks",39],["Aerospace, Defense & Aviation",38],["Energy, Power & Oil & Gas",34],["Media, Advertising & Gaming",33],["Logistics & Supply Chain",21],["Chemicals, Materials & Mining",15],["Construction & Real Estate",14],["Education & EdTech",10],["Travel, Hospitality & Leisure",10]],
+      "Pune": [["Technology: SaaS & Software",74],["Industrial, Engineering & Manufacturing",66],["BFSI: Banking, FinTech & Capital Markets",60],["Automotive & Auto Components",57],["Technology: Semiconductors & Hardware",33],["Professional Services & Consulting",30],["Technology: Data, Analytics & AI",26],["Energy, Power & Oil & Gas",25],["Technology: Cybersecurity",25],["Chemicals, Materials & Mining",23],["BFSI: Insurance",21],["Healthcare & MedTech",18],["Pharma & Life Sciences",17],["Technology: Cloud, Infrastructure & DevTools",17],["Logistics & Supply Chain",15],["Retail, Consumer & FMCG",15],["Construction & Real Estate",11],["Telecom & Networks",11],["Media, Advertising & Gaming",8],["Aerospace, Defense & Aviation",6],["Travel, Hospitality & Leisure",3],["Education & EdTech",1]],
+      "Hyderabad": [["Technology: SaaS & Software",95],["BFSI: Banking, FinTech & Capital Markets",80],["Pharma & Life Sciences",45],["Technology: Semiconductors & Hardware",40],["Technology: Data, Analytics & AI",34],["Professional Services & Consulting",33],["Retail, Consumer & FMCG",24],["Industrial, Engineering & Manufacturing",23],["Healthcare & MedTech",21],["BFSI: Insurance",20],["Technology: Cloud, Infrastructure & DevTools",17],["Automotive & Auto Components",16],["Logistics & Supply Chain",16],["Technology: Cybersecurity",15],["Aerospace, Defense & Aviation",14],["Chemicals, Materials & Mining",13],["Telecom & Networks",12],["Construction & Real Estate",11],["Media, Advertising & Gaming",10],["Energy, Power & Oil & Gas",8],["Travel, Hospitality & Leisure",5],["Education & EdTech",1]],
       "Delhi NCR": [["BFSI: Banking, FinTech & Capital Markets",62],["Technology: SaaS & Software",57],["Professional Services & Consulting",47],["Technology: Data, Analytics & AI",32],["Technology: Semiconductors & Hardware",31],["Industrial, Engineering & Manufacturing",27],["Retail, Consumer & FMCG",23],["Automotive & Auto Components",22],["BFSI: Insurance",20],["Healthcare & MedTech",20],["Telecom & Networks",19],["Technology: Cloud, Infrastructure & DevTools",17],["Construction & Real Estate",15],["Energy, Power & Oil & Gas",15],["Aerospace, Defense & Aviation",13],["Media, Advertising & Gaming",13],["Travel, Hospitality & Leisure",12],["Education & EdTech",10],["Chemicals, Materials & Mining",9],["Pharma & Life Sciences",8],["Logistics & Supply Chain",5],["Technology: Cybersecurity",5]],
       "Mumbai": [["BFSI: Banking, FinTech & Capital Markets",98],["Professional Services & Consulting",37],["Technology: SaaS & Software",37],["BFSI: Insurance",21],["Energy, Power & Oil & Gas",19],["Technology: Data, Analytics & AI",19],["Logistics & Supply Chain",17],["Media, Advertising & Gaming",15],["Pharma & Life Sciences",15],["Industrial, Engineering & Manufacturing",13],["Technology: Cloud, Infrastructure & DevTools",13],["Retail, Consumer & FMCG",11],["Technology: Semiconductors & Hardware",11],["Chemicals, Materials & Mining",9],["Construction & Real Estate",8],["Healthcare & MedTech",8],["Technology: Cybersecurity",6],["Telecom & Networks",4],["Travel, Hospitality & Leisure",3],["Aerospace, Defense & Aviation",2],["Education & EdTech",1]],
       "Chennai": [["BFSI: Banking, FinTech & Capital Markets",56],["Industrial, Engineering & Manufacturing",47],["Technology: SaaS & Software",40],["Automotive & Auto Components",29],["Energy, Power & Oil & Gas",26],["Technology: Data, Analytics & AI",20],["Logistics & Supply Chain",19],["Professional Services & Consulting",19],["Technology: Semiconductors & Hardware",15],["Healthcare & MedTech",14],["Retail, Consumer & FMCG",11],["BFSI: Insurance",10],["Technology: Cloud, Infrastructure & DevTools",10],["Telecom & Networks",10],["Chemicals, Materials & Mining",9],["Pharma & Life Sciences",9],["Construction & Real Estate",7],["Technology: Cybersecurity",7],["Education & EdTech",6],["Media, Advertising & Gaming",3],["Aerospace, Defense & Aviation",2],["Travel, Hospitality & Leisure",2]]
@@ -38,10 +38,10 @@
       "label": "Generation (maturity)",
       "note": "GCCPROs maturity model. Gen 1 runs support and back-office work; Gen 2 owns delivery for a function; Gen 3 owns products, engineering or a global process end to end; Gen 4 holds global P&L or decision rights.",
       "order": ["Gen 1","Gen 2","Gen 3","Gen 4","Not disclosed"],
-      "India": [["Gen 1",471],["Gen 2",691],["Gen 3",691],["Gen 4",324],["Not disclosed",377]],
-      "Bengaluru": [["Gen 1",245],["Gen 2",378],["Gen 3",374],["Gen 4",224],["Not disclosed",166]],
-      "Pune": [["Gen 1",78],["Gen 2",122],["Gen 3",189],["Gen 4",106],["Not disclosed",65]],
-      "Hyderabad": [["Gen 1",103],["Gen 2",128],["Gen 3",152],["Gen 4",104],["Not disclosed",61]],
+      "India": [["Gen 1",471],["Gen 2",691],["Gen 3",691],["Gen 4",324],["Not disclosed",388]],
+      "Bengaluru": [["Gen 1",245],["Gen 2",379],["Gen 3",374],["Gen 4",224],["Not disclosed",172]],
+      "Pune": [["Gen 1",78],["Gen 2",122],["Gen 3",189],["Gen 4",106],["Not disclosed",67]],
+      "Hyderabad": [["Gen 1",103],["Gen 2",128],["Gen 3",154],["Gen 4",104],["Not disclosed",64]],
       "Delhi NCR": [["Gen 1",58],["Gen 2",121],["Gen 3",158],["Gen 4",94],["Not disclosed",51]],
       "Mumbai": [["Gen 1",46],["Gen 2",91],["Gen 3",124],["Gen 4",72],["Not disclosed",34]],
       "Chennai": [["Gen 1",49],["Gen 2",75],["Gen 3",122],["Gen 4",89],["Not disclosed",36]]
@@ -51,9 +51,9 @@
       "note": "Most GCCs run several functions, so a centre appears under every domain it operates. These deliberately add up to more than the total.",
       "multi": true,
       "India": [["Technology",1907],["Engineering & R&D",1861],["Data, Analytics & AI",1036],["Operations & Business Excellence",605],["Finance & Accounting",561],["Product Management",538],["Customer Operations",388],["Risk & Compliance",253],["Cybersecurity",248],["HR Shared Services",232],["Manufacturing Technology",232],["Supply Chain",185],["Clinical & Medical",87],["Procurement",83],["Sales & Marketing Operations",63],["Legal",42]],
-      "Bengaluru": [["Technology",1092],["Engineering & R&D",1077],["Data, Analytics & AI",636],["Product Management",347],["Operations & Business Excellence",296],["Finance & Accounting",285],["Customer Operations",224],["Cybersecurity",175],["Risk & Compliance",138],["HR Shared Services",123],["Manufacturing Technology",116],["Supply Chain",96],["Clinical & Medical",50],["Sales & Marketing Operations",40],["Procurement",36],["Legal",22]],
+      "Bengaluru": [["Technology",1093],["Engineering & R&D",1077],["Data, Analytics & AI",636],["Product Management",347],["Operations & Business Excellence",297],["Finance & Accounting",286],["Customer Operations",224],["Cybersecurity",175],["Risk & Compliance",139],["HR Shared Services",123],["Manufacturing Technology",116],["Supply Chain",96],["Clinical & Medical",49],["Sales & Marketing Operations",40],["Procurement",36],["Legal",22]],
       "Pune": [["Technology",425],["Engineering & R&D",424],["Data, Analytics & AI",231],["Finance & Accounting",147],["Operations & Business Excellence",131],["Product Management",115],["Customer Operations",92],["Manufacturing Technology",74],["HR Shared Services",65],["Cybersecurity",62],["Risk & Compliance",57],["Supply Chain",45],["Procurement",22],["Legal",15],["Clinical & Medical",12],["Sales & Marketing Operations",10]],
-      "Hyderabad": [["Technology",430],["Engineering & R&D",388],["Data, Analytics & AI",280],["Finance & Accounting",141],["Operations & Business Excellence",130],["Product Management",124],["Customer Operations",96],["Risk & Compliance",78],["Cybersecurity",68],["HR Shared Services",63],["Supply Chain",39],["Clinical & Medical",34],["Manufacturing Technology",34],["Procurement",17],["Legal",15],["Sales & Marketing Operations",9]],
+      "Hyderabad": [["Technology",431],["Engineering & R&D",388],["Data, Analytics & AI",282],["Finance & Accounting",142],["Operations & Business Excellence",132],["Product Management",124],["Customer Operations",96],["Risk & Compliance",78],["Cybersecurity",68],["HR Shared Services",65],["Supply Chain",40],["Manufacturing Technology",35],["Clinical & Medical",34],["Procurement",17],["Legal",15],["Sales & Marketing Operations",9]],
       "Delhi NCR": [["Technology",388],["Engineering & R&D",321],["Data, Analytics & AI",224],["Operations & Business Excellence",164],["Finance & Accounting",126],["Product Management",109],["Customer Operations",94],["Risk & Compliance",63],["HR Shared Services",57],["Cybersecurity",41],["Manufacturing Technology",33],["Supply Chain",27],["Procurement",19],["Sales & Marketing Operations",16],["Legal",13],["Clinical & Medical",11]],
       "Mumbai": [["Technology",278],["Engineering & R&D",198],["Data, Analytics & AI",184],["Operations & Business Excellence",159],["Finance & Accounting",152],["Risk & Compliance",93],["Customer Operations",63],["Product Management",55],["HR Shared Services",53],["Cybersecurity",30],["Supply Chain",28],["Manufacturing Technology",15],["Procurement",13],["Clinical & Medical",11],["Sales & Marketing Operations",11],["Legal",10]],
       "Chennai": [["Technology",284],["Engineering & R&D",275],["Data, Analytics & AI",152],["Operations & Business Excellence",118],["Finance & Accounting",102],["Customer Operations",65],["Product Management",65],["Manufacturing Technology",51],["Risk & Compliance",46],["HR Shared Services",38],["Supply Chain",33],["Cybersecurity",25],["Clinical & Medical",15],["Procurement",14],["Sales & Marketing Operations",10],["Legal",6]]
@@ -61,632 +61,369 @@
     "size": {
       "label": "Headcount",
       "order": ["1-100","101-500","501-1000","1001-5000","5000+","Not disclosed"],
-      "India": [["1-100",504],["101-500",978],["501-1000",377],["1001-5000",458],["5000+",113],["Not disclosed",124]],
-      "Bengaluru": [["1-100",247],["101-500",497],["501-1000",202],["1001-5000",297],["5000+",93],["Not disclosed",51]],
-      "Pune": [["1-100",79],["101-500",180],["501-1000",75],["1001-5000",156],["5000+",48],["Not disclosed",22]],
-      "Hyderabad": [["1-100",58],["101-500",176],["501-1000",86],["1001-5000",144],["5000+",62],["Not disclosed",22]],
-      "Delhi NCR": [["1-100",67],["101-500",141],["501-1000",66],["1001-5000",145],["5000+",49],["Not disclosed",14]],
-      "Mumbai": [["1-100",47],["101-500",120],["501-1000",51],["1001-5000",97],["5000+",39],["Not disclosed",13]],
-      "Chennai": [["1-100",41],["101-500",108],["501-1000",52],["1001-5000",106],["5000+",54],["Not disclosed",10]]
+      "India": [["1-100",502],["101-500",973],["501-1000",393],["1001-5000",450],["5000+",122],["Not disclosed",125]],
+      "Bengaluru": [["1-100",248],["101-500",492],["501-1000",214],["1001-5000",290],["5000+",99],["Not disclosed",51]],
+      "Pune": [["1-100",78],["101-500",176],["501-1000",77],["1001-5000",158],["5000+",50],["Not disclosed",23]],
+      "Hyderabad": [["1-100",62],["101-500",169],["501-1000",94],["1001-5000",139],["5000+",65],["Not disclosed",24]],
+      "Delhi NCR": [["1-100",67],["101-500",141],["501-1000",69],["1001-5000",141],["5000+",52],["Not disclosed",12]],
+      "Mumbai": [["1-100",45],["101-500",119],["501-1000",55],["1001-5000",96],["5000+",41],["Not disclosed",11]],
+      "Chennai": [["1-100",40],["101-500",110],["501-1000",54],["1001-5000",100],["5000+",57],["Not disclosed",10]]
     },
     "vintage": {
       "label": "Year established",
       "order": ["Before 2000","2000-2009","2010-2014","2015-2019","2020-2022","2023-2026","Not disclosed"],
-      "India": [["Before 2000",228],["2000-2009",560],["2010-2014",328],["2015-2019",534],["2020-2022",368],["2023-2026",476],["Not disclosed",60]],
-      "Bengaluru": [["Before 2000",133],["2000-2009",305],["2010-2014",176],["2015-2019",312],["2020-2022",220],["2023-2026",214],["Not disclosed",27]],
-      "Pune": [["Before 2000",75],["2000-2009",155],["2010-2014",83],["2015-2019",115],["2020-2022",44],["2023-2026",81],["Not disclosed",7]],
-      "Hyderabad": [["Before 2000",53],["2000-2009",121],["2010-2014",64],["2015-2019",107],["2020-2022",70],["2023-2026",120],["Not disclosed",13]],
+      "India": [["Before 2000",228],["2000-2009",559],["2010-2014",328],["2015-2019",534],["2020-2022",369],["2023-2026",487],["Not disclosed",60]],
+      "Bengaluru": [["Before 2000",133],["2000-2009",305],["2010-2014",177],["2015-2019",312],["2020-2022",221],["2023-2026",219],["Not disclosed",27]],
+      "Pune": [["Before 2000",75],["2000-2009",155],["2010-2014",83],["2015-2019",115],["2020-2022",44],["2023-2026",83],["Not disclosed",7]],
+      "Hyderabad": [["Before 2000",54],["2000-2009",122],["2010-2014",64],["2015-2019",107],["2020-2022",70],["2023-2026",123],["Not disclosed",13]],
       "Delhi NCR": [["Before 2000",75],["2000-2009",154],["2010-2014",75],["2015-2019",78],["2020-2022",51],["2023-2026",42],["Not disclosed",7]],
       "Mumbai": [["Before 2000",61],["2000-2009",115],["2010-2014",50],["2015-2019",71],["2020-2022",28],["2023-2026",33],["Not disclosed",9]],
       "Chennai": [["Before 2000",68],["2000-2009",111],["2010-2014",51],["2015-2019",68],["2020-2022",35],["2023-2026",34],["Not disclosed",4]]
     }
   },
-  "by_year": [[1985,3],[1986,2],[1987,4],[1988,1],[1989,4],[1990,5],[1991,7],[1992,4],[1993,10],[1994,16],[1995,26],[1996,41],[1997,34],[1998,29],[1999,27],[2000,41],[2001,41],[2002,31],[2003,41],[2004,67],[2005,67],[2006,72],[2007,72],[2008,65],[2009,63],[2010,56],[2011,65],[2012,74],[2013,63],[2014,70],[2015,98],[2016,86],[2017,104],[2018,118],[2019,128],[2020,110],[2021,130],[2022,128],[2023,127],[2024,119],[2025,150],[2026,80]],
+  "by_year": [[1985,3],[1986,2],[1987,4],[1988,1],[1989,4],[1990,5],[1991,7],[1992,4],[1993,10],[1994,16],[1995,26],[1996,41],[1997,34],[1998,29],[1999,27],[2000,40],[2001,41],[2002,31],[2003,41],[2004,67],[2005,67],[2006,72],[2007,72],[2008,65],[2009,63],[2010,56],[2011,65],[2012,74],[2013,63],[2014,70],[2015,98],[2016,86],[2017,104],[2018,118],[2019,128],[2020,111],[2021,130],[2022,128],[2023,127],[2024,119],[2025,150],[2026,91]],
   "top_companies": {
     "Goa": [
-      ["Visteon","Visteon Corporation","Automotive & Auto Components","1001-5000"]
+      ["Visteon","Visteon Corporation","Automotive & Auto Components"]
     ],
     "Pune": [
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software","5000+"],
-      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["UBS (formerly Credit Suisse)","UBS Group AG","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["SAP Labs India","SAP SE","Technology: SaaS & Software","5000+"],
-      ["Deutsche Bank India GCC","Deutsche Bank AG","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Maersk (A.P. Moller-Maersk)","A.P. Moller-Maersk A/S","Logistics & Supply Chain","5000+"],
-      ["ADP PRIVATE LIMITED","Automatic Data Processing, Inc.","Professional Services & Consulting","5000+"],
-      ["Arthur J. Gallagher Center of Excellence","Arthur J. Gallagher & Co.","BFSI: Insurance","5000+"],
-      ["NielsenIQ India (NIQ)","Nielsen Consumer LLC (NielsenIQ)","Technology: Data, Analytics & AI","5000+"],
-      ["Fujitsu India GCC","Fujitsu Limited","Professional Services & Consulting","5000+"],
-      ["Google","Alphabet Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["NVIDIA","NVIDIA Corporation","Technology: Semiconductors & Hardware","5000+"],
-      ["VMware (Broadcom)","Broadcom Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["Honeywell Technology Solutions","Honeywell International Inc","Industrial, Engineering & Manufacturing","5000+"],
-      ["Allstate India Pvt Ltd","Allstate Corporation","BFSI: Insurance","5000+"],
-      ["Northern Trust","Northern Trust Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Schneider Electric India GCC","Schneider Electric SE","Energy, Power & Oil & Gas","5000+"],
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["BNY Mellon International Operations India","The Bank of New York Mellon Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Fiserv India","Fiserv, Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["MetLife Global Operations Support Center","MetLife Inc","BFSI: Insurance","5000+"],
-      ["Continental AG (Technical Center India)","Continental AG","Automotive & Auto Components","5000+"]
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets"],
+      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software"],
+      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["UBS (formerly Credit Suisse)","UBS Group AG","BFSI: Banking, FinTech & Capital Markets"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"],
+      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["American Express India","American Express Company","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Hosur": [
-      ["Alstom India (Engineering Centre)","Alstom SA","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["Tenneco India","Tenneco Inc (Apollo Global Management)","Automotive & Auto Components","1001-5000"]
+      ["Alstom India (Engineering Centre)","Alstom SA","Industrial, Engineering & Manufacturing"],
+      ["Tenneco India","Tenneco Inc (Apollo Global Management)","Automotive & Auto Components"]
     ],
     "Kochi": [
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["KPMG Global Delivery Center Private Limited","KPMG International","Professional Services & Consulting","1001-5000"],
-      ["BDO RISE Private Limited","BDO USA / BDO Global","Professional Services & Consulting","1001-5000"],
-      ["Mantle Solutions Private Limited","LuLu Group International","Retail, Consumer & FMCG","1001-5000"],
-      ["Good Methods Software Solutions Private Limited (CareStack India)","Good Methods Global Inc. (CareStack)","Healthcare & MedTech","1001-5000"],
-      ["DSV","DSV A/S","Logistics & Supply Chain","1001-5000"],
-      ["Zellis HR India","Zellis Group Ltd (Apax Partners)","Technology: SaaS & Software","501-1000"],
-      ["Buck Capability Centre Private Limited","Arthur J. Gallagher & Co.","BFSI: Insurance","501-1000"],
-      ["NOV India (National Oilwell Varco)","NOV Inc.","Energy, Power & Oil & Gas","101-500"],
-      ["FCI GBS India (Amphenol GBS)","Amphenol Corporation","Technology: Semiconductors & Hardware","101-500"],
-      ["Acabes International","Arab Bank plc","BFSI: Banking, FinTech & Capital Markets","101-500"],
-      ["Burndy Technology and Global Business Services India","Hubbell Incorporated","Industrial, Engineering & Manufacturing","1-100"],
-      ["Fragomen Immigration Services India Private Limited","Fragomen, Del Rey, Bernsen & Loewy LLP","Professional Services & Consulting","1001-5000"]
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"],
+      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting"],
+      ["KPMG Global Delivery Center Private Limited","KPMG International","Professional Services & Consulting"],
+      ["BDO RISE Private Limited","BDO USA / BDO Global","Professional Services & Consulting"],
+      ["Mantle Solutions Private Limited","LuLu Group International","Retail, Consumer & FMCG"],
+      ["Good Methods Software Solutions Private Limited (CareStack India)","Good Methods Global Inc. (CareStack)","Healthcare & MedTech"],
+      ["DSV","DSV A/S","Logistics & Supply Chain"],
+      ["Zellis HR India","Zellis Group Ltd (Apax Partners)","Technology: SaaS & Software"],
+      ["Buck Capability Centre Private Limited","Arthur J. Gallagher & Co.","BFSI: Insurance"],
+      ["Acabes International","Arab Bank plc","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Noida": [
-      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech","5000+"],
-      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["Microsoft India Development Center","Microsoft Corporation","Technology: SaaS & Software","5000+"],
-      ["Qualcomm India","Qualcomm Incorporated","Technology: Semiconductors & Hardware","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["R1 RCM Global Private Limited","R1 RCM Inc.","Healthcare & MedTech","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Fujitsu India GCC","Fujitsu Limited","Professional Services & Consulting","5000+"],
-      ["Samsung R&D Institute India, Bengaluru (SRIB) / Samsung R&D Institute India, Delhi (SRIN)","Samsung Electronics Co., Ltd.","Technology: Semiconductors & Hardware","5000+"],
-      ["Adobe India (incl. Adobe Commerce / Magento)","Adobe Inc.","Technology: SaaS & Software","5000+"],
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Fiserv India","Fiserv, Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["MetLife Global Operations Support Center","MetLife Inc","BFSI: Insurance","5000+"],
-      ["WSP India","WSP Global Inc.","Professional Services & Consulting","5000+"],
-      ["Synopsys India","Synopsys Inc","Technology: Semiconductors & Hardware","5000+"],
-      ["GE India (JFWTC / GE Aerospace / GE Vernova)","GE Vernova / GE Aerospace","Aerospace, Defense & Aviation","1001-5000"],
-      ["WTW (Willis Towers Watson)","Willis Towers Watson Public Limited Company","BFSI: Insurance","1001-5000"],
-      ["Siemens Energy India","Siemens Energy AG","Energy, Power & Oil & Gas","1001-5000"],
-      ["Technip Energies N.V.","Technip Energies N.V.","Energy, Power & Oil & Gas","1001-5000"],
-      ["Cadence Design Systems India","Cadence Design Systems, Inc.","Technology: Semiconductors & Hardware","1001-5000"],
-      ["Huron Consulting Group India","Huron Consulting Group Inc.","Healthcare & MedTech","1001-5000"],
-      ["AtkinsRealis Global Technology Centre (GTC)","AtkinsRealis Group Inc.","Construction & Real Estate","1001-5000"],
-      ["UKG India","UKG Inc (Ultimate Kronos Group)","Technology: SaaS & Software","1001-5000"],
-      ["Clarivate Analytics India","Clarivate plc","Pharma & Life Sciences","1001-5000"],
-      ["Hewlett Packard Enterprise (HPE)","Hewlett Packard Enterprise Company","Technology: Cloud, Infrastructure & DevTools","1001-5000"],
-      ["Rockwell Automation India","Rockwell Automation Inc","Technology: Semiconductors & Hardware","1001-5000"],
-      ["NXP Semiconductors India","NXP Semiconductors NV","Technology: Semiconductors & Hardware","1001-5000"],
-      ["Lumen Technologies India","Lumen Technologies Inc.","Telecom & Networks","1001-5000"]
+      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets"],
+      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech"],
+      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["Microsoft India Development Center","Microsoft Corporation","Technology: SaaS & Software"],
+      ["Qualcomm India","Qualcomm Incorporated","Technology: Semiconductors & Hardware"],
+      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting"],
+      ["R1 RCM Global Private Limited","R1 RCM Inc.","Healthcare & MedTech"],
+      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI"],
+      ["Fujitsu India GCC","Fujitsu Limited","Professional Services & Consulting"]
     ],
     "Surat": [
-      ["HotelKey India Technology Centre","HotelKey, Inc. (Plano, Texas)","Technology: SaaS & Software","101-500"]
+      ["HotelKey India Technology Centre","HotelKey, Inc. (Plano, Texas)","Technology: SaaS & Software"]
     ],
     "Thane": [
-      ["Evonik India","Evonik Industries AG","Chemicals, Materials & Mining","101-500"],
-      ["LANXESS India","LANXESS AG","Chemicals, Materials & Mining","501-1000"],
-      ["SS&C Technologies India","SS&C Technologies Holdings Inc","BFSI: Banking, FinTech & Capital Markets","5000+"]
+      ["LANXESS India","LANXESS AG","Chemicals, Materials & Mining"],
+      ["Evonik India","Evonik Industries AG","Chemicals, Materials & Mining"],
+      ["SS&C Technologies India","SS&C Technologies Holdings Inc","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Bhopal": [
-      ["Andritz Hydro Private Limited","ANDRITZ AG","Energy, Power & Oil & Gas","501-1000"],
-      ["CoreCard Software India","CoreCard Corporation (wholly acquired by Euronet Worldwide Inc.; merger ANNOUNCED Jul 30, 2025; CLOSED Oct 30, 2025 ~$260M)","BFSI: Banking, FinTech & Capital Markets","501-1000"]
+      ["Andritz Hydro Private Limited","ANDRITZ AG","Energy, Power & Oil & Gas"],
+      ["CoreCard Software India","CoreCard Corporation (wholly acquired by Euronet Worldwide Inc.; merger ANNOUNCED Jul 30, 2025; CLOSED Oct 30, 2025 ~$260M)","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Indore": [
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["AVL India","AVL List GmbH","Automotive & Auto Components","501-1000"],
-      ["Stewart Title India","Stewart Information Services Corp","BFSI: Insurance","101-500"],
-      ["Vena Solutions India","Vena Solutions, Inc.","Technology: SaaS & Software","1-100"],
-      ["Rakuten","Rakuten Group, Inc.","Technology: SaaS & Software","1001-5000"]
+      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI"],
+      ["Rakuten","Rakuten Group, Inc.","Technology: SaaS & Software"],
+      ["AVL India","AVL List GmbH","Automotive & Auto Components"],
+      ["Stewart Title India","Stewart Information Services Corp","BFSI: Insurance"],
+      ["Vena Solutions India","Vena Solutions, Inc.","Technology: SaaS & Software"]
     ],
     "Jaipur": [
-      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software","5000+"],
-      ["Deutsche Bank India GCC","Deutsche Bank AG","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["MetLife Global Operations Support Center","MetLife Inc","BFSI: Insurance","5000+"],
-      ["Huron Consulting Group India","Huron Consulting Group Inc.","Healthcare & MedTech","1001-5000"],
-      ["FEV India","FEV Group GmbH","Automotive & Auto Components","501-1000"]
+      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software"],
+      ["Deutsche Bank India GCC","Deutsche Bank AG","BFSI: Banking, FinTech & Capital Markets"],
+      ["MetLife Global Operations Support Center","MetLife Inc","BFSI: Insurance"],
+      ["Huron Consulting Group India","Huron Consulting Group Inc.","Healthcare & MedTech"],
+      ["FEV India","FEV Group GmbH","Automotive & Auto Components"]
     ],
     "Mohali": [
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Cotiviti India","Cotiviti Inc.","BFSI: Insurance","5000+"],
-      ["Parexel India","Parexel International","Pharma & Life Sciences","1001-5000"],
-      ["Bunge India Business Services Center","Bunge Global SA","Retail, Consumer & FMCG","501-1000"],
-      ["Edifecs Technologies Private Limited","Edifecs, Inc.","Healthcare & MedTech","501-1000"],
-      ["Maropost India","Maropost Inc.","Technology: SaaS & Software","101-500"],
-      ["Congruex Global India","Congruex LLC","Telecom & Networks","501-1000"],
-      ["Zscaler","Zscaler, Inc.","Technology: Cybersecurity","1001-5000"]
+      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets"],
+      ["Parexel India","Parexel International","Pharma & Life Sciences"],
+      ["Cotiviti India","Cotiviti Inc.","BFSI: Insurance"],
+      ["Bunge India Business Services Center","Bunge Global SA","Retail, Consumer & FMCG"],
+      ["Edifecs Technologies Private Limited","Edifecs, Inc.","Healthcare & MedTech"],
+      ["Maropost India","Maropost Inc.","Technology: SaaS & Software"],
+      ["Congruex Global India","Congruex LLC","Telecom & Networks"],
+      ["Zscaler","Zscaler, Inc.","Technology: Cybersecurity"]
     ],
     "Mumbai": [
-      ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["UBS (formerly Credit Suisse)","UBS Group AG","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["SAP Labs India","SAP SE","Technology: SaaS & Software","5000+"],
-      ["Deutsche Bank India GCC","Deutsche Bank AG","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["LSEG India","London Stock Exchange Group plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["BNP Paribas India Solutions Pvt Ltd","BNP Paribas S.A.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Maersk (A.P. Moller-Maersk)","A.P. Moller-Maersk A/S","Logistics & Supply Chain","5000+"],
-      ["Morgan Stanley Advantage Services","Morgan Stanley","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["ADP PRIVATE LIMITED","Automatic Data Processing, Inc.","Professional Services & Consulting","5000+"],
-      ["Arthur J. Gallagher Center of Excellence","Arthur J. Gallagher & Co.","BFSI: Insurance","5000+"],
-      ["WPP plc","WPP plc","Media, Advertising & Gaming","5000+"],
-      ["NielsenIQ India (NIQ)","Nielsen Consumer LLC (NielsenIQ)","Technology: Data, Analytics & AI","5000+"],
-      ["Google","Alphabet Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["Novartis","Novartis AG","Pharma & Life Sciences","5000+"],
-      ["Adobe India (incl. Adobe Commerce / Magento)","Adobe Inc.","Technology: SaaS & Software","5000+"],
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["WSP India","WSP Global Inc.","Professional Services & Consulting","5000+"],
-      ["Synopsys India","Synopsys Inc","Technology: Semiconductors & Hardware","5000+"],
-      ["Worley India","Worley Limited","Energy, Power & Oil & Gas","5000+"],
-      ["FactSet","FactSet Research Systems Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Broadridge Financial Solutions (India) Private Limited","Broadridge Financial Solutions, Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"]
+      ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets"],
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["UBS (formerly Credit Suisse)","UBS Group AG","BFSI: Banking, FinTech & Capital Markets"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"],
+      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["American Express India","American Express Company","BFSI: Banking, FinTech & Capital Markets"],
+      ["SAP Labs India","SAP SE","Technology: SaaS & Software"]
     ],
     "Mysuru": [
-      ["ArisGlobal Software Private Limited","ArisGlobal LLC (Nordic Capital)","Pharma & Life Sciences","1001-5000"],
-      ["Meritor India (Cummins)","Cummins Inc. (Meritor acquired 2022)","Automotive & Auto Components","1001-5000"]
+      ["ArisGlobal Software Private Limited","ArisGlobal LLC (Nordic Capital)","Pharma & Life Sciences"],
+      ["Meritor India (Cummins)","Cummins Inc. (Meritor acquired 2022)","Automotive & Auto Components"]
     ],
     "Nagpur": [
-      ["T-Systems India","T-Systems International GmbH","Professional Services & Consulting","1001-5000"],
-      ["Zinnia India","Zinnia (Zinnia Corporate Holdings, formerly SE2, Eldridge Industries)","BFSI: Insurance","1001-5000"],
-      ["HotelKey India Technology Centre","HotelKey, Inc. (Plano, Texas)","Technology: SaaS & Software","101-500"],
-      ["C&R Software India","C&R Software (Jonas Software / Constellation Software Inc.)","Technology: SaaS & Software","101-500"],
-      ["Corpay India GCC","Corpay Inc. (formerly FLEETCOR)","BFSI: Banking, FinTech & Capital Markets","101-500"]
+      ["T-Systems India","T-Systems International GmbH","Professional Services & Consulting"],
+      ["Zinnia India","Zinnia (Zinnia Corporate Holdings, formerly SE2, Eldridge Industries)","BFSI: Insurance"],
+      ["HotelKey India Technology Centre","HotelKey, Inc. (Plano, Texas)","Technology: SaaS & Software"],
+      ["Corpay India GCC","Corpay Inc. (formerly FLEETCOR)","BFSI: Banking, FinTech & Capital Markets"],
+      ["C&R Software India","C&R Software (Jonas Software / Constellation Software Inc.)","Technology: SaaS & Software"]
     ],
     "Nashik": [
-      ["Epiroc India","Epiroc AB","Industrial, Engineering & Manufacturing","1001-5000"]
+      ["Epiroc India","Epiroc AB","Industrial, Engineering & Manufacturing"]
     ],
     "Chennai": [
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech","5000+"],
-      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software","5000+"],
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["NatWest Group India","NatWest Group plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Qualcomm India","Qualcomm Incorporated","Technology: Semiconductors & Hardware","5000+"],
-      ["R1 RCM Global Private Limited","R1 RCM Inc.","Healthcare & MedTech","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Shell Business Operations India","Shell plc","Energy, Power & Oil & Gas","5000+"],
-      ["BNP Paribas India Solutions Pvt Ltd","BNP Paribas S.A.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Maersk (A.P. Moller-Maersk)","A.P. Moller-Maersk A/S","Logistics & Supply Chain","5000+"],
-      ["ADP PRIVATE LIMITED","Automatic Data Processing, Inc.","Professional Services & Consulting","5000+"],
-      ["Ford Motor Company","Ford Motor Company","Automotive & Auto Components","5000+"],
-      ["Société Générale GSC India","Société Générale S.A.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["WPP plc","WPP plc","Media, Advertising & Gaming","5000+"],
-      ["NielsenIQ India (NIQ)","Nielsen Consumer LLC (NielsenIQ)","Technology: Data, Analytics & AI","5000+"],
-      ["Fujitsu India GCC","Fujitsu Limited","Professional Services & Consulting","5000+"],
-      ["VMware (Broadcom)","Broadcom Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["Walmart Global Tech India","Walmart Inc","Retail, Consumer & FMCG","5000+"],
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Applied Materials India (Engineering & R&D Center)","Applied Materials, Inc.","Technology: Semiconductors & Hardware","5000+"],
-      ["BNY Mellon International Operations India","The Bank of New York Mellon Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Boeing India Engineering & Technology Center (BIETC)","The Boeing Company","Aerospace, Defense & Aviation","5000+"],
-      ["Fiserv India","Fiserv, Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Omnicom Global Solutions India (Annalect)","Omnicom Group","Technology: Data, Analytics & AI","5000+"]
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets"],
+      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech"],
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"],
+      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Ericsson India Global Services Private Limited","Telefonaktiebolaget LM Ericsson","Telecom & Networks"]
     ],
     "Kolkata": [
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Worley India","Worley Limited","Energy, Power & Oil & Gas","5000+"],
-      ["KPMG Global Delivery Center Private Limited","KPMG International","Professional Services & Consulting","1001-5000"],
-      ["Hewlett Packard Enterprise (HPE)","Hewlett Packard Enterprise Company","Technology: Cloud, Infrastructure & DevTools","1001-5000"],
-      ["Orange Business India","Orange S.A.","Professional Services & Consulting","1001-5000"],
-      ["Colliers India GCC","Colliers International Group Inc.","Construction & Real Estate","1001-5000"],
-      ["Visteon","Visteon Corporation","Automotive & Auto Components","1001-5000"],
-      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["Deloitte Shared Services India LLP","Deloitte Touche Tohmatsu Limited","Professional Services & Consulting","1001-5000"],
-      ["GlobalFoundries","GlobalFoundries Inc.","Technology: Semiconductors & Hardware","1001-5000"],
-      ["Keysight Technologies","Keysight Technologies Inc","Technology: Semiconductors & Hardware","1001-5000"],
-      ["DSV","DSV A/S","Logistics & Supply Chain","1001-5000"],
-      ["FCM Travel Solutions","Flight Centre Travel Group Limited","Travel, Hospitality & Leisure","1001-5000"],
-      ["Bentley Systems India Private Limited","Bentley Systems, Incorporated","Industrial, Engineering & Manufacturing","501-1000"],
-      ["Danieli India Limited","Danieli & C. Officine Meccaniche S.p.A.","Industrial, Engineering & Manufacturing","501-1000"],
-      ["Hyland India","Hyland Software","Technology: SaaS & Software","501-1000"],
-      ["Clinisys","Clinisys, Inc.","Healthcare & MedTech","101-500"],
-      ["Mode Analytics India (ThoughtSpot)","ThoughtSpot Inc.","Technology: Data, Analytics & AI","101-500"],
-      ["Nomura Research Institute Financial Technologies India Private Limited (NRI FT India)","Nomura Research Institute, Ltd.","BFSI: Banking, FinTech & Capital Markets","101-500"],
-      ["Lexmark International (India) Private Limited","Lexmark International (Xerox Holdings Corporation)","Technology: SaaS & Software","101-500"],
-      ["Indorama Ventures","Indorama Ventures Public Company Limited","Chemicals, Materials & Mining","101-500"],
-      ["MOL Information Technology India","Mitsui O.S.K. Lines, Ltd. (MOL)","Logistics & Supply Chain","101-500"],
-      ["Nomura Research Institute Consulting and Solutions India","Nomura Research Institute Ltd (NRI)","Professional Services & Consulting","101-500"],
-      ["Jacobs India","Jacobs Solutions Inc.","Professional Services & Consulting","1001-5000"],
-      ["Motorola Solutions India","Motorola Solutions Inc.","Technology: SaaS & Software","1001-5000"]
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting"],
+      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI"],
+      ["Worley India","Worley Limited","Energy, Power & Oil & Gas"],
+      ["KPMG Global Delivery Center Private Limited","KPMG International","Professional Services & Consulting"],
+      ["Jacobs India","Jacobs Solutions Inc.","Professional Services & Consulting"],
+      ["Hewlett Packard Enterprise (HPE)","Hewlett Packard Enterprise Company","Technology: Cloud, Infrastructure & DevTools"],
+      ["Colliers India GCC","Colliers International Group Inc.","Construction & Real Estate"],
+      ["Orange Business India","Orange S.A.","Professional Services & Consulting"],
+      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing"]
     ],
     "Madurai": [
-      ["Honeywell Technology Solutions","Honeywell International Inc","Industrial, Engineering & Manufacturing","5000+"],
-      ["Solartis","Solartis, LLC","BFSI: Insurance","501-1000"],
-      ["WEX India Technology Center (incl. WEX India commercial)","WEX Inc.","BFSI: Banking, FinTech & Capital Markets","101-500"]
+      ["Honeywell Technology Solutions","Honeywell International Inc","Industrial, Engineering & Manufacturing"],
+      ["Solartis","Solartis, LLC","BFSI: Insurance"],
+      ["WEX India Technology Center (incl. WEX India commercial)","WEX Inc.","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Manesar": [
-      ["Agilent Technologies India","Agilent Technologies Inc.","Healthcare & MedTech","1001-5000"],
-      ["Keysight Technologies","Keysight Technologies Inc","Technology: Semiconductors & Hardware","1001-5000"],
-      ["Toyoda Gosei Technical Center India","Toyoda Gosei Co., Ltd.","Automotive & Auto Components","1-100"],
-      ["Atotech Development Center Private Limited","MKS Instruments, Inc.","Technology: Semiconductors & Hardware","101-500"]
+      ["Agilent Technologies India","Agilent Technologies Inc.","Healthcare & MedTech"],
+      ["Keysight Technologies","Keysight Technologies Inc","Technology: Semiconductors & Hardware"],
+      ["Toyoda Gosei Technical Center India","Toyoda Gosei Co., Ltd.","Automotive & Auto Components"],
+      ["Atotech Development Center Private Limited","MKS Instruments, Inc.","Technology: Semiconductors & Hardware"]
     ],
     "Shimoga": [
-      ["Arthur J. Gallagher Center of Excellence","Arthur J. Gallagher & Co.","BFSI: Insurance","5000+"]
+      ["Arthur J. Gallagher Center of Excellence","Arthur J. Gallagher & Co.","BFSI: Insurance"]
     ],
     "Dehradun": [
-      ["Hughes Systique Corporation","Hughes Network Systems LLC (EchoStar)","Telecom & Networks","501-1000"]
+      ["Hughes Systique Corporation","Hughes Network Systems LLC (EchoStar)","Telecom & Networks"]
     ],
     "Gurugram": [
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech","5000+"],
-      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software","5000+"],
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["NatWest Group India","NatWest Group plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["R1 RCM Global Private Limited","R1 RCM Inc.","Healthcare & MedTech","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Carelon Global Solutions India (Elevance Health)","Elevance Health Inc.","BFSI: Insurance","5000+"],
-      ["SAP Labs India","SAP SE","Technology: SaaS & Software","5000+"],
-      ["ADP PRIVATE LIMITED","Automatic Data Processing, Inc.","Professional Services & Consulting","5000+"],
-      ["WPP plc","WPP plc","Media, Advertising & Gaming","5000+"],
-      ["Google","Alphabet Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["NVIDIA","NVIDIA Corporation","Technology: Semiconductors & Hardware","5000+"],
-      ["Honeywell Technology Solutions","Honeywell International Inc","Industrial, Engineering & Manufacturing","5000+"],
-      ["Schneider Electric India GCC","Schneider Electric SE","Energy, Power & Oil & Gas","5000+"],
-      ["Walmart Global Tech India","Walmart Inc","Retail, Consumer & FMCG","5000+"],
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Fiserv India","Fiserv, Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Omnicom Global Solutions India (Annalect)","Omnicom Group","Technology: Data, Analytics & AI","5000+"],
-      ["Continental AG (Technical Center India)","Continental AG","Automotive & Auto Components","5000+"],
-      ["Cisco India Engineering (incl. Cisco Systems India)","Cisco Systems","Telecom & Networks","1001-5000"],
-      ["Collins Aerospace","RTX Corporation","Aerospace, Defense & Aviation","1001-5000"],
-      ["Guidehouse","Guidehouse LLP (Veritas Capital)","Professional Services & Consulting","1001-5000"],
-      ["NAB India (Global Innovation Centre)","National Australia Bank Limited","BFSI: Banking, FinTech & Capital Markets","1001-5000"]
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets"],
+      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech"],
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"],
+      ["Ericsson India Global Services Private Limited","Telefonaktiebolaget LM Ericsson","Telecom & Networks"],
+      ["American Express India","American Express Company","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Hubballi": [
-      ["Hitachi Construction Machinery Development Center India","Hitachi Construction Machinery Co., Ltd. (TSE: 6305)","Construction & Real Estate","101-500"]
+      ["Hitachi Construction Machinery Development Center India","Hitachi Construction Machinery Co., Ltd. (TSE: 6305)","Construction & Real Estate"]
     ],
     "Kolhapur": [
-      ["Arthur J. Gallagher Center of Excellence","Arthur J. Gallagher & Co.","BFSI: Insurance","5000+"]
+      ["Arthur J. Gallagher Center of Excellence","Arthur J. Gallagher & Co.","BFSI: Insurance"]
     ],
     "Neemrana": [
-      ["Daikin","Daikin Industries, Ltd.","Industrial, Engineering & Manufacturing","1001-5000"]
+      ["Daikin","Daikin Industries, Ltd.","Industrial, Engineering & Manufacturing"]
     ],
     "Silvassa": [
-      ["Celanese Corporation","Celanese Corporation","Chemicals, Materials & Mining","101-500"]
+      ["Celanese Corporation","Celanese Corporation","Chemicals, Materials & Mining"]
     ],
     "Tumakuru": [
-      ["MANN+HUMMEL Global Technology & Innovation Center India","Mann+Hummel Group","Automotive & Auto Components","1001-5000"]
+      ["MANN+HUMMEL Global Technology & Innovation Center India","Mann+Hummel Group","Automotive & Auto Components"]
     ],
     "Vadodara": [
-      ["NielsenIQ India (NIQ)","Nielsen Consumer LLC (NielsenIQ)","Technology: Data, Analytics & AI","5000+"],
-      ["Worley India","Worley Limited","Energy, Power & Oil & Gas","5000+"],
-      ["Infor India","Infor (Koch Industries)","Technology: SaaS & Software","1001-5000"],
-      ["Alstom India (Engineering Centre)","Alstom SA","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["Wolters Kluwer India Innovation Hub","Wolters Kluwer N.V.","Technology: SaaS & Software","1001-5000"],
-      ["Magnit Global India","Magnit (formerly PRO Unlimited)","Technology: SaaS & Software","1001-5000"],
-      ["Hitachi Energy (Hitachi Group)","Hitachi Ltd.","Energy, Power & Oil & Gas","1001-5000"],
-      ["Infineon Technologies","Infineon Technologies AG","Technology: Semiconductors & Hardware","1001-5000"],
-      ["Air Products India GCC","Air Products and Chemicals, Inc.","Energy, Power & Oil & Gas","1001-5000"],
-      ["Numerator India Private Limited","Numerator (Kantar/Vista heritage, HQ Chicago)","Technology: Data, Analytics & AI","1001-5000"],
-      ["Linde India Engineering Centre","Linde plc","Chemicals, Materials & Mining","1001-5000"],
-      ["Bechtel India","Bechtel Corporation","Construction & Real Estate","1001-5000"],
-      ["Kent Global Engineering Centre India","Kent plc","Energy, Power & Oil & Gas","501-1000"],
-      ["Veradigm India","Veradigm Inc. (formerly Allscripts)","Healthcare & MedTech","501-1000"],
-      ["Civica India (Civica offshore development centre)","Civica Group Limited (Blackstone)","Technology: SaaS & Software","501-1000"],
-      ["MRI Software India","MRI Software LLC (GI Partners)","Technology: SaaS & Software","501-1000"],
-      ["ITT India","ITT Inc.","Industrial, Engineering & Manufacturing","101-500"],
-      ["Metso India","Metso Corporation","Chemicals, Materials & Mining","1-100"],
-      ["Altera Digital Health","Harris Computer Systems / Constellation Software Inc.","Healthcare & MedTech",null],
-      ["Lucy Electric Technology & Services Centre","Lucy Group Ltd","Energy, Power & Oil & Gas",null],
-      ["Mastercard India Technology Hub","Mastercard Incorporated","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Qlik","QlikTech International AB (Thoma Bravo)","Technology: Data, Analytics & AI","101-500"]
+      ["NielsenIQ India (NIQ)","Nielsen Consumer LLC (NielsenIQ)","Technology: Data, Analytics & AI"],
+      ["Worley India","Worley Limited","Energy, Power & Oil & Gas"],
+      ["Mastercard India Technology Hub","Mastercard Incorporated","BFSI: Banking, FinTech & Capital Markets"],
+      ["Infor India","Infor (Koch Industries)","Technology: SaaS & Software"],
+      ["Alstom India (Engineering Centre)","Alstom SA","Industrial, Engineering & Manufacturing"],
+      ["Wolters Kluwer India Innovation Hub","Wolters Kluwer N.V.","Technology: SaaS & Software"],
+      ["Infineon Technologies","Infineon Technologies AG","Technology: Semiconductors & Hardware"],
+      ["Magnit Global India","Magnit (formerly PRO Unlimited)","Technology: SaaS & Software"],
+      ["Hitachi Energy (Hitachi Group)","Hitachi Ltd.","Energy, Power & Oil & Gas"],
+      ["Air Products India GCC","Air Products and Chemicals, Inc.","Energy, Power & Oil & Gas"]
     ],
     "Ahmedabad": [
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["BDO RISE Private Limited","BDO USA / BDO Global","Professional Services & Consulting","1001-5000"],
-      ["Cimpress India","Cimpress plc","Technology: SaaS & Software","1001-5000"],
-      ["Infineon Technologies","Infineon Technologies AG","Technology: Semiconductors & Hardware","1001-5000"],
-      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["Deloitte Shared Services India LLP","Deloitte Touche Tohmatsu Limited","Professional Services & Consulting","1001-5000"],
-      ["Mott MacDonald India","Mott MacDonald Group Limited","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["Sophos India","Sophos Limited (Thoma Bravo)","Technology: Cybersecurity","1001-5000"],
-      ["Tetra Pak India","Tetra Laval International S.A.","Retail, Consumer & FMCG","1001-5000"],
-      ["EisnerAmper (India) Consultants Private Limited","Eisner Advisory Group LLC (EisnerAmper)","Professional Services & Consulting","1001-5000"],
-      ["Citrin Cooperman India LLP","Citrin Cooperman & Company LLP","Professional Services & Consulting","501-1000"],
-      ["Vertafore","Vertafore Inc. (Roper Technologies)","BFSI: Insurance","501-1000"],
-      ["Wipfli India","Wipfli LLP","Professional Services & Consulting","501-1000"],
-      ["OneAdvanced India Product Engineering Centre","Advanced Computer Software Group Limited","Technology: SaaS & Software","501-1000"],
-      ["Meditab Software","Meditab Software, Inc.","Healthcare & MedTech","101-500"],
-      ["Armanino India LLP","Armanino LLP (Armanino Advisory)","Professional Services & Consulting","101-500"],
-      ["SiFive India","SiFive Inc.","Technology: Semiconductors & Hardware","101-500"],
-      ["Asite Solutions","Asite (Asite Solutions Ltd, UK)","Construction & Real Estate","101-500"],
-      ["eClinicalWorks India","eClinicalWorks LLC","Healthcare & MedTech","1001-5000"],
-      ["Jacobs India","Jacobs Solutions Inc.","Professional Services & Consulting","1001-5000"]
+      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI"],
+      ["Jacobs India","Jacobs Solutions Inc.","Professional Services & Consulting"],
+      ["BDO RISE Private Limited","BDO USA / BDO Global","Professional Services & Consulting"],
+      ["Infineon Technologies","Infineon Technologies AG","Technology: Semiconductors & Hardware"],
+      ["Cimpress India","Cimpress plc","Technology: SaaS & Software"],
+      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing"],
+      ["Deloitte Shared Services India LLP","Deloitte Touche Tohmatsu Limited","Professional Services & Consulting"],
+      ["Mott MacDonald India","Mott MacDonald Group Limited","Industrial, Engineering & Manufacturing"],
+      ["Sophos India","Sophos Limited (Thoma Bravo)","Technology: Cybersecurity"],
+      ["Tetra Pak India","Tetra Laval International S.A.","Retail, Consumer & FMCG"]
     ],
     "Bengaluru": [
-      ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Wells Fargo","Wells Fargo & Company","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech","5000+"],
-      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software","5000+"],
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["NatWest Group India","NatWest Group plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Microsoft India Development Center","Microsoft Corporation","Technology: SaaS & Software","5000+"],
-      ["Qualcomm India","Qualcomm Incorporated","Technology: Semiconductors & Hardware","5000+"],
-      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["R1 RCM Global Private Limited","R1 RCM Inc.","Healthcare & MedTech","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Carelon Global Solutions India (Elevance Health)","Elevance Health Inc.","BFSI: Insurance","5000+"],
-      ["SAP Labs India","SAP SE","Technology: SaaS & Software","5000+"],
-      ["Deutsche Bank India GCC","Deutsche Bank AG","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["LSEG India","London Stock Exchange Group plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Shell Business Operations India","Shell plc","Energy, Power & Oil & Gas","5000+"],
-      ["BNP Paribas India Solutions Pvt Ltd","BNP Paribas S.A.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["PricewaterhouseCoopers Service Delivery Center (Bangalore) Private Limited","PwC (PricewaterhouseCoopers International Limited)","Professional Services & Consulting","5000+"],
-      ["Maersk (A.P. Moller-Maersk)","A.P. Moller-Maersk A/S","Logistics & Supply Chain","5000+"],
-      ["Morgan Stanley Advantage Services","Morgan Stanley","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["ADP PRIVATE LIMITED","Automatic Data Processing, Inc.","Professional Services & Consulting","5000+"],
-      ["Arthur J. Gallagher Center of Excellence","Arthur J. Gallagher & Co.","BFSI: Insurance","5000+"],
-      ["Ford Motor Company","Ford Motor Company","Automotive & Auto Components","5000+"]
+      ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets"],
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["Wells Fargo","Wells Fargo & Company","BFSI: Banking, FinTech & Capital Markets"],
+      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech"],
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software"],
+      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"]
     ],
     "Delhi NCR": [
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech","5000+"],
-      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software","5000+"],
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["NatWest Group India","NatWest Group plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Microsoft India Development Center","Microsoft Corporation","Technology: SaaS & Software","5000+"],
-      ["Qualcomm India","Qualcomm Incorporated","Technology: Semiconductors & Hardware","5000+"],
-      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["R1 RCM Global Private Limited","R1 RCM Inc.","Healthcare & MedTech","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Carelon Global Solutions India (Elevance Health)","Elevance Health Inc.","BFSI: Insurance","5000+"],
-      ["SAP Labs India","SAP SE","Technology: SaaS & Software","5000+"],
-      ["ADP PRIVATE LIMITED","Automatic Data Processing, Inc.","Professional Services & Consulting","5000+"],
-      ["WPP plc","WPP plc","Media, Advertising & Gaming","5000+"],
-      ["Fujitsu India GCC","Fujitsu Limited","Professional Services & Consulting","5000+"],
-      ["Google","Alphabet Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["NVIDIA","NVIDIA Corporation","Technology: Semiconductors & Hardware","5000+"],
-      ["Samsung R&D Institute India, Bengaluru (SRIB) / Samsung R&D Institute India, Delhi (SRIN)","Samsung Electronics Co., Ltd.","Technology: Semiconductors & Hardware","5000+"],
-      ["Adobe India (incl. Adobe Commerce / Magento)","Adobe Inc.","Technology: SaaS & Software","5000+"],
-      ["Honeywell Technology Solutions","Honeywell International Inc","Industrial, Engineering & Manufacturing","5000+"],
-      ["Schneider Electric India GCC","Schneider Electric SE","Energy, Power & Oil & Gas","5000+"],
-      ["Walmart Global Tech India","Walmart Inc","Retail, Consumer & FMCG","5000+"],
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Fiserv India","Fiserv, Inc.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Omnicom Global Solutions India (Annalect)","Omnicom Group","Technology: Data, Analytics & AI","5000+"]
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["Citigroup India (Solutions Centre)","Citigroup Inc.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets"],
+      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech"],
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"],
+      ["Microsoft India Development Center","Microsoft Corporation","Technology: SaaS & Software"],
+      ["Ericsson India Global Services Private Limited","Telefonaktiebolaget LM Ericsson","Telecom & Networks"]
     ],
     "Faridabad": [
-      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["Andritz Hydro Private Limited","ANDRITZ AG","Energy, Power & Oil & Gas","501-1000"]
+      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing"],
+      ["Andritz Hydro Private Limited","ANDRITZ AG","Energy, Power & Oil & Gas"]
     ],
     "Hyderabad": [
-      ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Wells Fargo","Wells Fargo & Company","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech","5000+"],
-      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software","5000+"],
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components","5000+"],
-      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software","5000+"],
-      ["UBS (formerly Credit Suisse)","UBS Group AG","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Microsoft India Development Center","Microsoft Corporation","Technology: SaaS & Software","5000+"],
-      ["Qualcomm India","Qualcomm Incorporated","Technology: Semiconductors & Hardware","5000+"],
-      ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software","5000+"],
-      ["KPMG Global Services Private Limited","KPMG International Limited","Professional Services & Consulting","5000+"],
-      ["R1 RCM Global Private Limited","R1 RCM Inc.","Healthcare & MedTech","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Carelon Global Solutions India (Elevance Health)","Elevance Health Inc.","BFSI: Insurance","5000+"],
-      ["SAP Labs India","SAP SE","Technology: SaaS & Software","5000+"],
-      ["LSEG India","London Stock Exchange Group plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["ADP PRIVATE LIMITED","Automatic Data Processing, Inc.","Professional Services & Consulting","5000+"],
-      ["AMD India (Technostar R&D Campus)","Advanced Micro Devices, Inc.","Technology: Semiconductors & Hardware","5000+"],
-      ["Intel Corporation","Intel Corporation","Technology: Semiconductors & Hardware","5000+"],
-      ["Fujitsu India GCC","Fujitsu Limited","Professional Services & Consulting","5000+"],
-      ["Google","Alphabet Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["NVIDIA","NVIDIA Corporation","Technology: Semiconductors & Hardware","5000+"],
-      ["Goldman Sachs Services India","Goldman Sachs Group","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Novartis","Novartis AG","Pharma & Life Sciences","5000+"],
-      ["VMware (Broadcom)","Broadcom Inc.","Technology: Cloud, Infrastructure & DevTools","5000+"],
-      ["Adobe India (incl. Adobe Commerce / Magento)","Adobe Inc.","Technology: SaaS & Software","5000+"]
+      ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets"],
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["Wells Fargo","Wells Fargo & Company","BFSI: Banking, FinTech & Capital Markets"],
+      ["Optum India","UnitedHealth Group Incorporated","Healthcare & MedTech"],
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Oracle India Development Centre","Oracle Corporation","Technology: SaaS & Software"],
+      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components"],
+      ["IBM India (GCC operations)","IBM Corporation","Technology: SaaS & Software"],
+      ["UBS (formerly Credit Suisse)","UBS Group AG","BFSI: Banking, FinTech & Capital Markets"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"]
     ],
     "Kozhikode": [
-      ["Blackhawk Network India","Blackhawk Network Holdings","BFSI: Banking, FinTech & Capital Markets","501-1000"]
+      ["Blackhawk Network India","Blackhawk Network Holdings","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Mangaluru": [
-      ["EGDK India Private Limited (EG India)","EG A/S","Technology: SaaS & Software","501-1000"],
-      ["Mangalore Infotech Solutions Private Limited (UniCourt India)","UniCourt Inc.","Professional Services & Consulting","101-500"],
-      ["Bose Professional India","Bose Professional","Technology: Semiconductors & Hardware","1-100"],
-      ["Entrupy India","Entrupy, Inc.","Technology: Data, Analytics & AI","1-100"]
+      ["EGDK India Private Limited (EG India)","EG A/S","Technology: SaaS & Software"],
+      ["Mangalore Infotech Solutions Private Limited (UniCourt India)","UniCourt Inc.","Professional Services & Consulting"],
+      ["Bose Professional India","Bose Professional","Technology: Semiconductors & Hardware"],
+      ["Entrupy India","Entrupy, Inc.","Technology: Data, Analytics & AI"]
     ],
     "New Delhi": [
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Samsung R&D Institute India, Bengaluru (SRIB) / Samsung R&D Institute India, Delhi (SRIN)","Samsung Electronics Co., Ltd.","Technology: Semiconductors & Hardware","5000+"],
-      ["Synopsys India","Synopsys Inc","Technology: Semiconductors & Hardware","5000+"],
-      ["Orange Business India","Orange S.A.","Professional Services & Consulting","1001-5000"],
-      ["Idemia India","Idemia Group (Advent International)","Technology: Cybersecurity","1001-5000"],
-      ["Mott MacDonald India","Mott MacDonald Group Limited","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["MathWorks","MathWorks Inc.","Technology: SaaS & Software","1001-5000"],
-      ["Siemens EDA India (Mentor Graphics)","Siemens AG / Siemens Industry Software","Technology: Semiconductors & Hardware","1001-5000"],
-      ["DSV","DSV A/S","Logistics & Supply Chain","1001-5000"],
-      ["FCM Travel Solutions","Flight Centre Travel Group Limited","Travel, Hospitality & Leisure","1001-5000"],
-      ["Andritz Hydro Private Limited","ANDRITZ AG","Energy, Power & Oil & Gas","501-1000"],
-      ["TMF Services India Private Limited","TMF Group BV","BFSI: Banking, FinTech & Capital Markets","501-1000"],
-      ["Rohde & Schwarz India","Rohde & Schwarz GmbH & Co. KG","Telecom & Networks","501-1000"],
-      ["FEV India","FEV Group GmbH","Automotive & Auto Components","501-1000"],
-      ["Chegg","Chegg, Inc.","Education & EdTech","501-1000"],
-      ["George Institute Services India Private Limited","The George Institute for Global Health","BFSI: Insurance","501-1000"],
-      ["ICF International India","ICF International Inc.","Professional Services & Consulting","501-1000"],
-      ["Progress Software Development Private Limited","Progress Software Corporation","Technology: SaaS & Software","101-500"],
-      ["ShipBob India (Technology Innovation Hub)","ShipBob, Inc.","Technology: Data, Analytics & AI","101-500"],
-      ["Air Liquide Global E&C Solutions India","Air Liquide S.A.","Industrial, Engineering & Manufacturing","101-500"],
-      ["Bloomberg India","Bloomberg L.P.","BFSI: Banking, FinTech & Capital Markets","101-500"],
-      ["Amway Global Services India","Amway Corporation (Alticor Inc.)","Retail, Consumer & FMCG","101-500"],
-      ["Nippon Steel Engineering India","Nippon Steel Corporation","Technology: Cloud, Infrastructure & DevTools","101-500"],
-      ["Safe Security","Safe Security, Inc. (Safe Securities Inc., formerly Lucideus Inc.)","Technology: Cybersecurity","101-500"],
-      ["FTI Consulting India","FTI Consulting Inc.","Professional Services & Consulting","1-100"],
-      ["Kroll India","Kroll LLC (Duff & Phelps)","Professional Services & Consulting","1-100"],
-      ["Cialfo India Product Engineering Center","Cialfo Pte. Ltd.","Education & EdTech","1-100"],
-      ["Murata India","Murata Manufacturing Co., Ltd.","Technology: Semiconductors & Hardware","1-100"],
-      ["OpenAI India","OpenAI, Inc.","Technology: Data, Analytics & AI","1-100"],
-      ["ABBYYSOFTWARE INDIA PRIVATE LIMITED","ABBYY Group","Technology: SaaS & Software","101-500"]
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Samsung R&D Institute India, Bengaluru (SRIB) / Samsung R&D Institute India, Delhi (SRIN)","Samsung Electronics Co., Ltd.","Technology: Semiconductors & Hardware"],
+      ["Synopsys India","Synopsys Inc","Technology: Semiconductors & Hardware"],
+      ["Orange Business India","Orange S.A.","Professional Services & Consulting"],
+      ["Mott MacDonald India","Mott MacDonald Group Limited","Industrial, Engineering & Manufacturing"],
+      ["Siemens EDA India (Mentor Graphics)","Siemens AG / Siemens Industry Software","Technology: Semiconductors & Hardware"],
+      ["MathWorks","MathWorks Inc.","Technology: SaaS & Software"],
+      ["Idemia India","Idemia Group (Advent International)","Technology: Cybersecurity"],
+      ["Kantar Global Delivery Centre India","Kantar (Bain Capital/WPP)","Technology: Data, Analytics & AI"],
+      ["DSV","DSV A/S","Logistics & Supply Chain"]
     ],
     "Aurangabad": [
-      ["Endress+Hauser India Development Centre","Endress+Hauser Group","Technology: Semiconductors & Hardware","101-500"],
-      ["MAN Energy Solutions","MAN Energy Solutions SE (Volkswagen Group)","Industrial, Engineering & Manufacturing","101-500"]
+      ["MAN Energy Solutions","MAN Energy Solutions SE (Volkswagen Group)","Industrial, Engineering & Manufacturing"],
+      ["Endress+Hauser India Development Centre","Endress+Hauser Group","Technology: Semiconductors & Hardware"]
     ],
     "Chandigarh": [
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Parexel India","Parexel International","Pharma & Life Sciences","1001-5000"],
-      ["Oceaneering India Center","Oceaneering International, Inc.","Energy, Power & Oil & Gas","501-1000"],
-      ["Precisely India","Precisely (Clearlake Capital/Insight Partners)","Technology: SaaS & Software","501-1000"],
-      ["Buck Capability Centre Private Limited","Arthur J. Gallagher & Co.","BFSI: Insurance","501-1000"],
-      ["Basware India Pvt Ltd","Basware Oyj","Technology: SaaS & Software","101-500"],
-      ["Zscaler","Zscaler, Inc.","Technology: Cybersecurity","1001-5000"]
+      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets"],
+      ["Parexel India","Parexel International","Pharma & Life Sciences"],
+      ["Oceaneering India Center","Oceaneering International, Inc.","Energy, Power & Oil & Gas"],
+      ["Precisely India","Precisely (Clearlake Capital/Insight Partners)","Technology: SaaS & Software"],
+      ["Buck Capability Centre Private Limited","Arthur J. Gallagher & Co.","BFSI: Insurance"],
+      ["Basware India Pvt Ltd","Basware Oyj","Technology: SaaS & Software"],
+      ["Zscaler","Zscaler, Inc.","Technology: Cybersecurity"]
     ],
     "Coimbatore": [
-      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components","5000+"],
-      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences","5000+"],
-      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Ford Motor Company","Ford Motor Company","Automotive & Auto Components","5000+"],
-      ["Applied Materials India (Engineering & R&D Center)","Applied Materials, Inc.","Technology: Semiconductors & Hardware","5000+"],
-      ["Omnicom Global Solutions India (Annalect)","Omnicom Group","Technology: Data, Analytics & AI","5000+"],
-      ["Cotiviti India","Cotiviti Inc.","BFSI: Insurance","5000+"],
-      ["Blue Yonder India Pvt Ltd","Blue Yonder Group Inc. (Panasonic)","Technology: SaaS & Software","1001-5000"],
-      ["Wolters Kluwer India Innovation Hub","Wolters Kluwer N.V.","Technology: SaaS & Software","1001-5000"],
-      ["Visteon","Visteon Corporation","Automotive & Auto Components","1001-5000"],
-      ["MSCI","MSCI Inc.","BFSI: Banking, FinTech & Capital Markets","1001-5000"],
-      ["Zinnia India","Zinnia (Zinnia Corporate Holdings, formerly SE2, Eldridge Industries)","BFSI: Insurance","1001-5000"],
-      ["Commvault","Commvault Systems, Inc.","Technology: Data, Analytics & AI","1001-5000"],
-      ["Dassault Systemes Global Services","Dassault Systèmes SE","Technology: SaaS & Software","1001-5000"],
-      ["Avantor India","Avantor, Inc.","Pharma & Life Sciences","1001-5000"],
-      ["FORVIA HELLA India, Global Development Center (GDC)","Forvia SE","Automotive & Auto Components","1001-5000"],
-      ["Colruyt IT Consultancy India","Colruyt Group","Retail, Consumer & FMCG","501-1000"],
-      ["Solartis","Solartis, LLC","BFSI: Insurance","501-1000"],
-      ["Exterro India Private Limited","Exterro Inc.","Technology: Cybersecurity","501-1000"],
-      ["AppViewX Private Limited","AppViewX Inc.","Technology: Cybersecurity","101-500"],
-      ["Mettler-Toledo Global Business Services India","Mettler-Toledo International Inc.","Technology: Semiconductors & Hardware","101-500"],
-      ["Gradiant India","Gradiant Corporation","Industrial, Engineering & Manufacturing","101-500"],
-      ["Circor Flow Technologies India","CIRCOR International Inc. (KKR Private Equity, acquired Oct 2023 USD 1.6B EV)","Industrial, Engineering & Manufacturing","101-500"],
-      ["Vanenburg Software (India) Private Limited","Vanenburg Group (now Rappit)","Technology: SaaS & Software","101-500"],
-      ["Yield Engineering Systems India (YES)","Yield Engineering Systems, Inc.","Technology: Semiconductors & Hardware","101-500"],
-      ["Meltwater India","Meltwater Group","Technology: Data, Analytics & AI","1-100"],
-      ["Milacron India GCC","Milacron LLC (Hillenbrand Inc.)","Industrial, Engineering & Manufacturing","1-100"],
-      ["Dentsu Global Services India","Dentsu Group Inc.","Media, Advertising & Gaming","1001-5000"],
-      ["Flex Global Business Services India","Flex Ltd","Industrial, Engineering & Manufacturing","501-1000"],
-      ["Getbeamer India","Beamer (getBeamer)","Technology: SaaS & Software","1-100"]
+      ["Bosch Global Software Technologies India","Robert Bosch GmbH","Automotive & Auto Components"],
+      ["IQVIA India","IQVIA Holdings","Pharma & Life Sciences"],
+      ["State Street India","State Street Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["Ford Motor Company","Ford Motor Company","Automotive & Auto Components"],
+      ["Applied Materials India (Engineering & R&D Center)","Applied Materials, Inc.","Technology: Semiconductors & Hardware"],
+      ["Omnicom Global Solutions India (Annalect)","Omnicom Group","Technology: Data, Analytics & AI"],
+      ["Cotiviti India","Cotiviti Inc.","BFSI: Insurance"],
+      ["Blue Yonder India Pvt Ltd","Blue Yonder Group Inc. (Panasonic)","Technology: SaaS & Software"],
+      ["Wolters Kluwer India Innovation Hub","Wolters Kluwer N.V.","Technology: SaaS & Software"],
+      ["Visteon","Visteon Corporation","Automotive & Auto Components"]
     ],
     "Puducherry": [
-      ["Eaton Technologies Private Limited","Eaton Corporation plc","Energy, Power & Oil & Gas","1001-5000"]
+      ["Eaton Technologies Private Limited","Eaton Corporation plc","Energy, Power & Oil & Gas"]
     ],
     "Bhubaneswar": [
-      ["Chubb Business Services India","Chubb Limited","BFSI: Insurance","1001-5000"],
-      ["Mobileum","Mobileum Inc.","Telecom & Networks","501-1000"],
-      ["Dark Matter Technologies India","Dark Matter Technologies","BFSI: Banking, FinTech & Capital Markets","501-1000"]
+      ["Chubb Business Services India","Chubb Limited","BFSI: Insurance"],
+      ["Mobileum","Mobileum Inc.","Telecom & Networks"],
+      ["Dark Matter Technologies India","Dark Matter Technologies","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Gandhinagar": [
-      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI","5000+"],
-      ["Technip Energies N.V.","Technip Energies N.V.","Energy, Power & Oil & Gas","1001-5000"],
-      ["Orange Business India","Orange S.A.","Professional Services & Consulting","1001-5000"],
-      ["Apex Group India","Apex Group Ltd.","BFSI: Banking, FinTech & Capital Markets","1001-5000"],
-      ["IQ-EQ Fund Administration Services (India) Private Limited","IQ-EQ Group Holdings (Astorg PE)","BFSI: Banking, FinTech & Capital Markets","101-500"],
-      ["Odoo India","Odoo S.A.","Technology: SaaS & Software","1-100"],
-      ["Tower Research Capital India","Tower Research Capital LLC","BFSI: Banking, FinTech & Capital Markets","1-100"],
-      ["Korean Re IFSC Insurance Office (GIFT City)","Korean Reinsurance Company","BFSI: Insurance","1-100"],
-      ["Peak Re IFSC Insurance Office (GIFT City)","Peak Reinsurance Company Limited","BFSI: Insurance","1-100"],
-      ["SS&C Technologies India","SS&C Technologies Holdings Inc","BFSI: Banking, FinTech & Capital Markets","5000+"]
+      ["Bank of America India (BA Continuum)","Bank of America Corporation","BFSI: Banking, FinTech & Capital Markets"],
+      ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI"],
+      ["Technip Energies N.V.","Technip Energies N.V.","Energy, Power & Oil & Gas"],
+      ["Apex Group India","Apex Group Ltd.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Orange Business India","Orange S.A.","Professional Services & Consulting"],
+      ["IQ-EQ Fund Administration Services (India) Private Limited","IQ-EQ Group Holdings (Astorg PE)","BFSI: Banking, FinTech & Capital Markets"],
+      ["Odoo India","Odoo S.A.","Technology: SaaS & Software"],
+      ["Tower Research Capital India","Tower Research Capital LLC","BFSI: Banking, FinTech & Capital Markets"],
+      ["Korean Re IFSC Insurance Office (GIFT City)","Korean Reinsurance Company","BFSI: Insurance"],
+      ["Peak Re IFSC Insurance Office (GIFT City)","Peak Reinsurance Company Limited","BFSI: Insurance"]
     ],
     "Navi Mumbai": [
-      ["Worley India","Worley Limited","Energy, Power & Oil & Gas","5000+"],
-      ["Morningstar India","Morningstar Inc","BFSI: Banking, FinTech & Capital Markets","1001-5000"],
-      ["HERE Technologies India","HERE Technologies (HERE Global B.V.)","Technology: SaaS & Software","1001-5000"],
-      ["MAIRE Tecnimont India","MAIRE S.p.A.","Energy, Power & Oil & Gas","1001-5000"],
-      ["Fortrea India","Fortrea Holdings","Pharma & Life Sciences","1001-5000"],
-      ["Majesco India","Majesco Software","BFSI: Insurance","1001-5000"],
-      ["Henkel","Henkel AG & Co. KGaA","Industrial, Engineering & Manufacturing","1001-5000"],
-      ["FirstRand Services Private Limited","FirstRand Group","BFSI: Banking, FinTech & Capital Markets","501-1000"],
-      ["Medpace India","Medpace Holdings Inc.","Pharma & Life Sciences","501-1000"],
-      ["Holcim Global Hub Business Services (Holcim Global Hub Services Private Limited)","Holcim Ltd","Chemicals, Materials & Mining","101-500"],
-      ["NOV India (National Oilwell Varco)","NOV Inc.","Energy, Power & Oil & Gas","101-500"],
-      ["Momentum Metropolitan Services India (GIC)","Momentum Metropolitan Holdings","BFSI: Insurance","101-500"],
-      ["Columbia Group India GCC","Columbia Group (Columbia Shipmanagement)","Logistics & Supply Chain","101-500"],
-      ["Huntsman India","Huntsman Corporation","Chemicals, Materials & Mining","101-500"],
-      ["Stewart Title India","Stewart Information Services Corp","BFSI: Insurance","101-500"],
-      ["Mizuho Global Services India Private Limited","Mizuho Financial Group","BFSI: Banking, FinTech & Capital Markets","101-500"],
-      ["Fugro India","Fugro N.V.","Industrial, Engineering & Manufacturing","101-500"],
-      ["Covestro","Covestro AG","Chemicals, Materials & Mining","101-500"],
-      ["Holcim Global Digital Hub (Holcim Services (South Asia) Limited)","Holcim Ltd","Chemicals, Materials & Mining","101-500"],
-      ["Dow India GBS","Dow Inc.","Chemicals, Materials & Mining","501-1000"],
-      ["Fuel Cycle India GCC","Fuel Cycle","Technology: SaaS & Software","1-100"],
-      ["Integra LifeSciences India","Integra LifeSciences Holdings Corporation","Healthcare & MedTech","101-500"]
+      ["Worley India","Worley Limited","Energy, Power & Oil & Gas"],
+      ["Morningstar India","Morningstar Inc","BFSI: Banking, FinTech & Capital Markets"],
+      ["HERE Technologies India","HERE Technologies (HERE Global B.V.)","Technology: SaaS & Software"],
+      ["MAIRE Tecnimont India","MAIRE S.p.A.","Energy, Power & Oil & Gas"],
+      ["Fortrea India","Fortrea Holdings","Pharma & Life Sciences"],
+      ["Majesco India","Majesco Software","BFSI: Insurance"],
+      ["Henkel","Henkel AG & Co. KGaA","Industrial, Engineering & Manufacturing"],
+      ["Dow India GBS","Dow Inc.","Chemicals, Materials & Mining"],
+      ["FirstRand Services Private Limited","FirstRand Group","BFSI: Banking, FinTech & Capital Markets"],
+      ["Mizuho Global Services India Private Limited","Mizuho Financial Group","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Greater Noida": [
-      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["STMicroelectronics India","STMicroelectronics NV","Technology: Semiconductors & Hardware","1001-5000"],
-      ["Covestro","Covestro AG","Chemicals, Materials & Mining","101-500"],
-      ["FPT Industrial India","Iveco Group N.V. (Amsterdam, Netherlands / Turin Italy)","Industrial, Engineering & Manufacturing","101-500"],
-      ["Honda R&D India","Honda Motor Co Ltd","Automotive & Auto Components","501-1000"],
-      ["Yamaha Motor Research and Development India Pvt. Ltd. (YMRI)","Yamaha Motor Co. Ltd.","Automotive & Auto Components","5000+"]
+      ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets"],
+      ["STMicroelectronics India","STMicroelectronics NV","Technology: Semiconductors & Hardware"],
+      ["Covestro","Covestro AG","Chemicals, Materials & Mining"],
+      ["Yamaha Motor Research and Development India Pvt. Ltd. (YMRI)","Yamaha Motor Co. Ltd.","Automotive & Auto Components"],
+      ["FPT Industrial India","Iveco Group N.V. (Amsterdam, Netherlands / Turin Italy)","Industrial, Engineering & Manufacturing"],
+      ["Honda R&D India","Honda Motor Co Ltd","Automotive & Auto Components"]
     ],
     "Visakhapatnam": [
-      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets","5000+"],
-      ["Franklin Templeton","Franklin Templeton Investments","BFSI: Banking, FinTech & Capital Markets","1001-5000"],
-      ["Chegg","Chegg, Inc.","Education & EdTech","501-1000"],
-      ["Phenom India","Phenom People, Inc.","Technology: Data, Analytics & AI","501-1000"],
-      ["Eisai Global Capability Centre Visakhapatnam (EGCC)","Eisai Co., Ltd.","Pharma & Life Sciences","101-500"]
+      ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
+      ["Franklin Templeton","Franklin Templeton Investments","BFSI: Banking, FinTech & Capital Markets"],
+      ["Chegg","Chegg, Inc.","Education & EdTech"],
+      ["Phenom India","Phenom People, Inc.","Technology: Data, Analytics & AI"],
+      ["Eisai Global Capability Centre Visakhapatnam (EGCC)","Eisai Co., Ltd.","Pharma & Life Sciences"]
     ],
     "Thiruvananthapuram": [
-      ["Guidehouse","Guidehouse LLP (Veritas Capital)","Professional Services & Consulting","1001-5000"],
-      ["Allianz Services India Pvt Ltd","Allianz SE","BFSI: Insurance","1001-5000"],
-      ["ICON plc India","ICON plc","BFSI: Insurance","1001-5000"],
-      ["Allianz Technology India","Allianz Technology SE","BFSI: Insurance","1001-5000"],
-      ["H & R Block (India) Private Limited","H&R Block Inc. (NYSE: HRB)","BFSI: Banking, FinTech & Capital Markets","1001-5000"],
-      ["Visteon","Visteon Corporation","Automotive & Auto Components","1001-5000"],
-      ["Finastra","Finastra Group Holdings Limited (Vista Equity)","BFSI: Banking, FinTech & Capital Markets","1001-5000"],
-      ["Equifax India Technology Center","Equifax Inc.","BFSI: Banking, FinTech & Capital Markets","1001-5000"],
-      ["Good Methods Software Solutions Private Limited (CareStack India)","Good Methods Global Inc. (CareStack)","Healthcare & MedTech","1001-5000"],
-      ["RM Education Solutions India Private Limited (RMESI)","RM plc","Education & EdTech","501-1000"],
-      ["Zafin Software Centre of Excellence Private Limited","Zafin (Nordic Capital)","BFSI: Banking, FinTech & Capital Markets","101-500"],
-      ["Mode Analytics India (ThoughtSpot)","ThoughtSpot Inc.","Technology: Data, Analytics & AI","101-500"],
-      ["Press Ganey Associates India","Press Ganey Holdings LLC","Healthcare & MedTech","101-500"],
-      ["dSPACE India","dSPACE GmbH","Automotive & Auto Components","101-500"],
-      ["Alamy Images India Private Limited (Alamy India)","Alamy Limited (PA Media Group)","Media, Advertising & Gaming","1-100"],
-      ["Armada (AEDGE AICC India Private Limited)","Armada Intelligence Inc. (Armada AI)","Technology: Data, Analytics & AI","101-500"],
-      ["Nissan Digital India LLP","Nissan Motor Co. Ltd.","Automotive & Auto Components","101-500"]
+      ["Allianz Services India Pvt Ltd","Allianz SE","BFSI: Insurance"],
+      ["Guidehouse","Guidehouse LLP (Veritas Capital)","Professional Services & Consulting"],
+      ["ICON plc India","ICON plc","BFSI: Insurance"],
+      ["Allianz Technology India","Allianz Technology SE","BFSI: Insurance"],
+      ["H & R Block (India) Private Limited","H&R Block Inc. (NYSE: HRB)","BFSI: Banking, FinTech & Capital Markets"],
+      ["Visteon","Visteon Corporation","Automotive & Auto Components"],
+      ["Finastra","Finastra Group Holdings Limited (Vista Equity)","BFSI: Banking, FinTech & Capital Markets"],
+      ["Equifax India Technology Center","Equifax Inc.","BFSI: Banking, FinTech & Capital Markets"],
+      ["Good Methods Software Solutions Private Limited (CareStack India)","Good Methods Global Inc. (CareStack)","Healthcare & MedTech"],
+      ["RM Education Solutions India Private Limited (RMESI)","RM plc","Education & EdTech"]
     ]
   },
   "extra_cities": {
@@ -878,11 +615,11 @@
         "size": [
           [
             "1001-5000",
-            44
+            45
           ],
           [
             "101-500",
-            37
+            36
           ],
           [
             "5000+",
@@ -890,7 +627,7 @@
           ],
           [
             "501-1000",
-            15
+            16
           ],
           [
             "1-100",
@@ -898,7 +635,7 @@
           ],
           [
             "Not disclosed",
-            6
+            5
           ]
         ],
         "domain": [
@@ -1101,11 +838,11 @@
         "size": [
           [
             "1001-5000",
-            19
+            18
           ],
           [
             "101-500",
-            11
+            10
           ],
           [
             "5000+",
@@ -1113,7 +850,7 @@
           ],
           [
             "501-1000",
-            3
+            5
           ],
           [
             "1-100",
@@ -1280,27 +1017,27 @@
         "size": [
           [
             "1001-5000",
-            108
+            103
           ],
           [
             "101-500",
-            87
-          ],
-          [
-            "501-1000",
-            41
+            89
           ],
           [
             "5000+",
-            40
+            44
+          ],
+          [
+            "501-1000",
+            42
           ],
           [
             "1-100",
-            37
+            36
           ],
           [
             "Not disclosed",
-            7
+            6
           ]
         ],
         "domain": [
@@ -1519,11 +1256,11 @@
         "size": [
           [
             "1001-5000",
-            13
+            12
           ],
           [
             "101-500",
-            10
+            11
           ],
           [
             "501-1000",
@@ -1606,12 +1343,12 @@
         ],
         "vintage": [
           [
-            "2000-2009",
+            "2015-2019",
             9
           ],
           [
-            "2015-2019",
-            9
+            "2000-2009",
+            8
           ],
           [
             "Before 2000",
@@ -1622,12 +1359,12 @@
             5
           ],
           [
-            "2023-2026",
+            "2020-2022",
             3
           ],
           [
-            "2020-2022",
-            2
+            "2023-2026",
+            3
           ],
           [
             "Not disclosed",

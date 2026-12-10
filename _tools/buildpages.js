@@ -115,9 +115,13 @@ const faqHtml = qa => `<div class="acc">` + qa.map(([q, a], i) =>
 const companySection = (C, n, slug) => {
   const rows = (D.top_companies || {})[C.scope] || [];
   if (rows.length < 5) return '';           // too few to be worth a table
-  const cells = rows.map(([name, parent, industry, band]) =>
+  /* No People column. atlas_top_companies stopped returning headcount_band on 8 Dec 2026
+     (20261208120212_harden_atlas_top_companies), so every cell rendered as "-" on all twelve
+     city pages. The rows are still ordered by headcount in SQL, so "Ranked by headcount"
+     below and the caption both stay true; the figure itself is simply no longer published. */
+  const cells = rows.map(([name, parent, industry]) =>
     `<tr><th scope="row">${esc(name)}</th><td>${esc(parent || '\u2014'.replace('\u2014','-'))}</td>`
-    + `<td>${esc(industry || '-')}</td><td class="gcc-list__size">${esc(band || '-')}</td></tr>`).join('\n            ');
+    + `<td>${esc(industry || '-')}</td></tr>`).join('\n            ');
   return `
   <section class="section section--alt" aria-labelledby="ct-list">
     <div class="shell shell--narrow">
@@ -127,13 +131,18 @@ const companySection = (C, n, slug) => {
       <div class="gcc-list__wrap" data-reveal>
         <table class="gcc-list">
           <caption class="sr-only">The ${rows.length} largest Global Capability Centres in ${esc(C.name)} by headcount</caption>
-          <thead><tr><th>Centre</th><th>Parent group</th><th>Industry</th><th>People</th></tr></thead>
+          <thead><tr><th>Centre</th><th>Parent group</th><th>Industry</th></tr></thead>
           <tbody>
             ${cells}
           </tbody>
         </table>
       </div>
-      <p data-reveal style="margin-top:18px">That is the top ${rows.length}. The remaining ${fmt(Math.max(0, n - rows.length))} centres in ${esc(C.name)}, with site leadership, domains, year established and 46 fields each, are in <a href="/data">the GCC database</a>.</p>
+      <!-- The remainder is derived (total minus the rows shown), so it is not a published site
+           figure and must not be stamped as one. It needs data-stat-ignore because it can collide
+           exactly with one: on 10 Dec 2026 Bengaluru was 1,394 with 10 rows shown, making the
+           remainder 1,384, which is a figure bengaluru genuinely held earlier, and sync.js stopped
+           the whole nightly run as a stale figure outside a slot. -->
+      <p data-reveal style="margin-top:18px">That is the top ${rows.length}. The remaining <span data-stat-ignore>${fmt(Math.max(0, n - rows.length))}</span> centres in ${esc(C.name)}, with site leadership, domains, year established and 46 fields each, are in <a href="/data">the GCC database</a>.</p>
     </div>
   </section>
 `;
