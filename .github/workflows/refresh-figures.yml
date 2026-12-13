@@ -8,6 +8,8 @@ on:
     # 03:17 IST. Deliberately not on the hour or the half hour: GitHub runs scheduled workflows on a
     # best-effort basis and delays or drops them when load is high, which it always is at :00 and :30.
     - cron: '47 21 * * *'
+    # Through the day as well, so new database entries reach the site within about three hours.
+    - cron: '17 1,4,7,10,13,16,19 * * *'
   workflow_dispatch:
 
 permissions:
