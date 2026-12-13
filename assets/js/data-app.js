@@ -1906,9 +1906,15 @@ function closeSignInModal() {
 // like su-email/f-name and made the modal signup do nothing).
 function goToInlineSignup() {
   closeSignInModal();
+  // The inline form lives in the Individuals view, which stays hidden until that view is
+  // opened. Open it first, otherwise the form renders out of sight and the click looks dead.
+  var tab = document.querySelector('#gcc-switch .sw-tab[data-aud="individual"]');
+  if (tab) tab.click();
   switchMode('signup');
-  var el = document.getElementById('results-wrap');
-  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function () {
+    var el = document.getElementById('results-wrap');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
 }
 
 // TOAST
