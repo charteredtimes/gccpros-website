@@ -139,9 +139,11 @@ const companySection = (C, n, slug) => {
       </div>
       <!-- The remainder is derived (total minus the rows shown), so it is not a published site
            figure and must not be stamped as one. It needs data-stat-ignore because it can collide
-           exactly with one: on 10 Dec 2026 Bengaluru was 1,394 with 10 rows shown, making the
-           remainder 1,384, which is a figure bengaluru genuinely held earlier, and sync.js stopped
-           the whole nightly run as a stale figure outside a slot. -->
+           exactly with one: on 10 Dec 2026 the Bengaluru remainder equalled a total Bengaluru
+           had genuinely held earlier, and sync.js stopped the whole nightly run as a stale
+           figure outside a slot. Never quote a count in this comment: it is published on every
+           city page, so the quoted number becomes a stale figure the next time the count moves,
+           which is what stopped the run on 13 Dec 2026. -->
       <p data-reveal style="margin-top:18px">That is the top ${rows.length}. The remaining <span data-stat-ignore>${fmt(Math.max(0, n - rows.length))}</span> centres in ${esc(C.name)}, with site leadership, domains, year established and 46 fields each, are in <a href="/data">the GCC database</a>.</p>
     </div>
   </section>
