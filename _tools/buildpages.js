@@ -431,7 +431,11 @@ function cityPage(slug, C) {
         <div><span class="eyebrow">The underlying records</span>
         <h2 class="h3">Every GCC in ${esc(C.name)}, not just the largest</h2>
         <p>Site leadership, domains, maturity, year established and 46 fields per centre, all searchable, filterable and exportable.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/data">Open the GCC database</a><a class="btn btn--ghost" href="/consult">Talk to a GCC advisor</a></div></div>
+        <!-- All three products get a route out of the city pages. These 12 pages carry the
+             site's AI citations (Hyderabad 599, Pune 445 on Bing's 14 Dec 2026 report) and
+             until now offered no editorial link to /talent at all: its only appearances were
+             the stamped nav and footer, anchored on the bare word "Talent". -->
+        <div class="btn-row"><a class="btn btn--primary" href="/data">Open the GCC database</a><a class="btn btn--ghost" href="/consult">Talk to a GCC advisor</a><a class="btn btn--ghost" href="/talent">Hire GCC talent</a></div></div>
       </div>
     </div>
   </section>
@@ -533,7 +537,12 @@ function atlasPage() {
         <div><span class="eyebrow">Beyond the aggregate</span>
         <h2 class="h3">These are the totals. The database has the names.</h2>
         <p>46 fields per centre (parent company, site leadership, headcount, functions, maturity, legal entity and more) across all ${fmt(D.meta.total_global)} verified GCCs worldwide.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/data">Open the GCC database</a><a class="btn btn--ghost" href="/research">Read the research</a></div></div>
+        <div class="btn-row"><a class="btn btn--primary" href="/data">Open the GCC database</a><a class="btn btn--ghost" href="/research">Read the research</a></div>
+        <!-- The Atlas is the most cited page on the site (726 citations on Bing's 14 Dec 2026
+             AI report) and carried no editorial link to Consulting or Talent at all. A third
+             and fourth button would crowd the row, so the two products get a sentence with
+             anchor text that says what they are, which is worth more than a bare label. -->
+        <p class="muted" style="margin-top:14px">Setting one up, or hiring for one? <a href="/consult">Talk to a GCC setup advisor</a> or <a href="/talent">hire GCC talent in India</a>.</p></div>
       </div>
     </div>
   </section>
@@ -659,7 +668,11 @@ function whatIsPage() {
         <div><span class="eyebrow">Next step</span>
         <h2 class="h3">Thinking about building one?</h2>
         <p>GCCPROs advisory is delivered by people who have set up and run capability centres themselves, not career consultants. Start with a conversation about what you are actually trying to own.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/consult">Talk to a GCC advisor</a><a class="btn btn--ghost" href="/gcc-india-atlas">Explore the data first</a></div></div>
+        <div class="btn-row"><a class="btn btn--primary" href="/consult">Talk to a GCC advisor</a><a class="btn btn--ghost" href="/gcc-india-atlas">Explore the data first</a></div>
+        <!-- "Explore the data first" goes to the Atlas, not to /data, so this page had no link
+             to the database at all and none to Talent, despite 294 AI citations on Bing's
+             14 Dec 2026 report. Both now get one, with anchor text that names the product. -->
+        <p class="muted" style="margin-top:14px">Or go straight to the records: <a href="/data">search the GCC database</a>, or <a href="/talent">hire GCC talent in India</a>.</p></div>
       </div>
     </div>
   </section>
