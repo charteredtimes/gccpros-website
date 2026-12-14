@@ -174,7 +174,7 @@ function renderCustomers(){
   const b=document.getElementById('cust-body');
   if(!CUSTOMERS.length){ b.innerHTML='<tr><td colspan="7" class="empty">No customers yet.</td></tr>'; return; }
   b.innerHTML=CUSTOMERS.map(c=>{
-    const logo = c.logo_url ? `<img src="${esc(c.logo_url)}" style="width:30px;height:30px;object-fit:contain;border-radius:6px;">` : `<span class="logo" style="background:${esc(c.brand_color||'#0A66C2')}">${esc(c.logo_initials||'GP')}</span>`;
+    const logo = c.logo_url ? `<img src="${esc(c.logo_url)}" alt="${esc(c.name||'')} logo" style="width:30px;height:30px;object-fit:contain;border-radius:6px;">` : `<span class="logo" style="background:${esc(c.brand_color||'#0A66C2')}">${esc(c.logo_initials||'GP')}</span>`;
     const st = c.status==='active'?'<span class="badge b-green">active</span>':'<span class="badge b-grey">'+esc(c.status||'')+'</span>';
     return `<tr><td><div style="display:flex;align-items:center;gap:10px;">${logo}<div><strong>${esc(c.name)}</strong><br><span class="muted" style="font-size:11px;">${esc(c.tagline||'')}</span></div></div></td>
       <td class="muted" style="font-size:12px;">${esc((c.domains||[]).join(', ')||'-')}</td>
