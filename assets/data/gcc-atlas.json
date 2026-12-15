@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "GCCPROs verified GCC database",
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-15",
     "total_india": 2576,
     "total_global": 4892,
     "multi_city": 884,
@@ -50,13 +50,13 @@
       "label": "Domain (function run)",
       "note": "Most GCCs run several functions, so a centre appears under every domain it operates. These deliberately add up to more than the total.",
       "multi": true,
-      "India": [["Technology",1910],["Engineering & R&D",1865],["Data, Analytics & AI",1040],["Operations & Business Excellence",610],["Finance & Accounting",563],["Product Management",538],["Customer Operations",390],["Risk & Compliance",253],["Cybersecurity",248],["HR Shared Services",234],["Manufacturing Technology",232],["Supply Chain",185],["Clinical & Medical",87],["Procurement",83],["Sales & Marketing Operations",64],["Legal",43]],
-      "Bengaluru": [["Technology",1093],["Engineering & R&D",1078],["Data, Analytics & AI",637],["Product Management",347],["Operations & Business Excellence",297],["Finance & Accounting",287],["Customer Operations",226],["Cybersecurity",175],["Risk & Compliance",139],["HR Shared Services",124],["Manufacturing Technology",116],["Supply Chain",96],["Clinical & Medical",49],["Sales & Marketing Operations",41],["Procurement",36],["Legal",22]],
-      "Pune": [["Engineering & R&D",427],["Technology",427],["Data, Analytics & AI",235],["Finance & Accounting",148],["Operations & Business Excellence",132],["Product Management",115],["Customer Operations",93],["Manufacturing Technology",74],["HR Shared Services",66],["Cybersecurity",62],["Risk & Compliance",58],["Supply Chain",45],["Procurement",22],["Legal",15],["Clinical & Medical",12],["Sales & Marketing Operations",10]],
-      "Hyderabad": [["Technology",431],["Engineering & R&D",388],["Data, Analytics & AI",282],["Finance & Accounting",142],["Operations & Business Excellence",133],["Product Management",124],["Customer Operations",96],["Risk & Compliance",78],["Cybersecurity",68],["HR Shared Services",65],["Supply Chain",40],["Manufacturing Technology",35],["Clinical & Medical",34],["Procurement",17],["Legal",15],["Sales & Marketing Operations",9]],
-      "Delhi NCR": [["Technology",388],["Engineering & R&D",321],["Data, Analytics & AI",224],["Operations & Business Excellence",165],["Finance & Accounting",126],["Product Management",109],["Customer Operations",94],["Risk & Compliance",63],["HR Shared Services",57],["Cybersecurity",41],["Manufacturing Technology",33],["Supply Chain",27],["Procurement",19],["Sales & Marketing Operations",16],["Legal",13],["Clinical & Medical",11]],
-      "Mumbai": [["Technology",278],["Engineering & R&D",198],["Data, Analytics & AI",184],["Operations & Business Excellence",159],["Finance & Accounting",152],["Risk & Compliance",93],["Customer Operations",63],["Product Management",55],["HR Shared Services",53],["Cybersecurity",30],["Supply Chain",28],["Manufacturing Technology",15],["Procurement",13],["Clinical & Medical",11],["Sales & Marketing Operations",11],["Legal",10]],
-      "Chennai": [["Technology",284],["Engineering & R&D",275],["Data, Analytics & AI",152],["Operations & Business Excellence",118],["Finance & Accounting",102],["Customer Operations",65],["Product Management",65],["Manufacturing Technology",51],["Risk & Compliance",46],["HR Shared Services",38],["Supply Chain",33],["Cybersecurity",25],["Clinical & Medical",15],["Procurement",14],["Sales & Marketing Operations",10],["Legal",6]]
+      "India": [["Engineering & R&D",2024],["Operations & Business Excellence",729],["Finance & Accounting",584],["Customer Operations",477],["Risk & Compliance",291],["HR Shared Services",270],["Cybersecurity",265],["Supply Chain",246],["Clinical & Medical",94]],
+      "Bengaluru": [["Engineering & R&D",1157],["Operations & Business Excellence",351],["Finance & Accounting",298],["Customer Operations",276],["Cybersecurity",185],["Risk & Compliance",159],["HR Shared Services",137],["Supply Chain",121],["Clinical & Medical",49]],
+      "Pune": [["Engineering & R&D",456],["Finance & Accounting",155],["Operations & Business Excellence",152],["Customer Operations",112],["HR Shared Services",82],["Cybersecurity",69],["Risk & Compliance",68],["Supply Chain",60],["Clinical & Medical",13]],
+      "Hyderabad": [["Engineering & R&D",431],["Finance & Accounting",148],["Operations & Business Excellence",146],["Customer Operations",116],["Risk & Compliance",89],["HR Shared Services",72],["Cybersecurity",70],["Supply Chain",53],["Clinical & Medical",39]],
+      "Delhi NCR": [["Engineering & R&D",354],["Operations & Business Excellence",196],["Finance & Accounting",131],["Customer Operations",104],["Risk & Compliance",73],["HR Shared Services",60],["Cybersecurity",44],["Supply Chain",41],["Clinical & Medical",11]],
+      "Mumbai": [["Engineering & R&D",225],["Operations & Business Excellence",174],["Finance & Accounting",153],["Risk & Compliance",96],["Customer Operations",74],["HR Shared Services",61],["Supply Chain",40],["Cybersecurity",34],["Clinical & Medical",12]],
+      "Chennai": [["Engineering & R&D",293],["Operations & Business Excellence",137],["Finance & Accounting",109],["Customer Operations",76],["Risk & Compliance",48],["HR Shared Services",47],["Supply Chain",45],["Cybersecurity",27],["Clinical & Medical",15]]
     },
     "size": {
       "label": "Headcount",
@@ -453,40 +453,28 @@
         ],
         "domain": [
           [
-            "Technology",
-            20
-          ],
-          [
             "Engineering & R&D",
-            12
+            13
           ],
           [
-            "Data, Analytics & AI",
+            "Operations & Business Excellence",
             11
           ],
           [
             "Finance & Accounting",
-            8
-          ],
-          [
-            "Operations & Business Excellence",
-            8
+            9
           ],
           [
             "Customer Operations",
-            5
+            6
           ],
           [
             "HR Shared Services",
-            5
+            6
           ],
           [
             "Risk & Compliance",
             4
-          ],
-          [
-            "Product Management",
-            3
           ],
           [
             "Cybersecurity",
@@ -497,15 +485,7 @@
             1
           ],
           [
-            "Legal",
-            1
-          ],
-          [
-            "Manufacturing Technology",
-            1
-          ],
-          [
-            "Procurement",
+            "Supply Chain",
             1
           ]
         ],
@@ -640,63 +620,39 @@
         ],
         "domain": [
           [
-            "Technology",
-            109
-          ],
-          [
             "Engineering & R&D",
-            99
-          ],
-          [
-            "Data, Analytics & AI",
-            63
+            104
           ],
           [
             "Operations & Business Excellence",
-            41
-          ],
-          [
-            "Product Management",
-            41
+            46
           ],
           [
             "Finance & Accounting",
-            34
+            36
           ],
           [
             "Customer Operations",
-            24
+            25
           ],
           [
             "Risk & Compliance",
-            17
+            20
           ],
           [
             "Cybersecurity",
-            15
+            17
           ],
           [
             "HR Shared Services",
-            12
-          ],
-          [
-            "Manufacturing Technology",
-            5
+            13
           ],
           [
             "Clinical & Medical",
             4
           ],
           [
-            "Sales & Marketing Operations",
-            4
-          ],
-          [
-            "Legal",
-            3
-          ],
-          [
-            "Procurement",
+            "Supply Chain",
             3
           ]
         ],
@@ -859,52 +815,32 @@
         ],
         "domain": [
           [
-            "Technology",
-            31
-          ],
-          [
             "Engineering & R&D",
-            25
-          ],
-          [
-            "Data, Analytics & AI",
-            20
+            28
           ],
           [
             "Finance & Accounting",
-            16
+            17
           ],
           [
             "Operations & Business Excellence",
-            14
+            17
+          ],
+          [
+            "Customer Operations",
+            9
           ],
           [
             "HR Shared Services",
             7
           ],
           [
-            "Product Management",
-            6
-          ],
-          [
-            "Customer Operations",
-            5
-          ],
-          [
             "Risk & Compliance",
             5
           ],
           [
-            "Manufacturing Technology",
-            4
-          ],
-          [
             "Cybersecurity",
-            3
-          ],
-          [
-            "Procurement",
-            1
+            4
           ],
           [
             "Supply Chain",
@@ -1042,64 +978,36 @@
         ],
         "domain": [
           [
-            "Technology",
-            275
-          ],
-          [
             "Engineering & R&D",
-            204
-          ],
-          [
-            "Data, Analytics & AI",
-            170
+            226
           ],
           [
             "Operations & Business Excellence",
-            122
+            142
           ],
           [
             "Finance & Accounting",
-            98
+            101
           ],
           [
             "Customer Operations",
-            64
-          ],
-          [
-            "Product Management",
-            63
+            73
           ],
           [
             "Risk & Compliance",
-            52
+            59
           ],
           [
             "HR Shared Services",
-            48
-          ],
-          [
-            "Cybersecurity",
-            24
-          ],
-          [
-            "Manufacturing Technology",
-            21
+            50
           ],
           [
             "Supply Chain",
-            20
+            30
           ],
           [
-            "Procurement",
-            15
-          ],
-          [
-            "Legal",
-            11
-          ],
-          [
-            "Sales & Marketing Operations",
-            11
+            "Cybersecurity",
+            26
           ],
           [
             "Clinical & Medical",
@@ -1278,31 +1186,19 @@
         "domain": [
           [
             "Engineering & R&D",
-            19
-          ],
-          [
-            "Technology",
-            19
+            24
           ],
           [
             "Finance & Accounting",
-            13
-          ],
-          [
-            "Data, Analytics & AI",
-            12
+            14
           ],
           [
             "Operations & Business Excellence",
-            9
-          ],
-          [
-            "Product Management",
-            6
+            14
           ],
           [
             "Customer Operations",
-            5
+            7
           ],
           [
             "Risk & Compliance",
@@ -1313,7 +1209,7 @@
             3
           ],
           [
-            "Manufacturing Technology",
+            "HR Shared Services",
             3
           ],
           [
@@ -1321,19 +1217,7 @@
             3
           ],
           [
-            "HR Shared Services",
-            2
-          ],
-          [
             "Clinical & Medical",
-            1
-          ],
-          [
-            "Legal",
-            1
-          ],
-          [
-            "Procurement",
             1
           ]
         ],
@@ -1477,54 +1361,30 @@
         "domain": [
           [
             "Engineering & R&D",
-            37
-          ],
-          [
-            "Technology",
-            34
-          ],
-          [
-            "Data, Analytics & AI",
-            20
-          ],
-          [
-            "Finance & Accounting",
-            12
+            40
           ],
           [
             "Operations & Business Excellence",
-            10
+            15
+          ],
+          [
+            "Finance & Accounting",
+            14
           ],
           [
             "Customer Operations",
-            8
+            10
           ],
           [
             "Supply Chain",
             7
           ],
           [
-            "Manufacturing Technology",
-            6
-          ],
-          [
-            "Product Management",
+            "Risk & Compliance",
             5
           ],
           [
             "Clinical & Medical",
-            3
-          ],
-          [
-            "Legal",
-            3
-          ],
-          [
-            "Risk & Compliance",
-            3
-          ],
-          [
-            "Sales & Marketing Operations",
             3
           ],
           [
@@ -1533,11 +1393,7 @@
           ],
           [
             "HR Shared Services",
-            1
-          ],
-          [
-            "Procurement",
-            1
+            2
           ]
         ],
         "vintage": [
