@@ -146,6 +146,35 @@
 @media(max-width:1100px){.mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.gtm-layers,.gtm-cols{grid-template-columns:minmax(0,1fr)}.gtm-rule{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mkt-grid{grid-template-columns:minmax(0,1fr)}.gtm-card,.gtm-panel,.mkt-card{padding:22px}.gtm-cta .btn{width:100%}}
+/* consult hero refresh (16 Dec 2026) */
+.hero .orb{display:block;position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.6}
+.hero .orb.a{width:560px;height:560px;right:-140px;top:-180px;background:radial-gradient(circle,rgba(168,198,230,.85),transparent 66%);animation:hxDrift 18s ease-in-out infinite alternate}
+.hero .orb.b{width:460px;height:460px;left:-180px;top:38%;background:radial-gradient(circle,rgba(39,71,125,.22),transparent 66%);animation:hxDrift 22s ease-in-out infinite alternate-reverse}
+@keyframes hxDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}100%{transform:translate(30px,-20px) scale(.96)}}
+.hero .hx-h1{font-size:clamp(40px,4.9vw,72px);line-height:1.02;letter-spacing:-.035em;margin-top:14px}
+.hx-h1 .hx-l1{display:block;animation:hxUp .9s var(--ease) both}
+.hx-h1 .grad{display:block;margin-top:.06em;padding-bottom:.08em;background:linear-gradient(100deg,var(--brand) 0%,#3F6CA9 30%,var(--navy-2) 55%,#3F6CA9 80%,var(--brand) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--brand);animation:hxUp .9s .12s var(--ease) both,hxSheen 9s 1s linear infinite}
+@keyframes hxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes hxSheen{to{background-position:-220% 0}}
+.hx-ticker{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 20px 10px 16px;border-radius:999px;background:var(--navy);color:#CCD6E4;box-shadow:0 14px 34px rgba(11,21,38,.22),inset 0 1px 0 rgba(255,255,255,.08);max-width:100%;animation:hxUp .9s .25s var(--ease) both}
+.hx-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 0 rgba(168,198,230,.6);animation:hxPing 2.2s ease-out infinite}
+@keyframes hxPing{0%{box-shadow:0 0 0 0 rgba(168,198,230,.6)}80%,100%{box-shadow:0 0 0 10px rgba(168,198,230,0)}}
+.hx-tl{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A4B1C7;white-space:nowrap}
+.hx-win{display:inline-block;height:1.3em;overflow:hidden;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(19px,1.7vw,24px);line-height:1.3;color:#fff}
+.hx-roll{display:flex;flex-direction:column;animation:hxRoll 22.00s var(--ease) infinite}
+.hx-roll span{display:block;height:1.3em;white-space:nowrap}
+@keyframes hxRoll{0.00%,10.00%{transform:translateY(-0.00em)}12.50%,22.50%{transform:translateY(-1.30em)}25.00%,35.00%{transform:translateY(-2.60em)}37.50%,47.50%{transform:translateY(-3.90em)}50.00%,60.00%{transform:translateY(-5.20em)}62.50%,72.50%{transform:translateY(-6.50em)}75.00%,85.00%{transform:translateY(-7.80em)}87.50%,97.50%{transform:translateY(-9.10em)}100%{transform:translateY(-10.40em)}}
+.hero .hero-tag{margin-top:20px;font-size:16px;max-width:600px}
+.hx-mkts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.hx-mkts span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.hx-mkts a{padding:6px 12px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.7);font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
+.hx-mkts a:hover,.hx-mkts a:focus-visible{background:var(--brand);border-color:var(--brand);color:#fff;transform:translateY(-2px)}
+.hero .hero-trust li{animation:hxUp .7s var(--ease) both}
+.hero .hero-trust li:nth-child(1){animation-delay:.35s}.hero .hero-trust li:nth-child(2){animation-delay:.45s}.hero .hero-trust li:nth-child(3){animation-delay:.55s}
+.hx-sig{display:flex;align-items:center;gap:14px;margin:18px 0 0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;color:var(--brand)}
+.hx-sig::before{content:"";width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--brand),var(--ice))}
+@media(max-width:600px){.hx-ticker{padding:9px 16px 9px 13px;gap:9px}.hx-tl{font-size:10.5px}.hx-win{font-size:18px}.hero .orb.a{width:360px;height:360px}}
+@media (prefers-reduced-motion:reduce){.hero .orb,.hx-h1 .grad,.hx-roll,.hx-dot{animation:none!important}}
 /* consulting revamp: beyond GCCs + advisory architecture (16 Dec 2026) */
 .hero-trust{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .hero-trust li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--brand-100);font-size:13.5px;font-weight:700;color:var(--brand-700);box-shadow:var(--sh-1)}
@@ -500,10 +529,12 @@ html{scroll-padding-top:calc(var(--nav-h) + 70px)}
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
       <div class="eyebrow eyebrow--pill">Practitioner-led strategic consulting &middot; GCCs and beyond</div>
-      <h1 class="disp">GCC consulting, <span class="grad">from people who have built GCCs.</span></h1>
-      <p class="byline">By the <a href="/about">GCCPROs research team</a> &middot; Updated <time data-updated datetime="2026-12-16">16 December 2026</time></p>
-      <p class="hero-tag">Independent advice for boards, CXOs and country heads in the US, UK, Europe and Japan, on GCCs and the decisions around them: location, consolidation, M&amp;A, sell-offs, AI returns, governance and succession. <b>For the industry. By the industry.</b></p>
+      <h1 class="disp hx-h1"><span class="hx-l1">Strategic Consulting,</span> <span class="grad">from the practitioners who have built and managed enterprises</span></h1>
+      <div class="hx-ticker" aria-hidden="true"><span class="hx-dot"></span><span class="hx-tl">Bring us</span><span class="hx-win"><span class="hx-roll"><span>GCC setup and scale</span><span>Location strategy</span><span>Consolidation</span><span>Mergers and acquisitions</span><span>Sell-offs and divestitures</span><span>Return on AI investment</span><span>Governance</span><span>Leadership succession</span><span>GCC setup and scale</span></span></span></div>
+      <p class="hero-tag">Independent GCC consulting and strategic advice for boards, CXOs and country heads, on GCCs and the decisions around them: location, consolidation, M&amp;A, sell-offs, AI returns, governance and succession.</p>
+      <div class="hx-mkts"><span>Advising headquarters in</span><a href="#united-states">US</a><a href="#united-kingdom">UK</a><a href="#europe">Europe</a><a href="#japan">Japan</a></div>
       <ul class="hero-trust" aria-label="How we work"><li>Unbiased</li><li>No conflict of interest</li><li>Evidence-backed</li></ul>
+      <p class="hx-sig">For the industry. By the industry.</p>
       <p class="sub">Work with people who have built and run GCCs themselves: senior operators, not career consultants. Get practical support for setup, growth and transformation, or specialist help with technology, talent, finance and operations.</p>
       <div class="portal-actions"><button class="portal-primary brief-open">Book a consultation now</button><button class="portal-expert expert-open">Register as an expert<small>Selected engagements · $200–$500 / hour</small></button><a class="portal-login" href="/expert-dashboard"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg> Expert login</a></div><p class="portal-private">Expert identities stay private. Every consultation is matched to your brief.</p><section class="hero-network" aria-labelledby="hero-network-title"><div class="hero-network-heading"><h2 id="hero-network-title"><strong>124+</strong> experts onboarded</h2><span>And growing</span></div><div class="expert-counts"><button type="button" class="expert-count" data-capability="Setup &amp; strategy" aria-label="Explore Setup &amp; strategy: 65 GCC heads"><strong data-expert-count="65" aria-hidden="true">65</strong><span class="count-label" aria-hidden="true">GCC heads</span><span class="count-meter" aria-hidden="true"><i style="--count-width:100.0%"></i></span></button><button type="button" class="expert-count" data-capability="Technology &amp; AI" aria-label="Explore Technology &amp; AI: 21 AI &amp; Technology experts"><strong data-expert-count="21" aria-hidden="true">21</strong><span class="count-label" aria-hidden="true">AI &amp; Technology experts</span><span class="count-meter" aria-hidden="true"><i style="--count-width:32.3%"></i></span></button><button type="button" class="expert-count" data-capability="Finance &amp; operations" aria-label="Explore Finance &amp; operations: 27 Finance experts"><strong data-expert-count="27" aria-hidden="true">27</strong><span class="count-label" aria-hidden="true">Finance experts</span><span class="count-meter" aria-hidden="true"><i style="--count-width:41.5%"></i></span></button><button type="button" class="expert-count" data-capability="Leadership &amp; talent" aria-label="Explore Leadership &amp; talent: 7 HR experts"><strong data-expert-count="7" aria-hidden="true">7</strong><span class="count-label" aria-hidden="true">HR experts</span><span class="count-meter" aria-hidden="true"><i style="--count-width:10.8%"></i></span></button></div><p class="hero-network-hint">Select a specialism to explore relevant expertise.</p></section>
     </div>
