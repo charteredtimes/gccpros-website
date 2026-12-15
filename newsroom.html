@@ -102,6 +102,9 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
 .nquote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
 .nlinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:auto;padding-top:8px}
 .nthumb .kind{max-width:calc(100% - 24px)}
+.nclip--contain{background:#fff;display:flex;align-items:center}
+.nclip--contain img{object-fit:contain;height:auto}
+.ncard.is-print:hover .nclip--contain img{transform:scale(1.02)}
 @media (max-width:1000px){.ncard.is-print{grid-column:span 2}}
 @media (max-width:680px){.ncard.is-print{grid-column:auto;flex-direction:column}.nclip{flex:none;aspect-ratio:4/5}.nclip img{max-height:none}.ncard.is-print .nbody{padding:22px}}
 </style>
@@ -163,9 +166,9 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
           <p class="lede" data-reveal style="--d:3">Press coverage, official communications and public conversations featuring GCCPROs and the community we build for India&rsquo;s Global Capability Centres.</p>
         </div>
         <div class="mix" data-reveal="right" data-bars>
-          <div class="mix__total"><b data-count="26">26</b><span>pieces of coverage in 2026</span></div>
-          <div class="mix__bar" role="img" aria-label="14 press, 6 government, 6 community"><i class="c-press" style="flex:14"></i><i class="c-gov" style="flex:6"></i><i class="c-com" style="flex:6"></i></div>
-          <div class="mix__legend"><span><i class="c-press"></i>Press &middot; 14</span><span><i class="c-gov"></i>Government &middot; 6</span><span><i class="c-com"></i>Community &middot; 6</span></div>
+          <div class="mix__total"><b data-count="27">27</b><span>pieces of coverage in 2026</span></div>
+          <div class="mix__bar" role="img" aria-label="15 press, 6 government, 6 community"><i class="c-press" style="flex:15"></i><i class="c-gov" style="flex:6"></i><i class="c-com" style="flex:6"></i></div>
+          <div class="mix__legend"><span><i class="c-press"></i>Press &middot; 15</span><span><i class="c-gov"></i>Government &middot; 6</span><span><i class="c-com"></i>Community &middot; 6</span></div>
         </div>
       </div>
     </div>
@@ -174,8 +177,8 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
   <section class="section section--tight" aria-label="Coverage">
     <div class="shell shell--wide">
       <div class="filters" role="group" aria-label="Filter coverage by type">
-        <button class="fchip" type="button" data-filter="all" aria-pressed="true">All <small>26</small></button>
-        <button class="fchip" type="button" data-filter="press" aria-pressed="false">Press <small>14</small></button>
+        <button class="fchip" type="button" data-filter="all" aria-pressed="true">All <small>27</small></button>
+        <button class="fchip" type="button" data-filter="press" aria-pressed="false">Press <small>15</small></button>
         <button class="fchip" type="button" data-filter="government" aria-pressed="false">Government <small>6</small></button>
         <button class="fchip" type="button" data-filter="community" aria-pressed="false">Community <small>6</small></button>
       </div>
@@ -204,13 +207,38 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
             <p>The Hans India reports on CM Devendra Fadnavis&rsquo;s address at the <mark class="nm">GCCPROs</mark> Leadership Summit, where he set out Maharashtra&rsquo;s ambition to become India&rsquo;s top hub for Global Capability Centres.</p>
             <a class="link-arrow" href="https://www.thehansindia.com/news/national/maharashtra-aims-to-become-indias-top-hub-for-global-capability-centres-cm-fadnavis-1108310" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
-        <article class="ncard" data-type="press">
-          <div class="nthumb"><img src="/assets/img/press/hitavada-2026-12-08.webp" width="853" height="516" alt="Photo published by The Hitavada with its report on the Technology Track of the Global Nagpur Summit at IIM Nagpur" loading="lazy" decoding="async"><span class="kind">Photo &middot; The Hitavada</span></div>
+        <article class="ncard is-print" data-type="press">
+          <a class="nclip nclip--contain" href="/assets/img/press/hitavada-2026-12-08-clipping.jpg" target="_blank" rel="noopener" aria-label="Open The Hitavada print clipping of 8 December 2026, full size">
+            <img src="/assets/img/press/hitavada-2026-12-08-clipping.webp" width="1100" height="997" alt="The Hitavada, Nagpur City Line, 8 December 2026, page 6: GNS charts roadmap to transform Nagpur into Global GCC, AI Hub. The lines on Shammi Prabhakar of GCCPROs are highlighted." loading="lazy" decoding="async">
+            <span class="kind">In print &middot; The Hitavada</span>
+            <span class="nclip__zoom">View full clipping</span>
+          </a>
           <div class="nbody">
-            <div class="nmeta"><span>The Hitavada</span><span class="dot"></span><time datetime="2026-12-08">8 December 2026</time></div>
+            <div class="nmeta"><span>The Hitavada</span><span class="dot"></span><time datetime="2026-12-08">8 December 2026</time><span class="dot"></span><span>Nagpur City Line, page 6</span></div>
             <h2>Global Nagpur Summit charts a roadmap to make Nagpur a GCC and AI hub</h2>
-            <p>The Hitavada&rsquo;s report on the Technology Track of the 13th Global Nagpur Summit at IIM Nagpur, where <mark class="nm">Shammi Prabhakar</mark> of <mark class="nm">GCCPROs</mark> called for stronger links between local industry, government and global enterprises.</p>
-            <a class="link-arrow" href="https://www.thehitavada.com/Encyc/2026/12/8/gns-charts-roadmap-to-transform-nagpur-into-global-gcc-ai-hub.html" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <p>The Hitavada&rsquo;s report on the Technology Track of the 13th Global Nagpur Summit at IIM Nagpur, organised by the Nagpur First Foundation. It names <mark class="nm">Shammi Prabhakar, GCC Leader at GCCPROs</mark>:</p>
+            <blockquote class="nquote">
+              <p>&ldquo;<mark class="nm">Shammi Prabhakar</mark>, GCC Leader at <mark class="nm">GCCPROS</mark> (Pune), called for stronger synergy between local industry, Government, and global enterprises to unlock the city&rsquo;s full potential.&rdquo;</p>
+              <cite>The Hitavada, print edition</cite>
+            </blockquote>
+            <div class="nlinks"><a class="link-arrow" href="https://www.thehitavada.com/Encyc/2026/12/8/gns-charts-roadmap-to-transform-nagpur-into-global-gcc-ai-hub.html" target="_blank" rel="noopener noreferrer">Read the article online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="link-arrow" href="/assets/img/press/hitavada-2026-12-08-clipping.jpg" target="_blank" rel="noopener">View the clipping <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+          </div>
+        </article>
+        <article class="ncard is-print" data-type="press">
+          <a class="nclip" href="/assets/img/press/hitavada-2026-12-07-clipping.jpg" target="_blank" rel="noopener" aria-label="Open The Hitavada print clipping of 7 December 2026, full size">
+            <img src="/assets/img/press/hitavada-2026-12-07-clipping.webp" width="726" height="1165" style="object-position:50% 38%" alt="The Hitavada, Nagpur City Line, 7 December 2026, page 6: Nagpur has potential to become GCC hub, an interview with Shammi Prabhakar, Founder and CEO of GCCPROs. The line naming him is highlighted." loading="lazy" decoding="async">
+            <span class="kind">In print &middot; The Hitavada</span>
+            <span class="nclip__zoom">View full clipping</span>
+          </a>
+          <div class="nbody">
+            <div class="nmeta"><span>The Hitavada</span><span class="dot"></span><time datetime="2026-12-07">7 December 2026</time><span class="dot"></span><span>Nagpur City Line, page 6</span></div>
+            <h2>&lsquo;Nagpur has potential to become GCC hub&rsquo;</h2>
+            <p>An interview with <mark class="nm">Shammi Prabhakar, Founder and CEO of GCCPROs</mark>, given to The Hitavada on the sidelines of the 13th Global Nagpur Summit at IIM Nagpur. He set out what Nagpur offers global companies: its central location, its talent pool and educational institutions, MIHAN-SEZ, and air, rail and road links.</p>
+            <blockquote class="nquote">
+              <p>&ldquo;He further said that the GCCs are booming in the country because global companies are shifting from basic outsourcing to building innovative products and systems, R&amp;D, and AI hubs backed by a massive talent pool.&rdquo;</p>
+              <cite>The Hitavada, print edition</cite>
+            </blockquote>
+            <div class="nlinks"><a class="link-arrow" href="/assets/img/press/hitavada-2026-12-07-clipping.jpg" target="_blank" rel="noopener">View the clipping <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
           </div>
         </article>
         <article class="ncard" data-type="press">
