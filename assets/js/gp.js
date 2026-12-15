@@ -22,6 +22,17 @@
     if (burger) burger.addEventListener('click', function () { setMenu(!nav.classList.contains('menu-open')); });
     d.querySelectorAll('.gp-mobile a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
+    // mobile menu sections: tap a header to fold its pages open; one section open at a time
+    var mobHeads = d.querySelectorAll('.gp-mob__head[aria-controls]');
+    var openSec = function (b, open) { var sec = b.closest('.gp-mob__sec'); if (sec) sec.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    mobHeads.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        mobHeads.forEach(function (o) { if (o !== b) openSec(o, false); });
+        openSec(b, open);
+      });
+    });
+
     // dropdowns: click toggles, hover opens on fine pointers, Esc closes
     var drops = nav.querySelectorAll('.gp-menu > li.has-drop');
     var closeAll = function (except) { drops.forEach(function (li) { if (li !== except) { li.classList.remove('is-open'); var b = li.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false'); } }); };
@@ -39,10 +50,14 @@
     // mark current page
     var here = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
     d.querySelectorAll('.gp-nav a[href], .gp-mobile a[href]').forEach(function (a) {
-      var p = (a.getAttribute('href') || '').split('#')[0].replace(/\.html$/, '').replace(/\/$/, '') || '/';
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('#') > -1) return; // section links on the same page are not the page itself
+      var p = href.replace(/\.html$/, '').replace(/\/$/, '') || '/';
       if (p === here && !a.classList.contains('gp-cta')) {
         a.setAttribute('aria-current', 'page');
         var li = a.closest('li.has-drop'); if (li) li.classList.add('is-current');
+        var sec = a.closest('.gp-mob__sec');
+        if (sec) { sec.classList.add('is-current'); var hb = sec.querySelector('.gp-mob__head[aria-controls]'); if (hb) openSec(hb, true); }
       }
     });
   }
