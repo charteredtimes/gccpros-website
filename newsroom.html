@@ -85,6 +85,25 @@
 @media (max-width:680px){.news{grid-template-columns:minmax(0,1fr)}.ncard.is-feature{grid-column:auto;flex-direction:column}.ncard.is-feature .nthumb{min-height:0;aspect-ratio:16/9}}
 .press-card{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
 @media (max-width:760px){.press-card{grid-template-columns:minmax(0,1fr)}}
+
+/* print clippings and name highlights (Dec 2026) */
+.news{grid-auto-flow:dense}
+mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);color:var(--ink);font-weight:700;padding:0 .08em;border-radius:2px}
+.ncard.is-print{grid-column:span 2;flex-direction:row;border-color:var(--brand-100)}
+.nclip{position:relative;flex:0 0 42%;display:block;background:#EEF1F5;overflow:hidden;isolation:isolate}
+.nclip img{width:100%;height:100%;max-height:640px;object-fit:cover;object-position:50% 62%;transition:transform 1.2s var(--ease)}
+.ncard.is-print:hover .nclip img{transform:scale(1.04)}
+.nclip .kind{position:absolute;left:12px;top:12px;padding:6px 11px;border-radius:99px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em}
+.nclip__zoom{position:absolute;right:12px;bottom:12px;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.94);color:var(--brand);font-size:12.5px;font-weight:800;box-shadow:0 6px 18px rgba(11,21,38,.18)}
+.ncard.is-print .nbody{padding:30px 30px 28px}
+.ncard.is-print h2{font-size:clamp(22px,2.2vw,28px)}
+.nquote{margin:6px 0 4px;padding:18px 20px;border-left:4px solid var(--brand);background:var(--brand-50);border-radius:0 14px 14px 0}
+.nquote p{color:var(--ink-2);font-family:var(--serif);font-size:16.5px;line-height:1.55}
+.nquote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.nlinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:auto;padding-top:8px}
+.nthumb .kind{max-width:calc(100% - 24px)}
+@media (max-width:1000px){.ncard.is-print{grid-column:span 2}}
+@media (max-width:680px){.ncard.is-print{grid-column:auto;flex-direction:column}.nclip{flex:none;aspect-ratio:4/5}.nclip img{max-height:none}.ncard.is-print .nbody{padding:22px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"GCCPROs Newsroom","url":"https://www.gccpros.com/newsroom","description":"Press, media and government coverage of GCCPROs and India’s Global Capability Centre industry.","isPartOf":{"@type":"WebSite","name":"GCCPROs","url":"https://www.gccpros.com/"},"publisher":{"@id":"https://www.gccpros.com/#org"},"about":{"@type":"Thing","name":"Global Capability Centre"}}</script>
 <script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/newsroom#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/newsroom&quot;,&quot;name&quot;:&quot;GCCPROs Newsroom: Press &amp; Government Coverage&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.gccpros.com/newsroom#webpage","url":"https://www.gccpros.com/newsroom","name":"GCCPROs Newsroom: Press & Government Coverage","inLanguage":"en-IN","dateModified":"2026-12-16","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
@@ -161,28 +180,36 @@
         <button class="fchip" type="button" data-filter="community" aria-pressed="false">Community <small>6</small></button>
       </div>
       <div class="news" id="coverageGrid" data-stagger>
+        <article class="ncard is-print" data-type="press">
+          <a class="nclip" href="/assets/img/press/the-hindu-2026-12-11-clipping.jpg" target="_blank" rel="noopener" aria-label="Open The Hindu print clipping, full size">
+            <img src="/assets/img/press/the-hindu-2026-12-11-clipping.webp" width="800" height="1212" alt="The Hindu print page, Text and Context, page IV: Why are multinationals selling their India GCCs to IT service firms? The paragraph quoting Shammi Prabhakar Singh, Founder and CEO of GCCPROs, is highlighted." loading="lazy" decoding="async">
+            <span class="kind">In print &middot; The Hindu</span>
+            <span class="nclip__zoom">View full clipping</span>
+          </a>
+          <div class="nbody">
+            <div class="nmeta"><span>The Hindu</span><span class="dot"></span><time datetime="2026-12-11">11 December 2026</time><span class="dot"></span><span>Text &amp; Context, page IV</span></div>
+            <h2>Why are multinationals selling their India GCCs to IT service companies?</h2>
+            <p>The Hindu&rsquo;s explainer on why companies such as Kimberly-Clark, Olam and Guardian Life are moving their India captive centres to IT service firms. It quotes <mark class="nm">Shammi Prabhakar Singh, Founder and CEO of GCCPROs</mark>:</p>
+            <blockquote class="nquote">
+              <p>&ldquo;<mark class="nm">Shammi Prabhakar Singh, Founder and CEO of GCCPROs</mark>, argued in his LinkedIn blog that the long-term services contract attached to a transaction can be more valuable than the captive centre on its own. He said the value being negotiated often lies in the contracted stream of business that the service provider secures from the parent company after the transfer.&rdquo;</p>
+              <cite>The Hindu, print edition</cite>
+            </blockquote>
+            <div class="nlinks"><a class="link-arrow" href="https://www.thehindu.com/business/why-are-multinationals-selling-their-india-gccs-to-it-service-companies-explained/article71803702.ece" target="_blank" rel="noopener noreferrer">Read the article online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="link-arrow" href="/assets/img/press/the-hindu-2026-12-11-clipping.jpg" target="_blank" rel="noopener">View the clipping <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+          </div>
+        </article>
         <article class="ncard is-feature" data-type="press">
-          <div class="nthumb"><img src="/assets/img/summit-cm-fadnavis.webp" width="1100" height="618" alt="CM Devendra Fadnavis at the GCCPROs Leadership Summit" loading="lazy" decoding="async"><span class="kind">Featured &middot; The Hans India</span></div>
+          <div class="nthumb"><img src="/assets/img/press/hans-india-2026-08-12.webp" width="1000" height="600" alt="Photo published by The Hans India: CM Devendra Fadnavis speaking at the GCCPROs Leadership Summit podium" loading="lazy" decoding="async"><span class="kind">Featured &middot; Photo &middot; The Hans India</span></div>
           <div class="nbody"><div class="nmeta"><span>The Hans India</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
             <h2>Maharashtra to lead India in Global Capability Centres, says CM Fadnavis</h2>
-            <p>The Hans India reports on CM Devendra Fadnavis&rsquo;s address at the GCCPROs Leadership Summit, where he set out Maharashtra&rsquo;s ambition to become India&rsquo;s top hub for Global Capability Centres.</p>
+            <p>The Hans India reports on CM Devendra Fadnavis&rsquo;s address at the <mark class="nm">GCCPROs</mark> Leadership Summit, where he set out Maharashtra&rsquo;s ambition to become India&rsquo;s top hub for Global Capability Centres.</p>
             <a class="link-arrow" href="https://www.thehansindia.com/news/national/maharashtra-aims-to-become-indias-top-hub-for-global-capability-centres-cm-fadnavis-1108310" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="press">
-          <div class="nthumb"><div class="mast"><b>The Hindu</b><small>National daily &middot; Explained</small></div></div>
-          <div class="nbody">
-            <div class="nmeta"><span>The Hindu</span><span class="dot"></span><time datetime="2026-12-11">11 December 2026</time></div>
-            <h2>Why are multinationals selling their India GCCs to IT service companies?</h2>
-            <p>The Hindu&rsquo;s explainer on GCC sales to IT service firms cites GCCPROs founder and CEO Shammi Prabhakar Singh: the long-term services contract attached to such a deal can be worth more than the captive centre on its own.</p>
-            <a class="link-arrow" href="https://www.thehindu.com/business/why-are-multinationals-selling-their-india-gccs-to-it-service-companies-explained/article71803702.ece" target="_blank" rel="noopener noreferrer">Read the article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </article>
-        <article class="ncard" data-type="press">
-          <div class="nthumb"><div class="mast"><b>The Hitavada</b><small>Nagpur &middot; Business</small></div></div>
+          <div class="nthumb"><img src="/assets/img/press/hitavada-2026-12-08.webp" width="853" height="516" alt="Photo published by The Hitavada with its report on the Technology Track of the Global Nagpur Summit at IIM Nagpur" loading="lazy" decoding="async"><span class="kind">Photo &middot; The Hitavada</span></div>
           <div class="nbody">
             <div class="nmeta"><span>The Hitavada</span><span class="dot"></span><time datetime="2026-12-08">8 December 2026</time></div>
             <h2>Global Nagpur Summit charts a roadmap to make Nagpur a GCC and AI hub</h2>
-            <p>The Hitavada&rsquo;s report on the Technology Track of the 13th Global Nagpur Summit at IIM Nagpur, where Shammi Prabhakar of GCCPROs called for stronger links between local industry, government and global enterprises.</p>
+            <p>The Hitavada&rsquo;s report on the Technology Track of the 13th Global Nagpur Summit at IIM Nagpur, where <mark class="nm">Shammi Prabhakar</mark> of <mark class="nm">GCCPROs</mark> called for stronger links between local industry, government and global enterprises.</p>
             <a class="link-arrow" href="https://www.thehitavada.com/Encyc/2026/12/8/gns-charts-roadmap-to-transform-nagpur-into-global-gcc-ai-hub.html" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
@@ -190,17 +217,17 @@
           <div class="nthumb"><div class="mast"><b>The Live Nagpur</b><small>Nagpur &middot; News</small></div></div>
           <div class="nbody">
             <div class="nmeta"><span>The Live Nagpur</span><span class="dot"></span><time datetime="2026-12-02">2 December 2026</time></div>
-            <h2>GCCPROs to moderate the GCC panel at the Global Nagpur Summit 2026</h2>
-            <p>Shammi Prabhakar of GCCPROs is named among the inaugural speakers on 6 December 2026 and as moderator of the panel &ldquo;GCC: Building Nagpur as a Global GCC Hub&rdquo;.</p>
+            <h2><mark class="nm">GCCPROs</mark> to moderate the GCC panel at the Global Nagpur Summit 2026</h2>
+            <p><mark class="nm">Shammi Prabhakar</mark> of <mark class="nm">GCCPROs</mark> is named among the inaugural speakers on 6 December 2026 and as moderator of the panel &ldquo;GCC: Building Nagpur as a Global GCC Hub&rdquo;.</p>
             <a class="link-arrow" href="https://thelivenagpur.com/2026/12/02/technology-track-of-gns-2026-to-spotlight-nagpurs-rise-as-a-global-gcc-ai-and-cybersecurity-hub/" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
         <article class="ncard" data-type="press">
-          <div class="nthumb"><div class="mast"><b>The Hitavada</b><small>Nagpur &middot; Business</small></div></div>
+          <div class="nthumb"><img src="/assets/img/press/hitavada-2026-12-02.webp" width="869" height="267" alt="Speaker photographs published by The Hitavada with its preview of the Global Nagpur Summit Technology Track" loading="lazy" decoding="async"><span class="kind">Photo &middot; The Hitavada</span></div>
           <div class="nbody">
             <div class="nmeta"><span>The Hitavada</span><span class="dot"></span><time datetime="2026-12-02">2 December 2026</time></div>
             <h2>Technology Track of the Global Nagpur Summit to focus on GCCs, AI and cybersecurity</h2>
-            <p>A preview of the Technology Track at IIM Nagpur, organised by the Nagpur First Foundation, listing Shammi Prabhakar of GCCPROs among the speakers alongside officials from the Government of Maharashtra and the UK government.</p>
+            <p>A preview of the Technology Track at IIM Nagpur, organised by the Nagpur First Foundation, listing <mark class="nm">Shammi Prabhakar</mark> of <mark class="nm">GCCPROs</mark> among the speakers alongside officials from the Government of Maharashtra and the UK government.</p>
             <a class="link-arrow" href="https://www.thehitavada.com/Encyc/2026/12/2/technology-track-of-gns-2026-to-highlight-nagpurs-rise-as-gcc-ai-and-cybersecurity-hub.html" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
@@ -209,16 +236,16 @@
           <div class="nbody">
             <div class="nmeta"><span>Directorate General of Information and Public Relations, Government of Maharashtra</span><span class="dot"></span><time datetime="2026-08-11">11 August 2026</time></div>
             <h2>Maharashtra resolves to become India&rsquo;s most preferred destination for Global Capability Centres</h2>
-            <p>The Maharashtra government&rsquo;s official press release on the Chief Minister&rsquo;s address at the summit, issued the same evening by the Pune District Information Office. In Marathi.</p>
+            <p>The Maharashtra government&rsquo;s official press release on the Chief Minister&rsquo;s address at the <mark class="nm">GCCPROs</mark> Leadership Summit in Pune, issued the same evening by the Pune District Information Office. In Marathi.</p>
             <a class="link-arrow" href="https://www.mahasamvad.in/210478/" target="_blank" rel="noopener noreferrer">Read the release <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
         <article class="ncard" data-type="press">
-          <div class="nthumb"><div class="mast"><b>Sahyadri Startups</b><small>Startup ecosystem &middot; India</small></div></div>
+          <div class="nthumb"><img src="/assets/img/press/sahyadri-startups-2026-08-12.webp" width="730" height="438" alt="Photo published by Sahyadri Startups: the Chief Minister on stage at the GCCPROs Leadership Summit 2026" loading="lazy" decoding="async"><span class="kind">Photo &middot; Sahyadri Startups</span></div>
           <div class="nbody">
             <div class="nmeta"><span>Sahyadri Startups</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
             <h2>Maharashtra targets 400 new GCCs, &#8377;50,000 crore investment and 4 lakh jobs</h2>
-            <p>Coverage of the Chief Minister&rsquo;s address, quoting him congratulating GCCPROs for convening the room and setting out why Pune represents the evolution of India&rsquo;s GCC story.</p>
+            <p>Coverage of the Chief Minister&rsquo;s address, quoting him congratulating <mark class="nm">GCCPROs</mark> for convening the room and setting out why Pune represents the evolution of India&rsquo;s GCC story.</p>
             <a class="link-arrow" href="https://sahyadristartups.com/spotlight/gccpros-leadership-summit-2026-maharashtra-targets-400-new-gccs-inr-50000-crore-investment-and-4-lakh-jobs/" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
@@ -227,7 +254,7 @@
           <div class="nbody">
             <div class="nmeta"><span>State Transformation Commission, Government of Uttar Pradesh</span><span class="dot"></span><time datetime="2026-08-17">17 August 2026</time></div>
             <h2>UP&rsquo;s State Transformation Commission CEO delivers a special address at the summit</h2>
-            <p>Shri Manoj Kumar Singh, IAS, Chief Executive Officer of the State Transformation Commission, on the engagement that builds on the MoU between STC and GCCPROs.</p>
+            <p>Shri Manoj Kumar Singh, IAS, Chief Executive Officer of the State Transformation Commission, on the engagement that builds on the MoU between STC and <mark class="nm">GCCPROs</mark>.</p>
             <a class="link-arrow" href="https://www.linkedin.com/posts/state-transformation-commission_statetransformationcommission-uttarpradesh-activity-7495032899667193856-0ihT" target="_blank" rel="noopener noreferrer">Read the post <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
@@ -235,8 +262,8 @@
           <div class="nthumb"><div class="mast"><b>Government of UP</b><small>Official record &middot; MoU</small></div></div>
           <div class="nbody">
             <div class="nmeta"><span>State Transformation Commission, Government of Uttar Pradesh</span><span class="dot"></span><time datetime="2026-07-08">8 July 2026</time></div>
-            <h2>Uttar Pradesh signs a Memorandum of Understanding with GCCPROs</h2>
-            <p>Signed by Shri Manoj Kumar Singh, IAS, CEO of the State Transformation Commission, and Shammi Prabhakar Singh, Founder of GCCPROs, to accelerate GCC growth across the state, beginning with Noida, Greater Noida and Lucknow. Published in the Commission&rsquo;s office orders.</p>
+            <h2>Uttar Pradesh signs a Memorandum of Understanding with <mark class="nm">GCCPROs</mark></h2>
+            <p>Signed by Shri Manoj Kumar Singh, IAS, CEO of the State Transformation Commission, and <mark class="nm">Shammi Prabhakar Singh</mark>, Founder of <mark class="nm">GCCPROs</mark>, to accelerate GCC growth across the state, beginning with Noida, Greater Noida and Lucknow. Published in the Commission&rsquo;s office orders.</p>
             <a class="link-arrow" href="https://transform.up.gov.in/assets/reports/mou/gccpros_mou.pdf" target="_blank" rel="noopener noreferrer">Read the MoU (PDF) <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
@@ -244,8 +271,8 @@
           <div class="nthumb"><div class="mast"><b>Protiviti India</b><small>Silver Partner &middot; LinkedIn</small></div></div>
           <div class="nbody">
             <div class="nmeta"><span>Protiviti India Member Firm</span><span class="dot"></span><time datetime="2026-08-19">19 August 2026</time></div>
-            <h2>Talent roles and bottlenecks, from the GCCPROs panel floor</h2>
-            <p>Protiviti Managing Director Nancy Bhatt on a panel with Anthony Hayward (Hardskills), Kalpesh Seta (TomTom) and Ashutosh Sharma (Checkmarx), moderated by GCCPROs CEO Shammi Prabhakar Singh.</p>
+            <h2>Talent roles and bottlenecks, from the <mark class="nm">GCCPROs</mark> panel floor</h2>
+            <p>Protiviti Managing Director Nancy Bhatt on a panel with Anthony Hayward (Hardskills), Kalpesh Seta (TomTom) and Ashutosh Sharma (Checkmarx), moderated by <mark class="nm">GCCPROs</mark> CEO <mark class="nm">Shammi Prabhakar Singh</mark>.</p>
             <a class="link-arrow" href="https://www.linkedin.com/posts/protiviti-india-member-firm_gccpros-globalcapabilitycenters-protiviti-activity-7495788415842484224-Saa-" target="_blank" rel="noopener noreferrer">Read the post <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
@@ -254,7 +281,7 @@
           <div class="nbody">
             <div class="nmeta"><span>Bosch Global Software Technologies</span><span class="dot"></span><time datetime="2026-08-17">17 August 2026</time></div>
             <h2>India&rsquo;s GCC conversation shifts from capability building to business impact</h2>
-            <p>Bosch on the GCCPROs Leadership Summit: Gopinath R Mujumdar, Centre Head at BGSW Pune, on the &ldquo;Emerging Industries and Domains&rdquo; panel, and the three shifts shaping the GCC of tomorrow.</p>
+            <p>Bosch on the <mark class="nm">GCCPROs</mark> Leadership Summit: Gopinath R Mujumdar, Centre Head at BGSW Pune, on the &ldquo;Emerging Industries and Domains&rdquo; panel, and the three shifts shaping the GCC of tomorrow.</p>
             <a class="link-arrow" href="https://www.linkedin.com/posts/bosch-global-software-technologies_gccleadership-bgsw-artificialintelligence-activity-7495109695603499008-wcXh" target="_blank" rel="noopener noreferrer">Read the post <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
@@ -262,7 +289,7 @@
           <div class="nthumb"><div class="mast"><b>Protiviti India</b><small>Silver Partner &middot; LinkedIn</small></div></div>
           <div class="nbody">
             <div class="nmeta"><span>Protiviti India Member Firm</span><span class="dot"></span><time datetime="2026-08-14">14 August 2026</time></div>
-            <h2>Protiviti joins the GCCPROs Leadership Summit 2026 as Silver Partner</h2>
+            <h2>Protiviti joins the <mark class="nm">GCCPROs</mark> Leadership Summit 2026 as Silver Partner</h2>
             <p>Protiviti&rsquo;s account of the Pune summit: the Chief Minister as Chief Guest, a roundtable with 19 CEOs, and the expanding mandate of India&rsquo;s Global Capability Centres.</p>
             <a class="link-arrow" href="https://www.linkedin.com/posts/protiviti-india-member-firm_gccprosleadershipsummit2026-globalcapabilitycenters-activity-7493955518026268672-Fmhp" target="_blank" rel="noopener noreferrer">Read the post <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
@@ -277,16 +304,16 @@
           </div>
         </article>
         <article class="ncard" data-type="press">
-          <div class="nthumb"><div class="mast"><b>The Bridge Chronicle</b><small>Pune &middot; news</small></div></div>
+          <div class="nthumb"><img src="/assets/img/press/bridge-chronicle-2026-08-12.webp" width="1000" height="562" alt="Photo published by The Bridge Chronicle: the stage at the GCCPROs Leadership Summit 2026 in Pune" loading="lazy" decoding="async"><span class="kind">Photo &middot; The Bridge Chronicle</span></div>
           <div class="nbody"><div class="nmeta"><span>The Bridge Chronicle</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
-            <h2>Fadnavis targets 400 new GCCs, <span class="rupee">&#8377;</span>50,000 crore and 4 lakh jobs at the GCCPROs Summit</h2>
+            <h2>Fadnavis targets 400 new GCCs, <span class="rupee">&#8377;</span>50,000 crore and 4 lakh jobs at the <mark class="nm">GCCPROs</mark> Summit</h2>
             <p>CM Devendra Fadnavis outlined Maharashtra&rsquo;s plan to expand GCCs beyond Mumbai and Pune.</p>
             <a class="link-arrow" href="https://www.thebridgechronicle.com/pune/maharashtra-gcc-expansion-beyond-mumbai-pune-fadnavis-agn97" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="press">
           <div class="nthumb"><img src="/assets/img/summit-roundtable-640.webp" width="640" height="360" alt="Closed-door roundtable at the GCCPROs Leadership Summit" loading="lazy" decoding="async"><span class="kind">ANI &middot; IndiaTimes</span></div>
           <div class="nbody"><div class="nmeta"><span>ANI &middot; IndiaTimes</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
-            <h2>CM Fadnavis holds roundtable with 19 CEOs at the GCCPROs Leadership Summit</h2>
+            <h2>CM Fadnavis holds roundtable with 19 CEOs at the <mark class="nm">GCCPROs</mark> Leadership Summit</h2>
             <p>A closed roundtable with 19 top CEOs on Maharashtra&rsquo;s GCC growth agenda.</p>
             <a class="link-arrow" href="https://www.indiatimes.com/news/cm-fadnavis-holds-roundtable-with-19-ceos-at-gccpros-leadership-summit/amp_articleshow/133180684.html" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
@@ -294,13 +321,13 @@
           <div class="nthumb"><img src="/assets/img/summit-lamp-lighting-640.webp" width="640" height="360" alt="Lamp lighting at the GCC Leadership Summit 2026" loading="lazy" decoding="async"><span class="kind">Video &middot; MSN</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></span></div>
           <div class="nbody"><div class="nmeta"><span>MSN &middot; ANI</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
             <h2>Fadnavis and Sunetra Pawar highlight Maharashtra&rsquo;s growth story at the GCC Leadership Summit 2026</h2>
-            <p>Video coverage featuring the Chief Minister and Deputy Chief Minister.</p>
+            <p>Video coverage from the <mark class="nm">GCCPROs</mark> Leadership Summit 2026, featuring the Chief Minister and Deputy Chief Minister.</p>
             <a class="link-arrow" href="https://www.msn.com/en-in/news/other/fadnavis-sunetra-pawar-highlight-maharashtra-s-growth-story-at-gcc-leadership-summit-2026/vi-AA29UdCQ" target="_blank" rel="noopener noreferrer">Watch the video <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="press">
-          <div class="nthumb"><div class="mast"><b>My Pune Pulse</b><small>Pune &middot; news</small></div></div>
+          <div class="nthumb"><img src="/assets/img/press/my-pune-pulse-2026-08-12.webp" width="1000" height="665" alt="Photo published by My Pune Pulse: the GCC Industry @ 2030 book launch at the GCCPROs Leadership Summit" loading="lazy" decoding="async"><span class="kind">Photo &middot; My Pune Pulse</span></div>
           <div class="nbody"><div class="nmeta"><span>My Pune Pulse</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
-            <h2>Maharashtra targets 400 new GCCs and 4 lakh jobs: CM Fadnavis at GCCPROs Summit</h2>
+            <h2>Maharashtra targets 400 new GCCs and 4 lakh jobs: CM Fadnavis at <mark class="nm">GCCPROs</mark> Summit</h2>
             <p><span class="rupee">&#8377;</span>50,000 crore in investment and four lakh high-skilled jobs for the state.</p>
             <a class="link-arrow" href="https://www.mypunepulse.com/maharashtra-targets-400-new-global-capability-centres-%E2%82%B950000-crore-investment-and-4-lakh-high-skilled-jobs-cm-fadnavis/" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
@@ -308,27 +335,27 @@
           <div class="nthumb"><div class="mast"><b lang="mr">लोकसत्ता</b><small>Loksatta &middot; Marathi press</small></div></div>
           <div class="nbody"><div class="nmeta"><span>Loksatta</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
             <h2>Maharashtra&rsquo;s GCC policy puts Pune, Nashik and Nagpur in focus</h2>
-            <p>The state eyes new Global Capability Centre destinations beyond its two largest cities.</p>
+            <p>The state eyes new Global Capability Centre destinations beyond its two largest cities, as the Chief Minister set out at the <mark class="nm">GCCPROs</mark> Leadership Summit.</p>
             <a class="link-arrow" href="https://www.loksatta.com/maharashtra/maharashtra-gcc-policy-devendra-fadnavis-pune-nashik-nagpur-marathi-news-rak-94-6073665/" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="press">
           <div class="nthumb"><div class="mast"><b>Prokerala</b><small>News wire</small></div></div>
           <div class="nbody"><div class="nmeta"><span>Prokerala</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time></div>
             <h2>Maharashtra aims to become India&rsquo;s top hub for GCCs: CM Fadnavis</h2>
-            <p>The Chief Minister&rsquo;s remarks at the GCCPROs Leadership Summit.</p>
+            <p>The Chief Minister&rsquo;s remarks at the <mark class="nm">GCCPROs</mark> Leadership Summit.</p>
             <a class="link-arrow" href="https://www.prokerala.com/news/articles/a1799246.html" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="government">
           <div class="nthumb"><div class="mast mast--gov"><b>CM Devendra Fadnavis</b><small>Official &middot; X</small></div></div>
           <div class="nbody"><div class="nmeta"><span>Official handle</span><span class="dot"></span><time datetime="2026-08-11">11 August 2026</time></div>
-            <h2>CM Devendra Fadnavis on the GCCPROs Leadership Summit</h2>
+            <h2>CM Devendra Fadnavis on the <mark class="nm">GCCPROs</mark> Leadership Summit</h2>
             <p>The Chief Minister shared highlights from the summit in Pune.</p>
             <a class="link-arrow" href="https://x.com/Dev_Fadnavis/status/2087223094247326061" target="_blank" rel="noopener noreferrer">View the post <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="government">
           <div class="nthumb"><img src="/assets/img/summit-panel.webp" srcset="/assets/img/summit-panel-640.webp 640w, /assets/img/summit-panel.webp 1100w, /assets/img/summit-panel-1600.webp 1600w" sizes="(max-width:760px) 100vw, 45vw" width="1100" height="618" alt="Stage at the GCC Leadership Summit, Pune" loading="lazy" decoding="async"><span class="kind">Video &middot; CMO</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></span></div>
           <div class="nbody"><div class="nmeta"><span>CMO Maharashtra</span><span class="dot"></span><time datetime="2026-08-11">11 August 2026</time></div>
-            <h2>Watch: CM Fadnavis&rsquo;s full address at the GCCPROs Leadership Summit</h2>
+            <h2>Watch: CM Fadnavis&rsquo;s full address at the <mark class="nm">GCCPROs</mark> Leadership Summit</h2>
             <p>The Chief Minister&rsquo;s Office released the full address.</p>
             <a class="link-arrow" href="https://www.facebook.com/CMOMaharashtra/videos/1595002602139570/" target="_blank" rel="noopener noreferrer">Watch the video <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
@@ -336,34 +363,34 @@
           <div class="nthumb"><div class="mast mast--gov"><b>Invest UP</b><small>Government of Uttar Pradesh</small></div></div>
           <div class="nbody"><div class="nmeta"><span>Government of Uttar Pradesh</span><span class="dot"></span><time datetime="2026-07-09">9 July 2026</time></div>
             <h2>Official state communication on the GCC agenda</h2>
-            <p>Published on the Invest UP portal, referencing GCCPROs and the state&rsquo;s engagement with the GCC community under the State Transformation Commission.</p>
+            <p>Published on the Invest UP portal, referencing <mark class="nm">GCCPROs</mark> and the state&rsquo;s engagement with the GCC community under the State Transformation Commission.</p>
             <a class="link-arrow" href="https://invest.up.gov.in/wp-content/uploads/2026/07/1-%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%9F_090726.pdf" target="_blank" rel="noopener noreferrer">Read the document <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="press">
           <div class="nthumb"><div class="mast"><b lang="hi">दैनिक जागरण</b><small>Lucknow edition &middot; page 11</small></div></div>
           <div class="nbody"><div class="nmeta"><span>Dainik Jagran</span><span class="dot"></span><time datetime="2026-07-09">9 July 2026</time></div>
-            <h2>GCCPROs featured in Dainik Jagran&rsquo;s Lucknow edition</h2>
+            <h2><mark class="nm">GCCPROs</mark> featured in Dainik Jagran&rsquo;s Lucknow edition</h2>
             <p>One of India&rsquo;s largest Hindi dailies on Uttar Pradesh&rsquo;s push to attract GCC investment.</p>
             <a class="link-arrow" href="https://epaper.jagran.com/epaper/image-09-Jul-2026-edition-lucknow-page_11-4635-111-11.html" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="press">
-          <div class="nthumb"><div class="mast"><b>YourStory</b><small>Roundtable feature</small></div></div>
+          <div class="nthumb"><img src="/assets/img/press/yourstory-2026-03.webp" width="800" height="400" alt="Photo published by YourStory with its roundtable report on scaling AI in GCCs" loading="lazy" decoding="async"><span class="kind">Photo &middot; YourStory</span></div>
           <div class="nbody"><div class="nmeta"><span>YourStory</span><span class="dot"></span><time datetime="2026-03-11">11 March 2026</time></div>
             <h2>From pilots to production: what it really takes to scale AI in GCCs</h2>
-            <p>GCCPROs founder Shammi Prabhakar joined leaders from NielsenIQ, Vertiv, XPO, Kimberly-Clark, Ecolab, Sulzer, Kyndryl, Quess Corp and Allvue Systems at a closed-door roundtable in Pune.</p>
+            <p><mark class="nm">GCCPROs</mark> founder <mark class="nm">Shammi Prabhakar</mark> joined leaders from NielsenIQ, Vertiv, XPO, Kimberly-Clark, Ecolab, Sulzer, Kyndryl, Quess Corp and Allvue Systems at a closed-door roundtable in Pune.</p>
             <a class="link-arrow" href="https://yourstory.com/2026/03/pilots-to-production-what-really-takes-scale-ai-in-gccs" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="community">
           <div class="nthumb"><div class="mast mast--com"><b>ICAI GCC</b><small>Founder profile</small></div></div>
           <div class="nbody"><div class="nmeta"><span>Institute of Chartered Accountants of India</span><span class="dot"></span><span>2026</span></div>
-            <h2>GCCPROs founder Shammi Prabhakar featured on the ICAI GCC platform</h2>
+            <h2><mark class="nm">GCCPROs</mark> founder <mark class="nm">Shammi Prabhakar</mark> featured on the ICAI GCC platform</h2>
             <p>Recognising his work building and scaling Global Capability Centres across India and the Philippines.</p>
             <a class="link-arrow" href="https://gcc.icai.org/ca-shammi-prabhakar/" target="_blank" rel="noopener noreferrer">View the profile <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="community">
           <div class="nthumb"><img src="/assets/img/founder-with-cm.webp" width="540" height="720" alt="GCCPROs founder Shammi Prabhakar with Chief Minister Devendra Fadnavis" loading="lazy" decoding="async" style="object-position:center 20%"><span class="kind">LinkedIn</span></div>
           <div class="nbody"><div class="nmeta"><span>LinkedIn</span><span class="dot"></span><span>2026</span></div>
-            <h2>GCCPROs founder meets the Chief Minister of Maharashtra</h2>
+            <h2><mark class="nm">GCCPROs</mark> founder meets the Chief Minister of Maharashtra</h2>
             <p>A meeting on the state&rsquo;s GCC investment strategy that led the Government of Maharashtra to extend patronage to the GCC Leadership Summit 2026.</p>
             <a class="link-arrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7467467713515327489/" target="_blank" rel="noopener noreferrer">View the post <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>

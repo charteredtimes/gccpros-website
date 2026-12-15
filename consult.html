@@ -146,6 +146,90 @@
 @media(max-width:1100px){.mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.gtm-layers,.gtm-cols{grid-template-columns:minmax(0,1fr)}.gtm-rule{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mkt-grid{grid-template-columns:minmax(0,1fr)}.gtm-card,.gtm-panel,.mkt-card{padding:22px}.gtm-cta .btn{width:100%}}
+/* consulting revamp: beyond GCCs + advisory architecture (16 Dec 2026) */
+.hero-trust{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hero-trust li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--brand-100);font-size:13.5px;font-weight:700;color:var(--brand-700);box-shadow:var(--sh-1)}
+.hero-trust li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.byd{position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,9vw,120px) 0;background:radial-gradient(700px 420px at 92% -10%,rgba(168,198,230,.20),transparent 60%),radial-gradient(600px 400px at -5% 110%,rgba(39,71,125,.45),transparent 60%),var(--navy);color:#B3BECE;scroll-margin-top:calc(var(--nav-h) + 64px)}
+.byd::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(168,198,230,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(168,198,230,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 10%,transparent 75%)}
+.byd-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.byd-eye{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;color:var(--ice)}
+.byd-eye::before{content:"";width:22px;height:1.5px;background:currentColor}
+.byd h2{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.03em;color:#fff;margin:0}
+.byd h2 em{font-style:italic;font-weight:500;color:var(--ice)}
+.byd-head>p{margin:0;font-size:17px;line-height:1.7;color:#C4CEDC;max-width:60ch}
+.byd-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.byd-group{display:flex;flex-direction:column;gap:12px}
+.byd-gh{display:flex;align-items:center;gap:12px;margin:0 0 4px;padding-bottom:14px;border-bottom:1px solid rgba(168,198,230,.18);font-family:var(--serif);font-size:21px;font-weight:600;color:#fff}
+.byd-gh span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--navy);background:var(--ice);border-radius:8px;padding:4px 7px}
+.byd-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.byd-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(168,198,230,.14);transition:background .35s,border-color .35s,transform .5s var(--ease)}
+.byd-list li:hover{background:rgba(168,198,230,.10);border-color:rgba(168,198,230,.38);transform:translateY(-2px)}
+.byd-list i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(168,198,230,.24),rgba(39,71,125,.5));border:1px solid rgba(168,198,230,.28)}
+.byd-list svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.byd-list b{display:block;font-size:16px;font-weight:800;color:#fff;line-height:1.3}
+.byd-list span{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:#AEBACB}
+.byd-list a{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ice);text-decoration:underline;text-underline-offset:3px}
+.byd-list a:hover{color:#fff}
+.byd-proof{margin-top:4px;padding:24px;border-radius:18px;background:linear-gradient(160deg,var(--brand) 0%,var(--navy-2) 100%);border:1px solid rgba(168,198,230,.3)}
+.byd-proof p{margin:0;font-size:14.5px;line-height:1.6;color:#D3DDEA}
+.byd-proof .byd-proof-n{font-family:var(--serif);font-size:clamp(44px,4.4vw,60px);font-weight:700;color:#fff;letter-spacing:-.03em;line-height:1;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.byd-cta{margin-top:4px;padding:22px;border-radius:18px;border:1px dashed rgba(168,198,230,.4);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.byd-cta p{margin:0;font-family:var(--serif);font-style:italic;font-size:19px;color:#fff;line-height:1.35}
+.gtm .arch-trust{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.arch-trust li{padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--brand-100);font-size:13.5px;font-weight:700;color:var(--brand-700)}
+.arch{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+.arch-tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-700);margin-bottom:8px}
+.arch-tag--dark{color:var(--ice)}
+.arch-client{align-self:center;text-align:center;padding:20px 34px;border-radius:20px;background:var(--surface);border:1.5px solid var(--brand);box-shadow:var(--sh-2)}
+.arch-client b{display:block;font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:600;color:var(--ink)}
+.arch-flow{display:flex;justify-content:center;gap:clamp(32px,8vw,120px)}
+.arch-arrow{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-700)}
+.arch-arrow--down::before,.arch-arrow--up::after{content:"";width:2px;height:26px;background:var(--brand)}
+.arch-arrow--down::after,.arch-arrow--up::before{content:"";width:10px;height:10px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand)}
+.arch-arrow--down::after{transform:rotate(45deg);margin-top:-8px}
+.arch-arrow--up::before{transform:rotate(-135deg);margin-bottom:-8px}
+.arch-firm{padding:clamp(22px,3vw,36px);border-radius:var(--r-xl);background:radial-gradient(520px 320px at 100% 0%,rgba(168,198,230,.2),transparent 60%),var(--navy)}
+.arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.arch-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-1);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.arch-card:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
+.arch-firm .arch-card{background:rgba(255,255,255,.05);border-color:rgba(168,198,230,.2);box-shadow:none}
+.arch-firm .arch-card:hover{background:rgba(168,198,230,.09)}
+.arch-n{margin:0;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-700)}
+.arch-firm .arch-n{color:var(--ice)}
+.arch-card h3{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--ink);margin:8px 0 10px;letter-spacing:-.01em}
+.arch-firm .arch-card h3{color:#fff}
+.arch-card>p:not(.arch-n):not(.arch-big){margin:0 0 18px;font-size:15px;line-height:1.65;color:var(--muted)}
+.arch-firm .arch-card>p:not(.arch-n):not(.arch-big){color:#B9C4D4}
+.arch-card small{display:block;margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;line-height:1.45;color:var(--brand-700)}
+.arch-firm .arch-card small{color:var(--ice)}
+.arch-seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:auto}
+.arch-seats i{aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(168,198,230,.45)}
+.arch-seats i.on{background:var(--ice);border-color:var(--ice)}
+.arch-big{margin:auto 0 0;font-family:var(--serif);font-size:clamp(48px,4.6vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1;color:#fff}
+.arch-split{display:flex;gap:4px;margin-top:auto;height:30px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em}
+.arch-split span{display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--navy)}
+.arch-split span:first-child{background:#fff}
+.arch-split span:last-child{background:rgba(168,198,230,.55)}
+.arch-band{margin:16px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:22px 28px;border-radius:var(--r-lg);background:linear-gradient(90deg,var(--brand-700),var(--brand));text-align:center}
+.arch-band b{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:600;color:#fff;letter-spacing:-.01em}
+.arch-band span{font-size:15px;font-weight:600;color:var(--ice-2)}
+.arch-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}
+.arch-pay ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.arch-pay li{display:grid;grid-template-columns:auto 34px auto minmax(0,1fr);align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--brand-50);border:1px solid var(--brand-100);font-size:14.5px;font-weight:700;color:var(--ink)}
+.arch-pay li i{height:2px;background:var(--brand);position:relative}
+.arch-pay li i::after{content:"";position:absolute;right:-1px;top:-4px;width:8px;height:8px;border-right:2px solid var(--brand);border-top:2px solid var(--brand);transform:rotate(45deg)}
+.arch-pay li b{justify-self:end;font-size:13px;color:var(--brand-700);font-family:var(--mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.arch-pay li:last-child{background:var(--surface)}
+.arch-pay li:last-child i{background:repeating-linear-gradient(90deg,var(--muted-2) 0 4px,transparent 4px 8px)}
+.arch-pay li:last-child i::after{border-color:var(--muted-2)}
+.gtm .gtm-cta{justify-content:center;text-align:center}
+.gtm .gtm-cta p{flex-basis:100%}
+.mkt-card{border-top:3px solid var(--brand-100)}
+.mkt-card:hover,.mkt-card:target{border-top-color:var(--brand)}
+@media(max-width:1100px){.byd-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.byd-group:last-child{grid-column:1/-1}.byd-group:last-child .byd-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.byd-head{grid-template-columns:minmax(0,1fr)}.arch-grid,.arch-bottom{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.byd-groups{grid-template-columns:minmax(0,1fr)}.byd-group:last-child .byd-list{grid-template-columns:minmax(0,1fr)}.byd-list li{padding:16px}.arch-pay li{grid-template-columns:auto 24px auto;row-gap:4px}.arch-pay li b{grid-column:1/-1;justify-self:start}.arch-client{padding:18px 20px}}
 </style>
 
 <style>
@@ -415,19 +499,61 @@ html{scroll-padding-top:calc(var(--nav-h) + 70px)}
   <div class="orb a"></div><div class="orb b"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
-      <div class="eyebrow eyebrow--pill">GCC setup &amp; scale-up advisory</div>
+      <div class="eyebrow eyebrow--pill">Practitioner-led strategic consulting &middot; GCCs and beyond</div>
       <h1 class="disp">GCC consulting, <span class="grad">from people who have built GCCs.</span></h1>
       <p class="byline">By the <a href="/about">GCCPROs research team</a> &middot; Updated <time data-updated datetime="2026-12-16">16 December 2026</time></p>
-      <p class="hero-tag">Independent advice for boards, CXOs and country heads in the US, UK, Europe and Japan. <b>For the industry. By the industry.</b></p>
+      <p class="hero-tag">Independent advice for boards, CXOs and country heads in the US, UK, Europe and Japan, on GCCs and the decisions around them: location, consolidation, M&amp;A, sell-offs, AI returns, governance and succession. <b>For the industry. By the industry.</b></p>
+      <ul class="hero-trust" aria-label="How we work"><li>Unbiased</li><li>No conflict of interest</li><li>Evidence-backed</li></ul>
       <p class="sub">Work with people who have built and run GCCs themselves: senior operators, not career consultants. Get practical support for setup, growth and transformation, or specialist help with technology, talent, finance and operations.</p>
       <div class="portal-actions"><button class="portal-primary brief-open">Book a consultation now</button><button class="portal-expert expert-open">Register as an expert<small>Selected engagements · $200–$500 / hour</small></button><a class="portal-login" href="/expert-dashboard"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg> Expert login</a></div><p class="portal-private">Expert identities stay private. Every consultation is matched to your brief.</p><section class="hero-network" aria-labelledby="hero-network-title"><div class="hero-network-heading"><h2 id="hero-network-title"><strong>124+</strong> experts onboarded</h2><span>And growing</span></div><div class="expert-counts"><button type="button" class="expert-count" data-capability="Setup &amp; strategy" aria-label="Explore Setup &amp; strategy: 65 GCC heads"><strong data-expert-count="65" aria-hidden="true">65</strong><span class="count-label" aria-hidden="true">GCC heads</span><span class="count-meter" aria-hidden="true"><i style="--count-width:100.0%"></i></span></button><button type="button" class="expert-count" data-capability="Technology &amp; AI" aria-label="Explore Technology &amp; AI: 21 AI &amp; Technology experts"><strong data-expert-count="21" aria-hidden="true">21</strong><span class="count-label" aria-hidden="true">AI &amp; Technology experts</span><span class="count-meter" aria-hidden="true"><i style="--count-width:32.3%"></i></span></button><button type="button" class="expert-count" data-capability="Finance &amp; operations" aria-label="Explore Finance &amp; operations: 27 Finance experts"><strong data-expert-count="27" aria-hidden="true">27</strong><span class="count-label" aria-hidden="true">Finance experts</span><span class="count-meter" aria-hidden="true"><i style="--count-width:41.5%"></i></span></button><button type="button" class="expert-count" data-capability="Leadership &amp; talent" aria-label="Explore Leadership &amp; talent: 7 HR experts"><strong data-expert-count="7" aria-hidden="true">7</strong><span class="count-label" aria-hidden="true">HR experts</span><span class="count-meter" aria-hidden="true"><i style="--count-width:10.8%"></i></span></button></div><p class="hero-network-hint">Select a specialism to explore relevant expertise.</p></section>
     </div>
 
     <div class="botmount reveal" id="gccbot"></div>
   </div>
-</header><nav class="consulting-sections" aria-label="On this page"><div class="wrap"><a href="#how-we-advise">How we advise</a><a href="#by-market">US, UK, Europe, Japan</a><a href="#network">Find expertise</a><a href="#engagements">Engagement options</a><a href="#trust">How it works</a><a href="#join">Join as an expert</a><a class="sec-login" href="/expert-dashboard"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg> Expert login</a></div></nav>
+</header><nav class="consulting-sections" aria-label="On this page"><div class="wrap"><a href="#beyond-gcc">Beyond GCCs</a><a href="#how-we-advise">How we advise</a><a href="#by-market">US, UK, Europe, Japan</a><a href="#network">Find expertise</a><a href="#engagements">Engagement options</a><a href="#trust">How it works</a><a href="#join">Join as an expert</a><a class="sec-login" href="/expert-dashboard"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg> Expert login</a></div></nav>
 
 <!-- WHY -->
+<section class="byd" id="beyond-gcc" aria-labelledby="byd-title"><div class="wrap">
+  <div class="byd-head">
+    <div><p class="byd-eye">BEYOND GCCs</p><h2 id="byd-title">The decisions boards <em>bring to us</em></h2></div>
+    <p>A GCC is often where the question starts. The decision behind it is usually bigger: where to grow, what to combine or sell, how to prove a return on AI, and who leads next. We advise on all of it, with practitioners who have made the same calls.</p>
+  </div>
+  <div class="byd-groups">
+    <div class="byd-group">
+      <p class="byd-gh"><span>01</span>Shape of the business</p>
+      <ul class="byd-list">
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><b>Location strategy</b><span>Where each capability should sit, across countries and cities, and why.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h6v6H4zM14 12h6v6h-6z"/><path d="M10 9h4v6"/></svg></i><div><b>Consolidation</b><span>Folding several centres, vendors or shared services into fewer, stronger ones.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4v6a5 5 0 0 0 5 5h4a5 5 0 0 1 5 5"/><path d="M19 4v6a5 5 0 0 1-3 4.6"/><path d="M3 6l2-2 2 2M17 6l2-2 2 2"/></svg></i><div><b>Mergers and acquisitions</b><span>What a deal does to the capability you are buying, and how to bring it together.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h11"/><path d="M11 8l4 4-4 4"/><path d="M19 5v14"/></svg></i><div><b>Sell-off and divestiture</b><span>When to sell a captive centre, to whom, and what the services contract is really worth. <a href="/newsroom">The Hindu quoted our view, December 2026</a></span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/></svg></i><div><b>Restructuring</b><span>Changing what a unit owns, how it reports and how large it should be.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg></i><div><b>Listing</b><span>Readying operations, controls and governance for a listing.</span></div></li>
+      </ul>
+    </div>
+    <div class="byd-group">
+      <p class="byd-gh"><span>02</span>Performance and returns</p>
+      <ul class="byd-list">
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 6"/><path d="M15 14h5v-5"/></svg></i><div><b>Cost optimisation</b><span>Taking cost out without taking out the capability you depend on.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></i><div><b>Return on AI investment</b><span>Where AI spend is paying back, where it is not, and what to stop.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M10 2h4"/></svg></i><div><b>Efficiency</b><span>Productivity and operating cost, benchmarked against peers.</span></div></li>
+      </ul>
+      <div class="byd-proof">
+        <p class="byd-proof-n"><span data-stat="world">4,892</span></p>
+        <p>verified GCCs worldwide in our own database, across <span data-stat="countries">45</span> countries. Every recommendation starts from that evidence.</p>
+      </div>
+    </div>
+    <div class="byd-group">
+      <p class="byd-gh"><span>03</span>Leadership and control</p>
+      <ul class="byd-list">
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Governance</b><span>Board oversight, decision rights and controls across global operations.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/></svg></i><div><b>Transformation</b><span>Moving a unit from doing the work to owning the outcome.</span></div></li>
+        <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M3 19a5 5 0 0 1 10 0"/><circle cx="17" cy="10" r="2.5"/><path d="M14 19a4 4 0 0 1 7 0"/></svg></i><div><b>Leadership succession</b><span>Planning who leads next, and getting the handover right.</span></div></li>
+      </ul>
+      <div class="byd-cta"><p>Bring us the decision, not a scope document.</p><button type="button" class="btn btn--ice brief-open">Book a consultation</button></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="why practitioner-section" id="practitioner-network"><div class="wrap">
  <div class="shead"><div class="eyebrow">THE GCCPROs EXPERT NETWORK</div><h2 class="disp">Consulting led by<br><em>experienced practitioners</em></h2><p>Our network brings together GCC heads, functional leaders and specialists with operating experience. GCC consulting is our core focus. We also support enterprise teams across industries.</p></div>
  <div class="network-invite"><div class="network-count"><strong>124<span>+</span></strong><div><b>Experts onboarded</b><span class="network-growing"><i aria-hidden="true"></i>More practitioners joining</span></div></div><div class="network-booking"><button class="network-book brief-open">Book a consultation now</button><a href="#network">Explore our expertise</a><p>Tell us the outcome you need. We will propose a suitable expert and confirm the scope and fee.</p></div></div>
@@ -443,19 +569,35 @@ html{scroll-padding-top:calc(var(--nav-h) + 70px)}
      the practice model (three layers, the 80/20 evidence rule, who pays whom) and the four
      headquarters markets the page is written for. Market figures are dated database counts. -->
 <section class="gtm" id="how-we-advise" aria-labelledby="gtm-title"><div class="wrap">
-  <div class="shead"><p class="eyebrow">HOW WE ADVISE</p><h2 id="gtm-title">Independent GCC consulting for <em>boards, CXOs and country heads</em></h2><p>GCCPROs is a practitioner-led consulting firm for companies that run or plan a Global Capability Centre. We sell advice and nothing else, so no build contract, lease or headcount deal shapes what we recommend.</p></div>
-  <div class="gtm-layers">
-    <article class="gtm-card"><p class="gtm-n">01</p><h3>Board of advisors</h3><p>Ten global leaders who have run capability at scale. Four seats are filled so far: three by leaders based in India and one in the UK.</p><span class="gtm-meter" aria-hidden="true"><i style="--w:40%"></i></span><small>4 of 10 seats filled</small></article>
-    <article class="gtm-card"><p class="gtm-n">02</p><h3>Practitioners</h3><p>Senior people who have built or led GCCs, working with us full time or part time. They do the advisory work, matched to each question.</p><span class="gtm-meter" aria-hidden="true"><i style="--w:100%"></i></span><small>Founding cohort closes at 500</small></article>
-    <article class="gtm-card"><p class="gtm-n">03</p><h3>Execution partners</h3><p>A small group of firms known for the quality of their delivery, for when advice has to become a build. Partners cannot pay to be listed.</p><span class="gtm-meter" aria-hidden="true"><i style="--w:100%"></i></span><small>No referral fee. No revenue share.</small></article>
-  </div>
-  <div class="gtm-rule">
-    <div class="gtm-split" aria-hidden="true"><b>80</b><span>/</span><b>20</b></div>
-    <div><p class="eyebrow">ONE RULE FOR EVERY PIECE OF ADVICE</p><h3>At least 80% evidence. At most 20% opinion.</h3><p>The evidence comes from our own data and research: <span data-stat="india">2,576</span> verified GCCs in India and <span data-stat="world">4,892</span> worldwide, across <span data-stat="countries">45</span> countries. Opinion is labelled as opinion.</p><div class="gtm-bar" aria-hidden="true"><i></i><i></i></div></div>
-  </div>
-  <div class="gtm-cols">
-    <div class="gtm-panel"><h3>Decisions we advise on</h3><ul class="gtm-chips"><li>Location strategy</li><li>Consolidation</li><li>Mergers and acquisitions</li><li>Divestiture</li><li>Restructuring</li><li>Listing</li><li>Cost optimisation</li><li>Return on AI investment</li><li>Efficiency</li><li>Governance</li><li>Transformation</li><li>Leadership succession</li></ul></div>
-    <div class="gtm-panel"><h3>Who pays whom</h3><ul class="gtm-pay"><li><b>You</b> pay GCCPROs for advice.</li><li><b>Execution partners</b> pay GCCPROs nothing: no listing fee, no referral fee, no share of revenue.</li><li><b>So</b> a recommendation to use a partner is never a sale.</li></ul></div>
+  <div class="shead"><p class="eyebrow">HOW WE ADVISE</p><h2 id="gtm-title">Independent GCC consulting for <em>boards, CXOs and country heads</em></h2><p>GCCPROs is a practitioner-led strategic consulting firm. We sell advice and nothing else, so no build contract, lease or headcount deal shapes what we recommend.</p>
+    <ul class="arch-trust"><li>Unbiased</li><li>No conflict of interest</li><li>Evidence-backed</li></ul></div>
+  <div class="arch">
+    <div class="arch-client"><span class="arch-tag">The client</span><b>Board, CXOs and country heads</b></div>
+    <div class="arch-flow" aria-hidden="true"><span class="arch-arrow arch-arrow--down">Advisory fee</span><span class="arch-arrow arch-arrow--up">Unbiased advice</span></div>
+    <div class="arch-firm">
+      <span class="arch-tag arch-tag--dark">The advisory firm &middot; GCCPROs</span>
+      <div class="arch-grid">
+        <article class="arch-card"><p class="arch-n">Layer 01</p><h3>The Board</h3><p>Ten global leaders across industries and regions, who have run capability at scale.</p>
+          <div class="arch-seats" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <small>4 of 10 seats confirmed: three in India, one in the UK</small></article>
+        <article class="arch-card"><p class="arch-n">Layer 02</p><h3>The Practitioners</h3><p>Leaders who have done the job, not just advised on it. Matched to each question, full time or part time.</p>
+          <p class="arch-big">500</p><small>Founding cohort. 82 leaders expressed interest before launch.</small></article>
+        <article class="arch-card arch-card--rule"><p class="arch-n">The one rule</p><h3>Evidence first</h3><p>Built on our own data and research: <span data-stat="india">2,576</span> verified GCCs in India and <span data-stat="world">4,892</span> worldwide. Opinion is labelled as opinion.</p>
+          <div class="arch-split" aria-hidden="true"><span style="flex:80">80% evidence</span><span style="flex:20">20%</span></div>
+          <small>At least 80% evidence. At most 20% opinion.</small></article>
+      </div>
+    </div>
+    <div class="arch-band"><b>We recommend. We take nothing.</b><span>No referral fee. No revenue share. No deal of any kind.</span></div>
+    <div class="arch-bottom">
+      <article class="arch-card"><p class="arch-n">Layer 03</p><h3>The Execution Partners</h3><p>Global firms picked for the quality of their delivery, not the size of their brand, for when advice has to become a build. Partners cannot pay to be listed.</p></article>
+      <article class="arch-card arch-pay"><p class="arch-n">Who pays whom</p>
+        <ul>
+          <li><span>Client</span><i aria-hidden="true"></i><span>GCCPROs</span><b>Advice fee only</b></li>
+          <li><span>Client</span><i aria-hidden="true"></i><span>Partner</span><b>Paid directly</b></li>
+          <li><span>Partner</span><i aria-hidden="true"></i><span>GCCPROs</span><b>Nothing</b></li>
+        </ul>
+        <small>So a recommendation to use a partner is never a sale.</small></article>
+    </div>
   </div>
   <div class="gtm-cta"><button type="button" class="btn btn--primary brief-open">Book a consultation</button><button type="button" class="btn btn--ghost expert-open">Join as a practitioner</button><p>Delivery firms that want to be considered as execution partners can send a capability deck to <a href="mailto:admin@gccpros.com">admin@gccpros.com</a>.</p></div>
 </div></section>
