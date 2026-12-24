@@ -50,13 +50,13 @@
       "label": "Domain (function run)",
       "note": "Most GCCs run several functions, so a centre appears under every domain it operates. These deliberately add up to more than the total.",
       "multi": true,
-      "India": [["Engineering & R&D",2024],["Operations & Business Excellence",729],["Finance & Accounting",597],["Customer Operations",505],["Cybersecurity",288],["Risk & Compliance",284],["HR Shared Services",275],["Supply Chain",256],["Clinical & Medical",97]],
-      "Bengaluru": [["Engineering & R&D",1155],["Operations & Business Excellence",354],["Finance & Accounting",303],["Customer Operations",290],["Cybersecurity",194],["Risk & Compliance",150],["HR Shared Services",140],["Supply Chain",125],["Clinical & Medical",51]],
-      "Pune": [["Engineering & R&D",454],["Finance & Accounting",155],["Operations & Business Excellence",153],["Customer Operations",121],["HR Shared Services",83],["Cybersecurity",70],["Risk & Compliance",65],["Supply Chain",64],["Clinical & Medical",13]],
-      "Hyderabad": [["Engineering & R&D",430],["Operations & Business Excellence",144],["Finance & Accounting",142],["Customer Operations",119],["Risk & Compliance",83],["Cybersecurity",72],["HR Shared Services",71],["Supply Chain",52],["Clinical & Medical",42]],
-      "Delhi NCR": [["Engineering & R&D",343],["Operations & Business Excellence",188],["Finance & Accounting",129],["Customer Operations",105],["Risk & Compliance",63],["HR Shared Services",60],["Cybersecurity",47],["Supply Chain",41],["Clinical & Medical",10]],
-      "Mumbai": [["Engineering & R&D",221],["Operations & Business Excellence",168],["Finance & Accounting",146],["Risk & Compliance",92],["Customer Operations",76],["HR Shared Services",60],["Supply Chain",41],["Cybersecurity",33],["Clinical & Medical",12]],
-      "Chennai": [["Engineering & R&D",290],["Operations & Business Excellence",129],["Finance & Accounting",110],["Customer Operations",80],["HR Shared Services",50],["Supply Chain",48],["Risk & Compliance",45],["Cybersecurity",34],["Clinical & Medical",15]]
+      "India": [["Engineering & R&D",2039],["Operations & Business Excellence",745],["Finance & Accounting",606],["Customer Operations",526],["Cybersecurity",299],["Risk & Compliance",288],["HR Shared Services",282],["Supply Chain",262],["Clinical & Medical",95]],
+      "Bengaluru": [["Engineering & R&D",1160],["Operations & Business Excellence",361],["Finance & Accounting",309],["Customer Operations",298],["Cybersecurity",200],["Risk & Compliance",154],["HR Shared Services",143],["Supply Chain",126],["Clinical & Medical",51]],
+      "Pune": [["Engineering & R&D",457],["Operations & Business Excellence",157],["Finance & Accounting",156],["Customer Operations",124],["HR Shared Services",86],["Cybersecurity",74],["Supply Chain",68],["Risk & Compliance",65],["Clinical & Medical",12]],
+      "Hyderabad": [["Engineering & R&D",436],["Operations & Business Excellence",148],["Finance & Accounting",142],["Customer Operations",122],["Risk & Compliance",83],["Cybersecurity",73],["HR Shared Services",73],["Supply Chain",52],["Clinical & Medical",42]],
+      "Delhi NCR": [["Engineering & R&D",344],["Operations & Business Excellence",189],["Finance & Accounting",132],["Customer Operations",108],["Risk & Compliance",65],["HR Shared Services",60],["Cybersecurity",47],["Supply Chain",42],["Clinical & Medical",10]],
+      "Mumbai": [["Engineering & R&D",221],["Operations & Business Excellence",170],["Finance & Accounting",146],["Risk & Compliance",93],["Customer Operations",78],["HR Shared Services",59],["Supply Chain",42],["Cybersecurity",35],["Clinical & Medical",12]],
+      "Chennai": [["Engineering & R&D",289],["Operations & Business Excellence",130],["Finance & Accounting",111],["Customer Operations",82],["HR Shared Services",50],["Supply Chain",49],["Risk & Compliance",46],["Cybersecurity",35],["Clinical & Medical",15]]
     },
     "size": {
       "label": "Headcount",
@@ -466,6 +466,10 @@
             5
           ],
           [
+            "Risk & Compliance",
+            2
+          ],
+          [
             "Supply Chain",
             2
           ],
@@ -475,10 +479,6 @@
           ],
           [
             "Cybersecurity",
-            1
-          ],
-          [
-            "Risk & Compliance",
             1
           ]
         ],
@@ -626,7 +626,7 @@
           ],
           [
             "Customer Operations",
-            25
+            26
           ],
           [
             "Risk & Compliance",
@@ -825,7 +825,7 @@
           ],
           [
             "HR Shared Services",
-            7
+            8
           ],
           [
             "Cybersecurity",
@@ -833,7 +833,7 @@
           ],
           [
             "Risk & Compliance",
-            2
+            3
           ],
           [
             "Supply Chain",
@@ -972,23 +972,23 @@
         "domain": [
           [
             "Engineering & R&D",
-            217
+            218
           ],
           [
             "Operations & Business Excellence",
-            135
+            136
           ],
           [
             "Finance & Accounting",
-            101
+            104
           ],
           [
             "Customer Operations",
-            73
+            75
           ],
           [
             "Risk & Compliance",
-            51
+            53
           ],
           [
             "HR Shared Services",
@@ -996,7 +996,7 @@
           ],
           [
             "Supply Chain",
-            31
+            32
           ],
           [
             "Cybersecurity",
@@ -1179,7 +1179,7 @@
         "domain": [
           [
             "Engineering & R&D",
-            24
+            23
           ],
           [
             "Operations & Business Excellence",
@@ -1194,15 +1194,15 @@
             7
           ],
           [
-            "HR Shared Services",
-            3
-          ],
-          [
             "Supply Chain",
             3
           ],
           [
             "Cybersecurity",
+            2
+          ],
+          [
+            "HR Shared Services",
             2
           ],
           [
@@ -1374,7 +1374,7 @@
           ],
           [
             "Risk & Compliance",
-            5
+            6
           ],
           [
             "Clinical & Medical",
@@ -1382,7 +1382,7 @@
           ],
           [
             "Cybersecurity",
-            2
+            3
           ],
           [
             "HR Shared Services",
