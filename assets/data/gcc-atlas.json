@@ -1,87 +1,87 @@
 {
   "meta": {
     "source": "GCCPROs verified GCC database",
-    "as_of": "2026-12-30",
-    "total_india": 2590,
-    "total_global": 4880,
-    "multi_city": 859,
+    "as_of": "2026-12-31",
+    "total_india": 2649,
+    "total_global": 4884,
+    "multi_city": 853,
     "countries": 45,
-    "ncr_sum": 514,
+    "ncr_sum": 488,
     "method": "A company that runs centres in more than one city counts once in the national and global totals, and appears in the count for each of those cities. So the city figures add up to more than the national total, and no company is counted twice within one city."
   },
   "scopes": ["India","Bengaluru","Pune","Hyderabad","Delhi NCR","Mumbai","Chennai"],
-  "scope_totals": {"India":2590,"Bengaluru":1398,"Pune":564,"Hyderabad":542,"Delhi NCR":463,"Mumbai":353,"Chennai":367},
+  "scope_totals": {"India":2649,"Bengaluru":1438,"Pune":563,"Hyderabad":550,"Delhi NCR":439,"Mumbai":309,"Chennai":366},
   "scope_note": {
-    "Delhi NCR": "Gurugram, Noida, New Delhi, Greater Noida, Manesar and Faridabad together: 463 GCCs. Adding up the city figures gives 514, because some GCCs have offices in more than one of these cities."
+    "Delhi NCR": "Gurugram, Noida, New Delhi, Greater Noida, Manesar and Faridabad together: 439 GCCs. Adding up the city figures gives 488, because some GCCs have offices in more than one of these cities."
   },
   "cities": [
-    ["Bengaluru",1398], ["Pune",564], ["Hyderabad",542], ["Chennai",367], ["Mumbai",353], ["Gurugram",302], ["Noida",130], ["New Delhi",61], ["Coimbatore",49], ["Navi Mumbai",43], ["Kolkata",34], ["Ahmedabad",32], ["Vadodara",27], ["Thiruvananthapuram",19], ["Kochi",17], ["Mohali",11], ["Thane",11], ["Chandigarh",10], ["Gandhinagar",10], ["Greater Noida",9], ["Jaipur",8], ["Indore",7], ["Manesar",7], ["Visakhapatnam",6], ["Mysuru",5], ["Nagpur",5], ["Bhubaneswar",4], ["Mangaluru",4], ["Faridabad",3], ["Hosur",3], ["Madurai",3], ["Aurangabad",2], ["Bhiwadi",2], ["Bhopal",2], ["Goa",2], ["Nashik",2], ["Surat",2]
+    ["Bengaluru",1438], ["Pune",563], ["Hyderabad",550], ["Chennai",366], ["Mumbai",309], ["Gurugram",285], ["Noida",134], ["New Delhi",55], ["Coimbatore",50], ["Navi Mumbai",39], ["Ahmedabad",35], ["Kolkata",32], ["Vadodara",29], ["Thiruvananthapuram",25], ["Kochi",24], ["Mohali",13], ["Chandigarh",10], ["Thane",10], ["Gandhinagar",8], ["Indore",8], ["Jaipur",8], ["Greater Noida",6], ["Mangaluru",6], ["Mysuru",6], ["Nagpur",6], ["Manesar",5], ["Visakhapatnam",5], ["Bhubaneswar",4], ["Madurai",3], ["Aurangabad",2], ["Bhiwadi",2], ["Goa",2], ["Hosur",2], ["Lucknow",2], ["Nashik",2], ["Surat",2]
   ],
-  "cities_single": 19,
-  "cities_one": ["Belagavi","Chengalpattu","Hubballi","Kalyani","Kolhapur","Kozhikode","Lalru","Lucknow","Neemrana","Panaji","Puducherry","Rajkot","Ranipet","Rohtak","Salem","Shimoga","Silvassa","Tumakuru","Vijayawada"],
+  "cities_single": 20,
+  "cities_one": ["Belagavi","Bhopal","Chengalpattu","Cherthala","Faridabad","Hubballi","Kolhapur","Kozhikode","Lalru","Neemrana","Panaji","Puducherry","Ranipet","Rohtak","Salem","Shimoga","Silvassa","Thrissur","Tumakuru","Vijayawada"],
   "by_country": [
-    ["India",2590], ["Philippines",336], ["Poland",295], ["Mexico",226], ["Romania",137], ["Czech Republic",118], ["Portugal",114], ["Hungary",112], ["Brazil",86], ["United Kingdom",80], ["Vietnam",80], ["Malaysia",74], ["Costa Rica",63], ["Slovakia",59], ["South Africa",55], ["Egypt",54], ["Ireland",47], ["Bulgaria",39], ["Colombia",34], ["Germany",34], ["Singapore",32], ["Lithuania",31], ["Chile",22], ["Canada",20], ["Latvia",18], ["Australia",17], ["Estonia",14], ["United Arab Emirates",14], ["Kenya",12], ["Sri Lanka",12], ["Taiwan",10], ["Netherlands",9], ["Thailand",8], ["Morocco",7], ["Argentina",5], ["Austria",3], ["Spain",3], ["Belgium",2], ["Uruguay",2], ["China",1], ["Greece",1], ["Italy",1], ["Serbia",1], ["Switzerland",1], ["Ukraine",1]
+    ["India",2649], ["Poland",321], ["Philippines",318], ["Mexico",173], ["Romania",137], ["Portugal",114], ["Czech Republic",109], ["Hungary",108], ["United Kingdom",83], ["Vietnam",80], ["Brazil",77], ["Malaysia",69], ["Costa Rica",62], ["Slovakia",61], ["Egypt",53], ["South Africa",53], ["Ireland",48], ["Bulgaria",45], ["Lithuania",34], ["Colombia",32], ["Germany",32], ["Singapore",28], ["Spain",27], ["Canada",19], ["Latvia",18], ["Estonia",13], ["Kenya",12], ["Sri Lanka",12], ["United Arab Emirates",12], ["Chile",11], ["Australia",10], ["Taiwan",10], ["Morocco",9], ["Netherlands",8], ["Serbia",8], ["Thailand",8], ["Argentina",5], ["Greece",4], ["Austria",3], ["Uruguay",3], ["Belgium",2], ["China",1], ["Italy",1], ["Switzerland",1], ["Ukraine",1]
   ],
   "dims": {
     "industry": {
       "label": "Industry",
       "note": "Each GCC is classified into exactly one industry, so these add up to the total.",
-      "India": [["Technology: SaaS & Software",407],["BFSI: Banking, FinTech & Capital Markets",311],["Industrial, Engineering & Manufacturing",194],["Technology: Semiconductors & Hardware",166],["Technology: Data, Analytics & AI",149],["Retail, Consumer & FMCG",148],["Automotive & Auto Components",129],["Healthcare & MedTech",117],["Pharma & Life Sciences",101],["Technology: Cybersecurity",101],["Professional Services & Consulting",94],["BFSI: Insurance",91],["Energy, Power & Oil & Gas",83],["Technology: Cloud, Infrastructure & DevTools",78],["Chemicals, Materials & Mining",73],["Logistics & Supply Chain",73],["Media, Advertising & Gaming",71],["Aerospace, Defense & Aviation",59],["Telecom & Networks",59],["Construction & Real Estate",40],["Education & EdTech",24],["Travel, Hospitality & Leisure",22]],
-      "Bengaluru": [["Technology: SaaS & Software",246],["BFSI: Banking, FinTech & Capital Markets",154],["Technology: Semiconductors & Hardware",118],["Technology: Data, Analytics & AI",88],["Retail, Consumer & FMCG",87],["Industrial, Engineering & Manufacturing",75],["Technology: Cybersecurity",71],["Automotive & Auto Components",70],["Healthcare & MedTech",65],["Pharma & Life Sciences",55],["Technology: Cloud, Infrastructure & DevTools",54],["Professional Services & Consulting",52],["BFSI: Insurance",40],["Aerospace, Defense & Aviation",39],["Telecom & Networks",38],["Media, Advertising & Gaming",36],["Energy, Power & Oil & Gas",34],["Logistics & Supply Chain",23],["Chemicals, Materials & Mining",16],["Construction & Real Estate",15],["Education & EdTech",11],["Travel, Hospitality & Leisure",11]],
-      "Pune": [["Technology: SaaS & Software",80],["Industrial, Engineering & Manufacturing",70],["BFSI: Banking, FinTech & Capital Markets",59],["Automotive & Auto Components",57],["Technology: Semiconductors & Hardware",34],["Energy, Power & Oil & Gas",26],["Technology: Data, Analytics & AI",26],["Technology: Cybersecurity",25],["Chemicals, Materials & Mining",23],["BFSI: Insurance",21],["Healthcare & MedTech",20],["Professional Services & Consulting",19],["Technology: Cloud, Infrastructure & DevTools",16],["Logistics & Supply Chain",15],["Pharma & Life Sciences",15],["Retail, Consumer & FMCG",15],["Construction & Real Estate",12],["Telecom & Networks",11],["Media, Advertising & Gaming",10],["Aerospace, Defense & Aviation",6],["Travel, Hospitality & Leisure",3],["Education & EdTech",1]],
-      "Hyderabad": [["Technology: SaaS & Software",91],["BFSI: Banking, FinTech & Capital Markets",78],["Pharma & Life Sciences",45],["Technology: Semiconductors & Hardware",40],["Technology: Data, Analytics & AI",34],["Retail, Consumer & FMCG",25],["Industrial, Engineering & Manufacturing",24],["Healthcare & MedTech",22],["Professional Services & Consulting",21],["BFSI: Insurance",20],["Logistics & Supply Chain",17],["Automotive & Auto Components",16],["Technology: Cloud, Infrastructure & DevTools",16],["Technology: Cybersecurity",15],["Aerospace, Defense & Aviation",14],["Chemicals, Materials & Mining",13],["Construction & Real Estate",13],["Telecom & Networks",13],["Media, Advertising & Gaming",10],["Energy, Power & Oil & Gas",9],["Travel, Hospitality & Leisure",5],["Education & EdTech",1]],
-      "Delhi NCR": [["BFSI: Banking, FinTech & Capital Markets",59],["Technology: SaaS & Software",56],["Professional Services & Consulting",36],["Technology: Data, Analytics & AI",31],["Technology: Semiconductors & Hardware",31],["Industrial, Engineering & Manufacturing",26],["Retail, Consumer & FMCG",23],["Automotive & Auto Components",21],["BFSI: Insurance",20],["Healthcare & MedTech",18],["Telecom & Networks",18],["Construction & Real Estate",16],["Technology: Cloud, Infrastructure & DevTools",16],["Energy, Power & Oil & Gas",15],["Media, Advertising & Gaming",14],["Aerospace, Defense & Aviation",13],["Travel, Hospitality & Leisure",12],["Education & EdTech",10],["Chemicals, Materials & Mining",9],["Pharma & Life Sciences",8],["Technology: Cybersecurity",6],["Logistics & Supply Chain",5]],
-      "Mumbai": [["BFSI: Banking, FinTech & Capital Markets",93],["Technology: SaaS & Software",36],["Professional Services & Consulting",28],["BFSI: Insurance",21],["Energy, Power & Oil & Gas",19],["Technology: Data, Analytics & AI",18],["Logistics & Supply Chain",17],["Media, Advertising & Gaming",16],["Pharma & Life Sciences",16],["Industrial, Engineering & Manufacturing",13],["Technology: Cloud, Infrastructure & DevTools",12],["Retail, Consumer & FMCG",11],["Technology: Semiconductors & Hardware",11],["Chemicals, Materials & Mining",9],["Healthcare & MedTech",9],["Construction & Real Estate",8],["Technology: Cybersecurity",6],["Telecom & Networks",4],["Travel, Hospitality & Leisure",3],["Aerospace, Defense & Aviation",2],["Education & EdTech",1]],
-      "Chennai": [["BFSI: Banking, FinTech & Capital Markets",54],["Industrial, Engineering & Manufacturing",48],["Technology: SaaS & Software",37],["Automotive & Auto Components",29],["Energy, Power & Oil & Gas",26],["Logistics & Supply Chain",21],["Technology: Data, Analytics & AI",20],["Professional Services & Consulting",16],["Technology: Semiconductors & Hardware",15],["Healthcare & MedTech",13],["Retail, Consumer & FMCG",11],["Technology: Cloud, Infrastructure & DevTools",10],["Telecom & Networks",10],["BFSI: Insurance",9],["Chemicals, Materials & Mining",9],["Pharma & Life Sciences",9],["Technology: Cybersecurity",8],["Construction & Real Estate",7],["Education & EdTech",6],["Media, Advertising & Gaming",5],["Aerospace, Defense & Aviation",2],["Travel, Hospitality & Leisure",2]]
+      "India": [["Technology: SaaS & Software",473],["BFSI: Banking, FinTech & Capital Markets",322],["Industrial, Engineering & Manufacturing",173],["Technology: Data, Analytics & AI",163],["Technology: Semiconductors & Hardware",163],["Retail, Consumer & FMCG",148],["Healthcare & MedTech",124],["Automotive & Auto Components",123],["Technology: Cybersecurity",112],["Pharma & Life Sciences",91],["Professional Services & Consulting",90],["Technology: Cloud, Infrastructure & DevTools",85],["BFSI: Insurance",84],["Energy, Power & Oil & Gas",79],["Media, Advertising & Gaming",79],["Logistics & Supply Chain",71],["Telecom & Networks",70],["Chemicals, Materials & Mining",62],["Aerospace, Defense & Aviation",52],["Construction & Real Estate",36],["Education & EdTech",26],["Travel, Hospitality & Leisure",23]],
+      "Bengaluru": [["Technology: SaaS & Software",277],["BFSI: Banking, FinTech & Capital Markets",167],["Technology: Semiconductors & Hardware",119],["Technology: Data, Analytics & AI",95],["Retail, Consumer & FMCG",87],["Technology: Cybersecurity",80],["Automotive & Auto Components",68],["Healthcare & MedTech",67],["Industrial, Engineering & Manufacturing",63],["Technology: Cloud, Infrastructure & DevTools",58],["Pharma & Life Sciences",52],["Professional Services & Consulting",47],["Telecom & Networks",46],["BFSI: Insurance",39],["Media, Advertising & Gaming",37],["Aerospace, Defense & Aviation",36],["Energy, Power & Oil & Gas",31],["Logistics & Supply Chain",22],["Chemicals, Materials & Mining",13],["Travel, Hospitality & Leisure",12],["Construction & Real Estate",11],["Education & EdTech",11]],
+      "Pune": [["Technology: SaaS & Software",95],["Industrial, Engineering & Manufacturing",64],["BFSI: Banking, FinTech & Capital Markets",61],["Automotive & Auto Components",55],["Technology: Data, Analytics & AI",29],["Technology: Semiconductors & Hardware",28],["Energy, Power & Oil & Gas",26],["Technology: Cybersecurity",26],["BFSI: Insurance",21],["Healthcare & MedTech",21],["Chemicals, Materials & Mining",19],["Retail, Consumer & FMCG",17],["Professional Services & Consulting",16],["Technology: Cloud, Infrastructure & DevTools",16],["Logistics & Supply Chain",14],["Pharma & Life Sciences",14],["Media, Advertising & Gaming",12],["Telecom & Networks",11],["Construction & Real Estate",10],["Aerospace, Defense & Aviation",6],["Education & EdTech",1],["Travel, Hospitality & Leisure",1]],
+      "Hyderabad": [["Technology: SaaS & Software",100],["BFSI: Banking, FinTech & Capital Markets",80],["Pharma & Life Sciences",40],["Technology: Semiconductors & Hardware",40],["Technology: Data, Analytics & AI",38],["Retail, Consumer & FMCG",26],["Healthcare & MedTech",23],["Industrial, Engineering & Manufacturing",23],["Professional Services & Consulting",22],["BFSI: Insurance",20],["Logistics & Supply Chain",17],["Telecom & Networks",17],["Technology: Cloud, Infrastructure & DevTools",16],["Automotive & Auto Components",15],["Technology: Cybersecurity",15],["Aerospace, Defense & Aviation",12],["Chemicals, Materials & Mining",12],["Construction & Real Estate",10],["Media, Advertising & Gaming",10],["Energy, Power & Oil & Gas",9],["Travel, Hospitality & Leisure",4],["Education & EdTech",1]],
+      "Delhi NCR": [["Technology: SaaS & Software",64],["BFSI: Banking, FinTech & Capital Markets",60],["Technology: Data, Analytics & AI",30],["Professional Services & Consulting",29],["Technology: Semiconductors & Hardware",26],["BFSI: Insurance",21],["Automotive & Auto Components",20],["Telecom & Networks",20],["Healthcare & MedTech",19],["Industrial, Engineering & Manufacturing",19],["Retail, Consumer & FMCG",18],["Media, Advertising & Gaming",16],["Technology: Cloud, Infrastructure & DevTools",15],["Energy, Power & Oil & Gas",14],["Construction & Real Estate",12],["Travel, Hospitality & Leisure",12],["Aerospace, Defense & Aviation",11],["Education & EdTech",10],["Pharma & Life Sciences",7],["Technology: Cybersecurity",7],["Logistics & Supply Chain",5],["Chemicals, Materials & Mining",4]],
+      "Mumbai": [["BFSI: Banking, FinTech & Capital Markets",85],["Technology: SaaS & Software",38],["Professional Services & Consulting",25],["Energy, Power & Oil & Gas",18],["Technology: Data, Analytics & AI",17],["BFSI: Insurance",15],["Logistics & Supply Chain",15],["Media, Advertising & Gaming",13],["Industrial, Engineering & Manufacturing",12],["Pharma & Life Sciences",12],["Technology: Cloud, Infrastructure & DevTools",12],["Retail, Consumer & FMCG",9],["Healthcare & MedTech",8],["Chemicals, Materials & Mining",6],["Technology: Cybersecurity",5],["Technology: Semiconductors & Hardware",5],["Construction & Real Estate",4],["Telecom & Networks",4],["Travel, Hospitality & Leisure",3],["Aerospace, Defense & Aviation",2],["Education & EdTech",1]],
+      "Chennai": [["BFSI: Banking, FinTech & Capital Markets",56],["Technology: SaaS & Software",44],["Industrial, Engineering & Manufacturing",42],["Energy, Power & Oil & Gas",26],["Automotive & Auto Components",25],["Technology: Data, Analytics & AI",24],["Logistics & Supply Chain",18],["Healthcare & MedTech",15],["Professional Services & Consulting",14],["Technology: Semiconductors & Hardware",13],["Retail, Consumer & FMCG",12],["Telecom & Networks",11],["Technology: Cloud, Infrastructure & DevTools",10],["Technology: Cybersecurity",10],["BFSI: Insurance",9],["Pharma & Life Sciences",9],["Chemicals, Materials & Mining",7],["Education & EdTech",7],["Media, Advertising & Gaming",7],["Construction & Real Estate",4],["Aerospace, Defense & Aviation",2],["Travel, Hospitality & Leisure",1]]
     },
     "generation": {
       "label": "Generation (maturity)",
       "note": "GCCPROs maturity model. Gen 1 runs support and back-office work; Gen 2 owns delivery for a function; Gen 3 owns products, engineering or a global process end to end; Gen 4 holds global P&L or decision rights.",
       "order": ["Gen 1","Gen 2","Gen 3","Gen 4","Not disclosed"],
-      "India": [["Gen 1",466],["Gen 2",679],["Gen 3",671],["Gen 4",314],["Not disclosed",460]],
-      "Bengaluru": [["Gen 1",240],["Gen 2",373],["Gen 3",363],["Gen 4",219],["Not disclosed",203]],
-      "Pune": [["Gen 1",82],["Gen 2",121],["Gen 3",180],["Gen 4",99],["Not disclosed",82]],
-      "Hyderabad": [["Gen 1",101],["Gen 2",124],["Gen 3",144],["Gen 4",98],["Not disclosed",75]],
-      "Delhi NCR": [["Gen 1",52],["Gen 2",118],["Gen 3",148],["Gen 4",88],["Not disclosed",57]],
-      "Mumbai": [["Gen 1",44],["Gen 2",87],["Gen 3",116],["Gen 4",68],["Not disclosed",38]],
-      "Chennai": [["Gen 1",49],["Gen 2",72],["Gen 3",116],["Gen 4",85],["Not disclosed",45]]
+      "India": [["Gen 1",431],["Gen 2",631],["Gen 3",615],["Gen 4",292],["Not disclosed",680]],
+      "Bengaluru": [["Gen 1",225],["Gen 2",355],["Gen 3",335],["Gen 4",208],["Not disclosed",315]],
+      "Pune": [["Gen 1",76],["Gen 2",109],["Gen 3",168],["Gen 4",94],["Not disclosed",116]],
+      "Hyderabad": [["Gen 1",98],["Gen 2",121],["Gen 3",137],["Gen 4",95],["Not disclosed",99]],
+      "Delhi NCR": [["Gen 1",47],["Gen 2",94],["Gen 3",129],["Gen 4",81],["Not disclosed",88]],
+      "Mumbai": [["Gen 1",34],["Gen 2",74],["Gen 3",98],["Gen 4",57],["Not disclosed",46]],
+      "Chennai": [["Gen 1",45],["Gen 2",63],["Gen 3",103],["Gen 4",83],["Not disclosed",72]]
     },
     "domain": {
       "label": "Domain (function run)",
       "note": "Most GCCs run several functions, so a centre appears under every domain it operates. These deliberately add up to more than the total.",
       "multi": true,
-      "India": [["Engineering & R&D",2083],["Operations & Business Excellence",762],["Finance & Accounting",617],["Customer Operations",536],["Cybersecurity",304],["Risk & Compliance",287],["HR Shared Services",286],["Supply Chain",269],["Clinical & Medical",98]],
-      "Bengaluru": [["Engineering & R&D",1184],["Operations & Business Excellence",364],["Finance & Accounting",312],["Customer Operations",302],["Cybersecurity",202],["Risk & Compliance",154],["HR Shared Services",145],["Supply Chain",129],["Clinical & Medical",52]],
-      "Pune": [["Engineering & R&D",466],["Operations & Business Excellence",163],["Finance & Accounting",158],["Customer Operations",125],["HR Shared Services",85],["Cybersecurity",75],["Supply Chain",70],["Risk & Compliance",65],["Clinical & Medical",12]],
-      "Hyderabad": [["Engineering & R&D",442],["Operations & Business Excellence",148],["Finance & Accounting",142],["Customer Operations",122],["Risk & Compliance",81],["Cybersecurity",74],["HR Shared Services",72],["Supply Chain",53],["Clinical & Medical",42]],
-      "Delhi NCR": [["Engineering & R&D",346],["Operations & Business Excellence",191],["Finance & Accounting",131],["Customer Operations",110],["Risk & Compliance",64],["HR Shared Services",60],["Cybersecurity",49],["Supply Chain",43],["Clinical & Medical",10]],
-      "Mumbai": [["Engineering & R&D",221],["Operations & Business Excellence",168],["Finance & Accounting",146],["Risk & Compliance",91],["Customer Operations",78],["HR Shared Services",59],["Supply Chain",41],["Cybersecurity",36],["Clinical & Medical",13]],
-      "Chennai": [["Engineering & R&D",295],["Operations & Business Excellence",132],["Finance & Accounting",114],["Customer Operations",83],["HR Shared Services",52],["Supply Chain",50],["Risk & Compliance",46],["Cybersecurity",35],["Clinical & Medical",15]]
+      "India": [["Engineering & R&D",2169],["Operations & Business Excellence",727],["Finance & Accounting",603],["Customer Operations",545],["Cybersecurity",319],["HR Shared Services",282],["Risk & Compliance",275],["Supply Chain",257],["Clinical & Medical",84]],
+      "Bengaluru": [["Engineering & R&D",1238],["Operations & Business Excellence",347],["Finance & Accounting",313],["Customer Operations",306],["Cybersecurity",215],["Risk & Compliance",153],["HR Shared Services",144],["Supply Chain",121],["Clinical & Medical",46]],
+      "Pune": [["Engineering & R&D",471],["Finance & Accounting",153],["Operations & Business Excellence",153],["Customer Operations",121],["HR Shared Services",81],["Cybersecurity",76],["Supply Chain",67],["Risk & Compliance",63],["Clinical & Medical",10]],
+      "Hyderabad": [["Engineering & R&D",455],["Operations & Business Excellence",147],["Finance & Accounting",139],["Customer Operations",127],["Risk & Compliance",78],["Cybersecurity",73],["HR Shared Services",70],["Supply Chain",51],["Clinical & Medical",38]],
+      "Delhi NCR": [["Engineering & R&D",340],["Operations & Business Excellence",168],["Finance & Accounting",120],["Customer Operations",107],["Risk & Compliance",59],["HR Shared Services",57],["Cybersecurity",46],["Supply Chain",36],["Clinical & Medical",8]],
+      "Mumbai": [["Engineering & R&D",201],["Operations & Business Excellence",140],["Finance & Accounting",128],["Risk & Compliance",81],["Customer Operations",73],["HR Shared Services",55],["Supply Chain",37],["Cybersecurity",33],["Clinical & Medical",9]],
+      "Chennai": [["Engineering & R&D",302],["Operations & Business Excellence",123],["Finance & Accounting",106],["Customer Operations",78],["HR Shared Services",48],["Risk & Compliance",47],["Supply Chain",45],["Cybersecurity",37],["Clinical & Medical",15]]
     },
     "size": {
       "label": "Headcount",
       "order": ["1-100","101-500","501-1000","1001-5000","5000+","Not disclosed"],
-      "India": [["1-100",517],["101-500",976],["501-1000",392],["1001-5000",441],["5000+",115],["Not disclosed",149]],
-      "Bengaluru": [["1-100",257],["101-500",488],["501-1000",218],["1001-5000",281],["5000+",95],["Not disclosed",59]],
-      "Pune": [["1-100",84],["101-500",174],["501-1000",76],["1001-5000",151],["5000+",48],["Not disclosed",31]],
-      "Hyderabad": [["1-100",69],["101-500",170],["501-1000",90],["1001-5000",130],["5000+",60],["Not disclosed",23]],
-      "Delhi NCR": [["1-100",69],["101-500",134],["501-1000",68],["1001-5000",131],["5000+",48],["Not disclosed",13]],
-      "Mumbai": [["1-100",45],["101-500",115],["501-1000",53],["1001-5000",89],["5000+",39],["Not disclosed",12]],
-      "Chennai": [["1-100",36],["101-500",112],["501-1000",55],["1001-5000",97],["5000+",54],["Not disclosed",13]]
+      "India": [["1-100",562],["101-500",997],["501-1000",383],["1001-5000",416],["5000+",110],["Not disclosed",181]],
+      "Bengaluru": [["1-100",292],["101-500",500],["501-1000",214],["1001-5000",268],["5000+",91],["Not disclosed",73]],
+      "Pune": [["1-100",87],["101-500",184],["501-1000",71],["1001-5000",141],["5000+",46],["Not disclosed",34]],
+      "Hyderabad": [["1-100",75],["101-500",175],["501-1000",92],["1001-5000",126],["5000+",57],["Not disclosed",25]],
+      "Delhi NCR": [["1-100",62],["101-500",133],["501-1000",61],["1001-5000",121],["5000+",45],["Not disclosed",17]],
+      "Mumbai": [["1-100",40],["101-500",100],["501-1000",46],["1001-5000",76],["5000+",36],["Not disclosed",11]],
+      "Chennai": [["1-100",43],["101-500",112],["501-1000",54],["1001-5000",92],["5000+",50],["Not disclosed",15]]
     },
     "vintage": {
       "label": "Year established",
       "order": ["Before 2000","2000-2009","2010-2014","2015-2019","2020-2022","2023-2026","Not disclosed"],
-      "India": [["Before 2000",226],["2000-2009",551],["2010-2014",332],["2015-2019",540],["2020-2022",368],["2023-2026",507],["Not disclosed",66]],
-      "Bengaluru": [["Before 2000",132],["2000-2009",301],["2010-2014",178],["2015-2019",311],["2020-2022",218],["2023-2026",226],["Not disclosed",32]],
-      "Pune": [["Before 2000",74],["2000-2009",151],["2010-2014",82],["2015-2019",116],["2020-2022",48],["2023-2026",86],["Not disclosed",7]],
-      "Hyderabad": [["Before 2000",51],["2000-2009",116],["2010-2014",60],["2015-2019",105],["2020-2022",68],["2023-2026",128],["Not disclosed",14]],
-      "Delhi NCR": [["Before 2000",74],["2000-2009",146],["2010-2014",71],["2015-2019",80],["2020-2022",45],["2023-2026",40],["Not disclosed",7]],
-      "Mumbai": [["Before 2000",60],["2000-2009",109],["2010-2014",47],["2015-2019",71],["2020-2022",26],["2023-2026",31],["Not disclosed",9]],
-      "Chennai": [["Before 2000",66],["2000-2009",105],["2010-2014",51],["2015-2019",67],["2020-2022",35],["2023-2026",38],["Not disclosed",5]]
+      "India": [["Before 2000",191],["2000-2009",531],["2010-2014",326],["2015-2019",563],["2020-2022",417],["2023-2026",549],["Not disclosed",72]],
+      "Bengaluru": [["Before 2000",114],["2000-2009",298],["2010-2014",173],["2015-2019",325],["2020-2022",244],["2023-2026",247],["Not disclosed",37]],
+      "Pune": [["Before 2000",67],["2000-2009",143],["2010-2014",81],["2015-2019",117],["2020-2022",53],["2023-2026",95],["Not disclosed",7]],
+      "Hyderabad": [["Before 2000",46],["2000-2009",115],["2010-2014",61],["2015-2019",105],["2020-2022",73],["2023-2026",136],["Not disclosed",14]],
+      "Delhi NCR": [["Before 2000",60],["2000-2009",136],["2010-2014",64],["2015-2019",75],["2020-2022",52],["2023-2026",45],["Not disclosed",7]],
+      "Mumbai": [["Before 2000",44],["2000-2009",99],["2010-2014",41],["2015-2019",63],["2020-2022",23],["2023-2026",31],["Not disclosed",8]],
+      "Chennai": [["Before 2000",60],["2000-2009",101],["2010-2014",49],["2015-2019",69],["2020-2022",40],["2023-2026",41],["Not disclosed",6]]
     }
   },
-  "by_year": [[1985,3],[1986,2],[1987,4],[1988,1],[1989,4],[1990,5],[1991,6],[1992,4],[1993,10],[1994,16],[1995,27],[1996,41],[1997,32],[1998,29],[1999,27],[2000,40],[2001,42],[2002,30],[2003,40],[2004,66],[2005,68],[2006,69],[2007,70],[2008,65],[2009,61],[2010,56],[2011,63],[2012,77],[2013,66],[2014,70],[2015,96],[2016,88],[2017,105],[2018,121],[2019,130],[2020,111],[2021,128],[2022,129],[2023,120],[2024,121],[2025,156],[2026,110]],
+  "by_year": [[1985,1],[1986,2],[1987,3],[1988,1],[1989,4],[1990,5],[1991,5],[1992,4],[1993,7],[1994,15],[1995,21],[1996,36],[1997,27],[1998,29],[1999,19],[2000,38],[2001,42],[2002,28],[2003,44],[2004,65],[2005,65],[2006,69],[2007,67],[2008,58],[2009,55],[2010,52],[2011,58],[2012,75],[2013,70],[2014,71],[2015,99],[2016,91],[2017,112],[2018,124],[2019,137],[2020,118],[2021,145],[2022,154],[2023,135],[2024,139],[2025,168],[2026,107]],
   "top_companies": {
     "Goa": [
       ["Visteon","Visteon Corporation","Automotive & Auto Components"]
@@ -111,8 +111,8 @@
       ["Buck Capability Centre Private Limited","Arthur J. Gallagher & Co.","BFSI: Insurance"],
       ["Acabes International","Arab Bank plc","BFSI: Banking, FinTech & Capital Markets"],
       ["NOV India (National Oilwell Varco)","NOV Inc.","Energy, Power & Oil & Gas"],
-      ["FCI GBS India (Amphenol GBS)","Amphenol Corporation","Technology: Semiconductors & Hardware"],
-      ["Burndy Technology and Global Business Services India","Hubbell Incorporated","Industrial, Engineering & Manufacturing"]
+      ["Prevalent AI India","Prevalent AI Limited","Technology: Cybersecurity"],
+      ["FCI GBS India (Amphenol GBS)","Amphenol Corporation","Technology: Semiconductors & Hardware"]
     ],
     "Noida": [
       ["Barclays Global Service Centre India","Barclays PLC","BFSI: Banking, FinTech & Capital Markets"],
@@ -135,15 +135,14 @@
       ["SS&C Technologies India","SS&C Technologies Holdings Inc","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Bhopal": [
-      ["Andritz Hydro Private Limited","ANDRITZ AG","Energy, Power & Oil & Gas"],
       ["CoreCard Software India","CoreCard Corporation (wholly acquired by Euronet Worldwide Inc.; merger ANNOUNCED Jul 30, 2025; CLOSED Oct 30, 2025 ~$260M)","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Indore": [
       ["S&P Global India","S&P Global Inc","Technology: Data, Analytics & AI"],
       ["Rakuten","Rakuten Group, Inc.","Technology: SaaS & Software"],
-      ["AVL India","AVL List GmbH","Automotive & Auto Components"],
       ["Stewart Title India","Stewart Information Services Corp","BFSI: Insurance"],
-      ["Vena Solutions India","Vena Solutions, Inc.","Technology: SaaS & Software"]
+      ["Vena Solutions India","Vena Solutions, Inc.","Technology: SaaS & Software"],
+      ["Webgility India","Webgility Inc.","Technology: SaaS & Software"]
     ],
     "Jaipur": [
       ["Salesforce India (Salesforce.com India Private Limited)","Salesforce Inc.","Technology: SaaS & Software"],
@@ -154,7 +153,6 @@
     ],
     "Mohali": [
       ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets"],
-      ["Parexel India","Parexel International","Pharma & Life Sciences"],
       ["Cotiviti India","Cotiviti Inc.","BFSI: Insurance"],
       ["Bunge India Business Services Center","Bunge Global SA","Retail, Consumer & FMCG"],
       ["Edifecs Technologies Private Limited","Edifecs, Inc.","Healthcare & MedTech"],
@@ -176,6 +174,8 @@
     ],
     "Mysuru": [
       ["ArisGlobal Software Private Limited","ArisGlobal LLC (Nordic Capital)","Pharma & Life Sciences"],
+      ["Solifi India","Solifi","Technology: SaaS & Software"],
+      ["J. J. Keller India","J. J. Keller & Associates, Inc.","Professional Services & Consulting"],
       ["Meritor India (Cummins)","Cummins Inc. (Meritor acquired 2022)","Automotive & Auto Components"]
     ],
     "Nagpur": [
@@ -205,11 +205,11 @@
       ["Worley India","Worley Limited","Energy, Power & Oil & Gas"],
       ["Jacobs India","Jacobs Solutions Inc.","Professional Services & Consulting"],
       ["Hewlett Packard Enterprise (HPE)","Hewlett Packard Enterprise Company","Technology: Cloud, Infrastructure & DevTools"],
-      ["Colliers India GCC","Colliers International Group Inc.","Construction & Real Estate"],
       ["Orange Business India","Orange S.A.","Professional Services & Consulting"],
-      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing"],
       ["Visteon","Visteon Corporation","Automotive & Auto Components"],
-      ["GlobalFoundries","GlobalFoundries Inc.","Technology: Semiconductors & Hardware"]
+      ["GlobalFoundries","GlobalFoundries Inc.","Technology: Semiconductors & Hardware"],
+      ["Keysight Technologies","Keysight Technologies Inc","Technology: Semiconductors & Hardware"],
+      ["DSV","DSV A/S","Logistics & Supply Chain"]
     ],
     "Madurai": [
       ["Honeywell Technology Solutions","Honeywell International Inc","Industrial, Engineering & Manufacturing"],
@@ -268,12 +268,12 @@
       ["Jacobs India","Jacobs Solutions Inc.","Professional Services & Consulting"],
       ["Infineon Technologies","Infineon Technologies AG","Technology: Semiconductors & Hardware"],
       ["Cimpress India","Cimpress plc","Technology: SaaS & Software"],
-      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing"],
       ["Mott MacDonald India","Mott MacDonald Group Limited","Industrial, Engineering & Manufacturing"],
       ["Sophos India","Sophos Limited (Thoma Bravo)","Technology: Cybersecurity"],
       ["Tetra Pak India","Tetra Laval International S.A.","Retail, Consumer & FMCG"],
       ["Citrin Cooperman India LLP","Citrin Cooperman & Company LLP","Professional Services & Consulting"],
-      ["Vertafore","Vertafore Inc. (Roper Technologies)","BFSI: Insurance"]
+      ["Vertafore","Vertafore Inc. (Roper Technologies)","BFSI: Insurance"],
+      ["Wipfli India","Wipfli LLP","Professional Services & Consulting"]
     ],
     "Bengaluru": [
       ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets"],
@@ -299,10 +299,6 @@
       ["Ericsson India Global Services Private Limited","Telefonaktiebolaget LM Ericsson","Telecom & Networks"],
       ["American Express India","American Express Company","BFSI: Banking, FinTech & Capital Markets"]
     ],
-    "Faridabad": [
-      ["SYSTRA S.A.","SYSTRA S.A.","Industrial, Engineering & Manufacturing"],
-      ["Andritz Hydro Private Limited","ANDRITZ AG","Energy, Power & Oil & Gas"]
-    ],
     "Hyderabad": [
       ["JPMorgan Chase","JPMorgan Chase & Co.","BFSI: Banking, FinTech & Capital Markets"],
       ["HSBC Global Service Centre (GSC)","HSBC Holdings plc","BFSI: Banking, FinTech & Capital Markets"],
@@ -321,6 +317,7 @@
     "Mangaluru": [
       ["EGDK India Private Limited (EG India)","EG A/S","Technology: SaaS & Software"],
       ["Mangalore Infotech Solutions Private Limited (UniCourt India)","UniCourt Inc.","Professional Services & Consulting"],
+      ["Riskonnect India","Riskonnect, Inc.","Technology: SaaS & Software"],
       ["Bose Professional India","Bose Professional","Technology: Semiconductors & Hardware"],
       ["Entrupy India","Entrupy, Inc.","Technology: Data, Analytics & AI"]
     ],
@@ -342,11 +339,11 @@
     ],
     "Chandigarh": [
       ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets"],
-      ["Parexel India","Parexel International","Pharma & Life Sciences"],
       ["Oceaneering India Center","Oceaneering International, Inc.","Energy, Power & Oil & Gas"],
       ["Precisely India","Precisely (Clearlake Capital/Insight Partners)","Technology: SaaS & Software"],
       ["Buck Capability Centre Private Limited","Arthur J. Gallagher & Co.","BFSI: Insurance"],
       ["Basware India Pvt Ltd","Basware Oyj","Technology: SaaS & Software"],
+      ["EquiLend India","EquiLend Holdings LLC","BFSI: Banking, FinTech & Capital Markets"],
       ["Zscaler","Zscaler, Inc.","Technology: Cybersecurity"]
     ],
     "Coimbatore": [
@@ -376,8 +373,6 @@
       ["Orange Business India","Orange S.A.","Professional Services & Consulting"],
       ["Odoo India","Odoo S.A.","Technology: SaaS & Software"],
       ["Tower Research Capital India","Tower Research Capital LLC","BFSI: Banking, FinTech & Capital Markets"],
-      ["Korean Re IFSC Insurance Office (GIFT City)","Korean Reinsurance Company","BFSI: Insurance"],
-      ["Peak Re IFSC Insurance Office (GIFT City)","Peak Reinsurance Company Limited","BFSI: Insurance"],
       ["SS&C Technologies India","SS&C Technologies Holdings Inc","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Navi Mumbai": [
@@ -385,17 +380,16 @@
       ["Morningstar India","Morningstar Inc","BFSI: Banking, FinTech & Capital Markets"],
       ["HERE Technologies India","HERE Technologies (HERE Global B.V.)","Technology: SaaS & Software"],
       ["MAIRE Tecnimont India","MAIRE S.p.A.","Energy, Power & Oil & Gas"],
-      ["Fortrea India","Fortrea Holdings","Pharma & Life Sciences"],
       ["WebMD India (Physicians Interactive India)","Internet Brands","Media, Advertising & Gaming"],
       ["Majesco India","Majesco Software","BFSI: Insurance"],
       ["Henkel","Henkel AG & Co. KGaA","Industrial, Engineering & Manufacturing"],
       ["Dow India GBS","Dow Inc.","Chemicals, Materials & Mining"],
-      ["FirstRand Services Private Limited","FirstRand Group","BFSI: Banking, FinTech & Capital Markets"]
+      ["FirstRand Services Private Limited","FirstRand Group","BFSI: Banking, FinTech & Capital Markets"],
+      ["Mizuho Global Services India Private Limited","Mizuho Financial Group","BFSI: Banking, FinTech & Capital Markets"]
     ],
     "Greater Noida": [
       ["FIS Technology Services India Private Limited","Fidelity National Information Services Inc (FIS)","BFSI: Banking, FinTech & Capital Markets"],
       ["STMicroelectronics India","STMicroelectronics NV","Technology: Semiconductors & Hardware"],
-      ["Covestro","Covestro AG","Chemicals, Materials & Mining"],
       ["Yamaha Motor Research and Development India Pvt. Ltd. (YMRI)","Yamaha Motor Co. Ltd.","Automotive & Auto Components"],
       ["FPT Industrial India","Iveco Group N.V. (Amsterdam, Netherlands / Turin Italy)","Industrial, Engineering & Manufacturing"],
       ["Honda R&D India","Honda Motor Co Ltd","Automotive & Auto Components"]
@@ -425,7 +419,11 @@
       "dims": {
         "size": [
           [
-            "1001-5000",
+            "101-500",
+            7
+          ],
+          [
+            "Not disclosed",
             5
           ],
           [
@@ -433,7 +431,7 @@
             4
           ],
           [
-            "101-500",
+            "1001-5000",
             4
           ],
           [
@@ -448,15 +446,15 @@
         "domain": [
           [
             "Engineering & R&D",
-            11
+            17
           ],
           [
             "Operations & Business Excellence",
-            9
+            10
           ],
           [
             "Finance & Accounting",
-            7
+            9
           ],
           [
             "HR Shared Services",
@@ -467,45 +465,53 @@
             4
           ],
           [
-            "Risk & Compliance",
+            "Supply Chain",
+            3
+          ],
+          [
+            "Cybersecurity",
             2
           ],
           [
-            "Supply Chain",
+            "Risk & Compliance",
             2
           ],
           [
             "Clinical & Medical",
             1
-          ],
-          [
-            "Cybersecurity",
-            1
           ]
         ],
         "vintage": [
           [
-            "2010-2014",
+            "2015-2019",
+            8
+          ],
+          [
+            "2023-2026",
             5
           ],
           [
-            "2015-2019",
-            5
+            "2010-2014",
+            4
+          ],
+          [
+            "2020-2022",
+            4
           ],
           [
             "2000-2009",
             3
-          ],
-          [
-            "2023-2026",
-            3
-          ],
-          [
-            "2020-2022",
-            1
           ]
         ],
         "industry": [
+          [
+            "Industrial, Engineering & Manufacturing",
+            3
+          ],
+          [
+            "Technology: SaaS & Software",
+            3
+          ],
           [
             "BFSI: Banking, FinTech & Capital Markets",
             2
@@ -519,7 +525,15 @@
             2
           ],
           [
-            "Technology: SaaS & Software",
+            "Retail, Consumer & FMCG",
+            2
+          ],
+          [
+            "Technology: Cybersecurity",
+            2
+          ],
+          [
+            "Technology: Data, Analytics & AI",
             2
           ],
           [
@@ -535,23 +549,11 @@
             1
           ],
           [
-            "Industrial, Engineering & Manufacturing",
+            "Media, Advertising & Gaming",
             1
           ],
           [
             "Pharma & Life Sciences",
-            1
-          ],
-          [
-            "Retail, Consumer & FMCG",
-            1
-          ],
-          [
-            "Technology: Cybersecurity",
-            1
-          ],
-          [
-            "Technology: Data, Analytics & AI",
             1
           ],
           [
@@ -561,15 +563,15 @@
         ],
         "generation": [
           [
+            "Not disclosed",
+            11
+          ],
+          [
             "Gen 2",
             5
           ],
           [
             "Gen 3",
-            4
-          ],
-          [
-            "Not disclosed",
             4
           ],
           [
@@ -582,64 +584,64 @@
           ]
         ]
       },
-      "total": 17
+      "total": 24
     },
     "Noida": {
       "dims": {
         "size": [
           [
             "1001-5000",
-            43
+            39
           ],
           [
             "101-500",
-            36
+            39
+          ],
+          [
+            "1-100",
+            17
           ],
           [
             "5000+",
             17
           ],
           [
-            "1-100",
-            14
-          ],
-          [
             "501-1000",
-            14
+            15
           ],
           [
             "Not disclosed",
-            6
+            7
           ]
         ],
         "domain": [
           [
             "Engineering & R&D",
-            102
+            110
           ],
           [
             "Operations & Business Excellence",
-            43
+            39
           ],
           [
             "Finance & Accounting",
-            33
+            32
           ],
           [
             "Customer Operations",
-            28
-          ],
-          [
-            "Cybersecurity",
-            17
+            29
           ],
           [
             "Risk & Compliance",
             17
           ],
           [
+            "Cybersecurity",
+            16
+          ],
+          [
             "HR Shared Services",
-            14
+            15
           ],
           [
             "Clinical & Medical",
@@ -657,23 +659,23 @@
           ],
           [
             "2015-2019",
-            22
+            24
           ],
           [
             "Before 2000",
-            19
+            18
           ],
           [
             "2010-2014",
-            16
-          ],
-          [
-            "2023-2026",
-            8
+            15
           ],
           [
             "2020-2022",
-            6
+            11
+          ],
+          [
+            "2023-2026",
+            7
           ],
           [
             "Not disclosed",
@@ -683,7 +685,7 @@
         "industry": [
           [
             "Technology: SaaS & Software",
-            19
+            23
           ],
           [
             "Technology: Semiconductors & Hardware",
@@ -691,42 +693,42 @@
           ],
           [
             "BFSI: Banking, FinTech & Capital Markets",
-            12
+            13
           ],
           [
             "Technology: Data, Analytics & AI",
             10
           ],
           [
-            "Industrial, Engineering & Manufacturing",
+            "Media, Advertising & Gaming",
             9
           ],
           [
             "Professional Services & Consulting",
-            9
-          ],
-          [
-            "Media, Advertising & Gaming",
             8
           ],
           [
-            "Construction & Real Estate",
-            6
+            "Telecom & Networks",
+            8
+          ],
+          [
+            "Industrial, Engineering & Manufacturing",
+            7
           ],
           [
             "BFSI: Insurance",
-            5
+            6
           ],
           [
             "Education & EdTech",
             5
           ],
           [
-            "Telecom & Networks",
-            5
+            "Energy, Power & Oil & Gas",
+            4
           ],
           [
-            "Energy, Power & Oil & Gas",
+            "Healthcare & MedTech",
             4
           ],
           [
@@ -742,16 +744,12 @@
             3
           ],
           [
-            "Healthcare & MedTech",
+            "Construction & Real Estate",
             3
           ],
           [
             "Pharma & Life Sciences",
             3
-          ],
-          [
-            "Chemicals, Materials & Mining",
-            1
           ],
           [
             "Logistics & Supply Chain",
@@ -760,19 +758,19 @@
         ],
         "generation": [
           [
-            "Gen 4",
+            "Not disclosed",
             36
           ],
           [
-            "Gen 3",
-            31
+            "Gen 4",
+            35
           ],
           [
-            "Gen 2",
+            "Gen 3",
             28
           ],
           [
-            "Not disclosed",
+            "Gen 2",
             23
           ],
           [
@@ -781,18 +779,18 @@
           ]
         ]
       },
-      "total": 130
+      "total": 134
     },
     "Kolkata": {
       "dims": {
         "size": [
           [
             "1001-5000",
-            16
+            13
           ],
           [
             "101-500",
-            7
+            8
           ],
           [
             "501-1000",
@@ -810,23 +808,23 @@
         "domain": [
           [
             "Engineering & R&D",
-            26
+            25
           ],
           [
             "Finance & Accounting",
-            15
+            12
           ],
           [
             "Operations & Business Excellence",
-            13
-          ],
-          [
-            "Customer Operations",
-            8
+            11
           ],
           [
             "HR Shared Services",
             8
+          ],
+          [
+            "Customer Operations",
+            7
           ],
           [
             "Cybersecurity",
@@ -844,32 +842,36 @@
         "vintage": [
           [
             "2000-2009",
-            11
+            12
           ],
           [
             "2015-2019",
-            10
+            8
           ],
           [
             "Before 2000",
-            9
+            8
           ],
           [
             "2010-2014",
-            3
+            2
           ],
           [
             "2020-2022",
+            1
+          ],
+          [
+            "2023-2026",
             1
           ]
         ],
         "industry": [
           [
             "Technology: SaaS & Software",
-            6
+            7
           ],
           [
-            "Industrial, Engineering & Manufacturing",
+            "Technology: Data, Analytics & AI",
             4
           ],
           [
@@ -877,20 +879,12 @@
             3
           ],
           [
-            "Construction & Real Estate",
+            "Industrial, Engineering & Manufacturing",
             3
           ],
           [
             "Professional Services & Consulting",
             3
-          ],
-          [
-            "Technology: Data, Analytics & AI",
-            3
-          ],
-          [
-            "Chemicals, Materials & Mining",
-            2
           ],
           [
             "Energy, Power & Oil & Gas",
@@ -909,6 +903,14 @@
             1
           ],
           [
+            "Chemicals, Materials & Mining",
+            1
+          ],
+          [
+            "Construction & Real Estate",
+            1
+          ],
+          [
             "Healthcare & MedTech",
             1
           ],
@@ -924,114 +926,118 @@
         "generation": [
           [
             "Gen 3",
-            14
-          ],
-          [
-            "Gen 2",
-            9
+            13
           ],
           [
             "Gen 4",
             9
           ],
           [
+            "Gen 2",
+            6
+          ],
+          [
             "Gen 1",
+            2
+          ],
+          [
+            "Not disclosed",
             2
           ]
         ]
       },
-      "total": 34
+      "total": 32
     },
     "Gurugram": {
       "dims": {
         "size": [
           [
             "1001-5000",
-            93
+            87
           ],
           [
             "101-500",
-            84
+            79
           ],
           [
             "501-1000",
-            42
+            38
           ],
           [
             "5000+",
-            40
-          ],
-          [
-            "1-100",
             37
           ],
           [
+            "1-100",
+            36
+          ],
+          [
             "Not disclosed",
-            6
+            8
           ]
         ],
         "domain": [
           [
             "Engineering & R&D",
-            220
+            211
           ],
           [
             "Operations & Business Excellence",
-            136
+            123
           ],
           [
             "Finance & Accounting",
-            102
+            92
           ],
           [
             "Customer Operations",
-            74
+            75
           ],
           [
             "Risk & Compliance",
-            52
+            48
           ],
           [
             "HR Shared Services",
-            49
+            47
           ],
           [
             "Supply Chain",
-            33
-          ],
-          [
-            "Cybersecurity",
             29
           ],
           [
+            "Cybersecurity",
+            28
+          ],
+          [
             "Clinical & Medical",
-            6
+            4
           ]
         ],
         "vintage": [
           [
             "2000-2009",
-            90
-          ],
-          [
-            "Before 2000",
-            52
+            81
           ],
           [
             "2015-2019",
-            50
+            47
           ],
           [
             "2010-2014",
-            46
+            44
+          ],
+          [
+            "Before 2000",
+            44
           ],
           [
             "2020-2022",
-            35
+            37
           ],
           [
             "2023-2026",
-            26
+            29
           ],
           [
             "Not disclosed",
@@ -1045,50 +1051,38 @@
           ],
           [
             "Technology: SaaS & Software",
-            30
+            34
           ],
           [
             "Professional Services & Consulting",
-            25
-          ],
-          [
-            "Retail, Consumer & FMCG",
             21
           ],
           [
+            "Retail, Consumer & FMCG",
+            18
+          ],
+          [
             "Technology: Data, Analytics & AI",
-            19
+            18
           ],
           [
             "Automotive & Auto Components",
-            18
+            16
           ],
           [
             "BFSI: Insurance",
             16
           ],
           [
-            "Industrial, Engineering & Manufacturing",
-            15
-          ],
-          [
             "Healthcare & MedTech",
-            13
+            14
           ],
           [
             "Telecom & Networks",
-            13
-          ],
-          [
-            "Construction & Real Estate",
             12
           ],
           [
-            "Technology: Cloud, Infrastructure & DevTools",
-            11
-          ],
-          [
-            "Travel, Hospitality & Leisure",
+            "Industrial, Engineering & Manufacturing",
             11
           ],
           [
@@ -1096,27 +1090,39 @@
             10
           ],
           [
-            "Technology: Semiconductors & Hardware",
+            "Technology: Cloud, Infrastructure & DevTools",
+            10
+          ],
+          [
+            "Travel, Hospitality & Leisure",
+            10
+          ],
+          [
+            "Construction & Real Estate",
             9
           ],
           [
-            "Chemicals, Materials & Mining",
-            6
+            "Media, Advertising & Gaming",
+            7
+          ],
+          [
+            "Technology: Semiconductors & Hardware",
+            7
           ],
           [
             "Aerospace, Defense & Aviation",
             5
           ],
           [
-            "Media, Advertising & Gaming",
-            5
-          ],
-          [
-            "Pharma & Life Sciences",
-            5
+            "Chemicals, Materials & Mining",
+            4
           ],
           [
             "Education & EdTech",
+            4
+          ],
+          [
+            "Pharma & Life Sciences",
             4
           ],
           [
@@ -1125,119 +1131,55 @@
           ],
           [
             "Technology: Cybersecurity",
-            1
+            2
           ]
         ],
         "generation": [
           [
             "Gen 3",
-            110
+            97
           ],
           [
             "Gen 2",
-            72
+            60
           ],
           [
             "Gen 4",
-            58
-          ],
-          [
-            "Gen 1",
-            32
+            53
           ],
           [
             "Not disclosed",
+            45
+          ],
+          [
+            "Gen 1",
             30
           ]
         ]
       },
-      "total": 302
+      "total": 285
     },
     "Ahmedabad": {
       "dims": {
         "size": [
           [
             "101-500",
-            13
+            15
           ],
           [
             "1001-5000",
-            11
+            8
           ],
           [
             "501-1000",
             5
           ],
           [
-            "5000+",
-            2
-          ],
-          [
             "1-100",
-            1
-          ]
-        ],
-        "domain": [
-          [
-            "Engineering & R&D",
-            23
-          ],
-          [
-            "Operations & Business Excellence",
-            14
-          ],
-          [
-            "Finance & Accounting",
-            11
-          ],
-          [
-            "Customer Operations",
-            7
-          ],
-          [
-            "Supply Chain",
-            3
-          ],
-          [
-            "Cybersecurity",
-            2
-          ],
-          [
-            "HR Shared Services",
-            2
-          ],
-          [
-            "Risk & Compliance",
-            2
-          ],
-          [
-            "Clinical & Medical",
-            1
-          ]
-        ],
-        "vintage": [
-          [
-            "2015-2019",
-            8
-          ],
-          [
-            "2000-2009",
-            7
-          ],
-          [
-            "2010-2014",
-            5
-          ],
-          [
-            "Before 2000",
-            5
-          ],
-          [
-            "2023-2026",
             4
           ],
           [
-            "2020-2022",
+            "5000+",
             2
           ],
           [
@@ -1245,21 +1187,81 @@
             1
           ]
         ],
+        "domain": [
+          [
+            "Engineering & R&D",
+            27
+          ],
+          [
+            "Finance & Accounting",
+            12
+          ],
+          [
+            "Operations & Business Excellence",
+            12
+          ],
+          [
+            "Customer Operations",
+            7
+          ],
+          [
+            "Cybersecurity",
+            3
+          ],
+          [
+            "HR Shared Services",
+            2
+          ],
+          [
+            "Supply Chain",
+            2
+          ],
+          [
+            "Risk & Compliance",
+            1
+          ]
+        ],
+        "vintage": [
+          [
+            "2015-2019",
+            9
+          ],
+          [
+            "2000-2009",
+            8
+          ],
+          [
+            "2020-2022",
+            6
+          ],
+          [
+            "2023-2026",
+            4
+          ],
+          [
+            "Before 2000",
+            4
+          ],
+          [
+            "2010-2014",
+            2
+          ],
+          [
+            "Not disclosed",
+            2
+          ]
+        ],
         "industry": [
+          [
+            "Technology: SaaS & Software",
+            11
+          ],
           [
             "Professional Services & Consulting",
             6
           ],
           [
-            "Technology: SaaS & Software",
-            6
-          ],
-          [
-            "Industrial, Engineering & Manufacturing",
-            4
-          ],
-          [
-            "Construction & Real Estate",
+            "Healthcare & MedTech",
             3
           ],
           [
@@ -1267,23 +1269,23 @@
             3
           ],
           [
-            "Healthcare & MedTech",
+            "Technology: Semiconductors & Hardware",
+            3
+          ],
+          [
+            "Construction & Real Estate",
             2
           ],
           [
-            "Technology: Semiconductors & Hardware",
-            2
+            "BFSI: Banking, FinTech & Capital Markets",
+            1
           ],
           [
             "BFSI: Insurance",
             1
           ],
           [
-            "Chemicals, Materials & Mining",
-            1
-          ],
-          [
-            "Pharma & Life Sciences",
+            "Industrial, Engineering & Manufacturing",
             1
           ],
           [
@@ -1297,32 +1299,36 @@
           [
             "Telecom & Networks",
             1
+          ],
+          [
+            "Travel, Hospitality & Leisure",
+            1
           ]
         ],
         "generation": [
           [
-            "Gen 3",
-            8
-          ],
-          [
             "Not disclosed",
-            8
+            17
           ],
           [
-            "Gen 2",
-            7
+            "Gen 3",
+            6
           ],
           [
             "Gen 4",
             6
           ],
           [
+            "Gen 2",
+            4
+          ],
+          [
             "Gen 1",
-            3
+            2
           ]
         ]
       },
-      "total": 32
+      "total": 35
     },
     "Coimbatore": {
       "dims": {
@@ -1333,7 +1339,7 @@
           ],
           [
             "101-500",
-            14
+            15
           ],
           [
             "1-100",
@@ -1345,17 +1351,17 @@
           ],
           [
             "501-1000",
-            4
+            5
           ],
           [
             "Not disclosed",
-            2
+            1
           ]
         ],
         "domain": [
           [
             "Engineering & R&D",
-            39
+            40
           ],
           [
             "Finance & Accounting",
@@ -1393,7 +1399,7 @@
         "vintage": [
           [
             "2000-2009",
-            11
+            12
           ],
           [
             "2023-2026",
@@ -1423,11 +1429,11 @@
         "industry": [
           [
             "Technology: SaaS & Software",
-            16
+            17
           ],
           [
             "Industrial, Engineering & Manufacturing",
-            6
+            5
           ],
           [
             "Automotive & Auto Components",
@@ -1438,16 +1444,16 @@
             4
           ],
           [
+            "BFSI: Banking, FinTech & Capital Markets",
+            3
+          ],
+          [
             "Pharma & Life Sciences",
             3
           ],
           [
             "Technology: Semiconductors & Hardware",
             3
-          ],
-          [
-            "BFSI: Banking, FinTech & Capital Markets",
-            2
           ],
           [
             "BFSI: Insurance",
@@ -1485,7 +1491,7 @@
         "generation": [
           [
             "Not disclosed",
-            16
+            17
           ],
           [
             "Gen 3",
@@ -1505,7 +1511,7 @@
           ]
         ]
       },
-      "total": 49
+      "total": 50
     }
   }
 }
