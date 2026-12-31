@@ -3,9 +3,9 @@
     "source": "GCCPROs verified GCC database",
     "as_of": "2026-12-31",
     "total_india": 2649,
-    "total_global": 5099,
+    "total_global": 5141,
     "multi_city": 853,
-    "countries": 58,
+    "countries": 63,
     "ncr_sum": 488,
     "method": "A company that runs centres in more than one city counts once in the national and global totals, and appears in the count for each of those cities. So the city figures add up to more than the national total, and no company is counted twice within one city."
   },
@@ -20,7 +20,7 @@
   "cities_single": 20,
   "cities_one": ["Belagavi","Bhopal","Chengalpattu","Cherthala","Faridabad","Hubballi","Kolhapur","Kozhikode","Lalru","Neemrana","Panaji","Puducherry","Ranipet","Rohtak","Salem","Shimoga","Silvassa","Thrissur","Tumakuru","Vijayawada"],
   "by_country": [
-    ["India",2649], ["Poland",322], ["Philippines",318], ["Mexico",174], ["Romania",137], ["Portugal",127], ["Czech Republic",110], ["Hungary",108], ["United Kingdom",84], ["Brazil",80], ["Vietnam",80], ["Malaysia",75], ["Ireland",71], ["Costa Rica",70], ["Slovakia",61], ["Bulgaria",57], ["Egypt",53], ["South Africa",53], ["Israel",48], ["Colombia",34], ["Lithuania",34], ["Germany",32], ["Singapore",30], ["Spain",30], ["Serbia",21], ["China",20], ["Canada",19], ["Latvia",19], ["Estonia",13], ["Netherlands",13], ["Taiwan",13], ["Kenya",12], ["Sri Lanka",12], ["United Arab Emirates",12], ["Chile",11], ["Australia",10], ["Morocco",10], ["Switzerland",9], ["Thailand",9], ["Ukraine",8], ["Argentina",6], ["Japan",5], ["Tunisia",5], ["Armenia",4], ["Greece",4], ["Uruguay",4], ["Austria",3], ["Pakistan",3], ["South Korea",3], ["Bangladesh",2], ["Belgium",2], ["Croatia",2], ["Ghana",2], ["Turkey",2], ["Indonesia",1], ["Italy",1], ["Mauritius",1], ["Slovenia",1]
+    ["India",2649], ["Poland",322], ["Philippines",318], ["Mexico",174], ["Romania",137], ["Portugal",126], ["Czech Republic",110], ["Hungary",108], ["United Kingdom",84], ["Brazil",80], ["Vietnam",80], ["Malaysia",75], ["Ireland",71], ["Costa Rica",70], ["Slovakia",61], ["Bulgaria",57], ["Egypt",53], ["South Africa",53], ["Israel",48], ["Germany",37], ["Colombia",34], ["Lithuania",34], ["Canada",32], ["Singapore",30], ["Spain",30], ["Serbia",21], ["China",20], ["Latvia",19], ["Estonia",13], ["Netherlands",13], ["Taiwan",13], ["Kenya",12], ["Sri Lanka",12], ["United Arab Emirates",12], ["Australia",11], ["Chile",11], ["Morocco",10], ["Switzerland",9], ["Thailand",9], ["Ukraine",8], ["Argentina",6], ["Italy",6], ["Norway",6], ["Japan",5], ["Sweden",5], ["Tunisia",5], ["Armenia",4], ["Austria",4], ["Greece",4], ["Uruguay",4], ["Belgium",3], ["Finland",3], ["Pakistan",3], ["South Korea",3], ["Bangladesh",2], ["Croatia",2], ["Denmark",2], ["Ghana",2], ["Turkey",2], ["Indonesia",1], ["Mauritius",1], ["Panama",1], ["Slovenia",1]
   ],
   "dims": {
     "industry": {
@@ -61,27 +61,27 @@
     "size": {
       "label": "Headcount",
       "order": ["1-100","101-500","501-1000","1001-5000","5000+","Not disclosed"],
-      "India": [["1-100",562],["101-500",997],["501-1000",383],["1001-5000",416],["5000+",110],["Not disclosed",181]],
-      "Bengaluru": [["1-100",292],["101-500",500],["501-1000",214],["1001-5000",268],["5000+",91],["Not disclosed",73]],
-      "Pune": [["1-100",87],["101-500",184],["501-1000",71],["1001-5000",141],["5000+",46],["Not disclosed",34]],
-      "Hyderabad": [["1-100",75],["101-500",175],["501-1000",92],["1001-5000",126],["5000+",57],["Not disclosed",25]],
-      "Delhi NCR": [["1-100",62],["101-500",133],["501-1000",61],["1001-5000",121],["5000+",45],["Not disclosed",17]],
-      "Mumbai": [["1-100",40],["101-500",100],["501-1000",46],["1001-5000",76],["5000+",36],["Not disclosed",11]],
-      "Chennai": [["1-100",43],["101-500",112],["501-1000",54],["1001-5000",92],["5000+",50],["Not disclosed",15]]
+      "India": [["1-100",573],["101-500",1001],["501-1000",384],["1001-5000",416],["5000+",110],["Not disclosed",165]],
+      "Bengaluru": [["1-100",296],["101-500",503],["501-1000",214],["1001-5000",268],["5000+",91],["Not disclosed",66]],
+      "Pune": [["1-100",87],["101-500",185],["501-1000",71],["1001-5000",141],["5000+",46],["Not disclosed",33]],
+      "Hyderabad": [["1-100",76],["101-500",175],["501-1000",92],["1001-5000",126],["5000+",57],["Not disclosed",24]],
+      "Delhi NCR": [["1-100",64],["101-500",133],["501-1000",61],["1001-5000",121],["5000+",45],["Not disclosed",15]],
+      "Mumbai": [["1-100",41],["101-500",100],["501-1000",46],["1001-5000",76],["5000+",36],["Not disclosed",10]],
+      "Chennai": [["1-100",43],["101-500",112],["501-1000",55],["1001-5000",92],["5000+",50],["Not disclosed",14]]
     },
     "vintage": {
       "label": "Year established",
       "order": ["Before 2000","2000-2009","2010-2014","2015-2019","2020-2022","2023-2026","Not disclosed"],
-      "India": [["Before 2000",191],["2000-2009",531],["2010-2014",326],["2015-2019",563],["2020-2022",417],["2023-2026",549],["Not disclosed",72]],
-      "Bengaluru": [["Before 2000",114],["2000-2009",298],["2010-2014",173],["2015-2019",325],["2020-2022",244],["2023-2026",247],["Not disclosed",37]],
+      "India": [["Before 2000",191],["2000-2009",531],["2010-2014",326],["2015-2019",564],["2020-2022",419],["2023-2026",549],["Not disclosed",69]],
+      "Bengaluru": [["Before 2000",114],["2000-2009",298],["2010-2014",173],["2015-2019",325],["2020-2022",245],["2023-2026",247],["Not disclosed",36]],
       "Pune": [["Before 2000",67],["2000-2009",143],["2010-2014",81],["2015-2019",117],["2020-2022",53],["2023-2026",95],["Not disclosed",7]],
-      "Hyderabad": [["Before 2000",46],["2000-2009",115],["2010-2014",61],["2015-2019",105],["2020-2022",73],["2023-2026",136],["Not disclosed",14]],
+      "Hyderabad": [["Before 2000",46],["2000-2009",115],["2010-2014",61],["2015-2019",106],["2020-2022",73],["2023-2026",136],["Not disclosed",13]],
       "Delhi NCR": [["Before 2000",60],["2000-2009",136],["2010-2014",64],["2015-2019",75],["2020-2022",52],["2023-2026",45],["Not disclosed",7]],
       "Mumbai": [["Before 2000",44],["2000-2009",99],["2010-2014",41],["2015-2019",63],["2020-2022",23],["2023-2026",31],["Not disclosed",8]],
       "Chennai": [["Before 2000",60],["2000-2009",101],["2010-2014",49],["2015-2019",69],["2020-2022",40],["2023-2026",41],["Not disclosed",6]]
     }
   },
-  "by_year": [[1985,1],[1986,2],[1987,3],[1988,1],[1989,4],[1990,5],[1991,5],[1992,4],[1993,7],[1994,15],[1995,21],[1996,36],[1997,27],[1998,29],[1999,19],[2000,38],[2001,42],[2002,28],[2003,44],[2004,65],[2005,65],[2006,69],[2007,67],[2008,58],[2009,55],[2010,52],[2011,58],[2012,75],[2013,70],[2014,71],[2015,99],[2016,91],[2017,112],[2018,124],[2019,137],[2020,118],[2021,145],[2022,154],[2023,135],[2024,139],[2025,168],[2026,107]],
+  "by_year": [[1985,1],[1986,2],[1987,3],[1988,1],[1989,4],[1990,5],[1991,5],[1992,4],[1993,7],[1994,15],[1995,21],[1996,36],[1997,27],[1998,29],[1999,19],[2000,38],[2001,42],[2002,28],[2003,44],[2004,65],[2005,65],[2006,69],[2007,67],[2008,58],[2009,55],[2010,52],[2011,58],[2012,75],[2013,70],[2014,71],[2015,99],[2016,91],[2017,112],[2018,125],[2019,137],[2020,118],[2021,146],[2022,155],[2023,135],[2024,139],[2025,168],[2026,107]],
   "top_companies": {
     "Goa": [
       ["Visteon","Visteon Corporation","Automotive & Auto Components"]
@@ -423,15 +423,15 @@
             7
           ],
           [
-            "Not disclosed",
+            "1-100",
             5
           ],
           [
-            "1-100",
+            "1001-5000",
             4
           ],
           [
-            "1001-5000",
+            "Not disclosed",
             4
           ],
           [
@@ -599,7 +599,7 @@
           ],
           [
             "1-100",
-            17
+            18
           ],
           [
             "5000+",
@@ -611,7 +611,7 @@
           ],
           [
             "Not disclosed",
-            7
+            6
           ]
         ],
         "domain": [
@@ -964,16 +964,16 @@
             38
           ],
           [
+            "1-100",
+            37
+          ],
+          [
             "5000+",
             37
           ],
           [
-            "1-100",
-            36
-          ],
-          [
             "Not disclosed",
-            8
+            7
           ]
         ],
         "domain": [
@@ -1171,20 +1171,16 @@
             8
           ],
           [
+            "1-100",
+            5
+          ],
+          [
             "501-1000",
             5
           ],
           [
-            "1-100",
-            4
-          ],
-          [
             "5000+",
             2
-          ],
-          [
-            "Not disclosed",
-            1
           ]
         ],
         "domain": [
@@ -1232,7 +1228,7 @@
           ],
           [
             "2020-2022",
-            6
+            7
           ],
           [
             "2023-2026",
@@ -1248,7 +1244,7 @@
           ],
           [
             "Not disclosed",
-            2
+            1
           ]
         ],
         "industry": [
