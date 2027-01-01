@@ -63,9 +63,15 @@
 .gp-nav.menu-open .gp-burger span:nth-child(2){opacity:0}
 .gp-nav.menu-open .gp-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .gp-mobile{display:none}
-/* The horizontal menu needs about 1190px once every top-level item is laid out. Below that it
+/* The horizontal menu needs about 1195px once every top-level item is laid out at full size. Up to
+   1400px wide it is set a little tighter so that all eight items fit. Below 1240px it
    overflowed and pushed the "Book a consultation" button off the right edge, so the burger takes
    over at 1240px, which leaves a margin for fallback font metrics. */
+@media (min-width:1241px) and (max-width:1400px){
+  .gp-nav__in{gap:18px}
+  .gp-menu{gap:2px}
+  .gp-menu>li>a,.gp-menu>li>button{padding:0 8px;font-size:14.5px}
+}
 @media (max-width:1240px){
   .gp-menu,.gp-nav__cta{display:none}
   .gp-burger{display:block}
