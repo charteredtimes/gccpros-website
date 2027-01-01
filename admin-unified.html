@@ -221,6 +221,12 @@ td.actions { white-space:nowrap; }
       <p>Member activity in the gated Research &amp; Intelligence hub: sign-ins, tile &amp; document opens, and assistant questions.</p>
       <div class="pills"><span>Views</span><span>Docs</span><span>Bot asks</span></div>
     </div>
+    <div class="domain-card khub" onclick="pickDomain('khub')" id="card-khub">
+      <div class="icon">&#127891;</div>
+      <h2>Knowledge Hub</h2>
+      <p>Everyone who signed up on the GCC Knowledge Hub: quick profiles with LinkedIn, report waiting lists, and the comment queue.</p>
+      <div class="pills"><span>Profiles</span><span>Waiting lists</span><span>Moderation</span></div>
+    </div>
   </div>
 
   <!-- DATABASE DOMAIN -->
@@ -596,6 +602,71 @@ td.actions { white-space:nowrap; }
   <div id="nl-box"><p class="loading">Loading&hellip;</p></div>
 </div>
 
+<!-- KNOWLEDGE HUB DOMAIN -->
+<div id="domain-khub" class="domain-section" style="display:none;">
+  <style>
+    #domain-khub table{width:100%;border-collapse:collapse;font-size:12.5px}
+    #domain-khub th{background:#14213D;color:#fff;text-align:left;padding:8px 9px;white-space:nowrap;position:sticky;top:0}
+    #domain-khub td{padding:8px 9px;border-bottom:1px solid #e5e9f0;vertical-align:top;max-width:300px;word-break:break-word}
+    #domain-khub tr:nth-child(even) td{background:#f8fbff}
+    #domain-khub .kh-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#EEF5FF;color:#125BD0;border:1px solid #CFE2FB}
+    #domain-khub .kh-tag.warn{background:#FBEAEC;color:#A32433;border-color:#F0CED3}
+    #domain-khub .kh-tag.ok{background:#E8F1EF;color:#2E6F66;border-color:#CADFD9}
+    #domain-khub .kh-stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+    #domain-khub .kh-stat{flex:1;min-width:130px;padding:12px 14px;border:1px solid #e5e9f0;border-radius:10px;background:#fff}
+    #domain-khub .kh-stat b{display:block;font-size:21px;color:#14213D;line-height:1.1}
+    #domain-khub .kh-stat span{font-size:11.5px;color:#667085;text-transform:uppercase;letter-spacing:.07em}
+    #domain-khub .kh-mini{font-size:11.5px;color:#667085}
+  </style>
+
+  <div class="tabs">
+    <button class="tab active" onclick="khTab(event,'people')">Profiles</button>
+    <button class="tab" onclick="khTab(event,'notify')">Report waiting lists</button>
+    <button class="tab" onclick="khTab(event,'queue')">Comment queue</button>
+  </div>
+
+  <div id="kh-stats" class="kh-stats"></div>
+
+  <div id="kh-people" class="kh-pane">
+    <div class="panel-head"><h2>Knowledge Hub profiles</h2>
+      <div class="panel-actions">
+        <input type="search" id="kh-search" placeholder="Search name, email or LinkedIn" oninput="khRenderPeople()">
+        <button onclick="khLoad(true)">Refresh</button>
+        <button onclick="khExportPeople()">Export CSV</button>
+      </div>
+    </div>
+    <p class="kh-mini">Anyone who made a quick profile to comment. People who signed in with their GCC Database login appear under <b>Database &rarr; User accounts</b>, not here, because that is the same account.</p>
+    <div id="kh-people-box"><p class="loading">Loading&hellip;</p></div>
+  </div>
+
+  <div id="kh-notify" class="kh-pane" style="display:none;">
+    <div class="panel-head"><h2>Report waiting lists</h2>
+      <div class="panel-actions">
+        <input type="search" id="kh-nsearch" placeholder="Search email or report" oninput="khRenderNotify()">
+        <button onclick="khLoad(true)">Refresh</button>
+        <button onclick="khExportNotify()">Export CSV</button>
+      </div>
+    </div>
+    <p class="kh-mini">People waiting on a forthcoming report or the podcast. One row per person per thing they asked about.</p>
+    <div id="kh-notify-box"><p class="loading">Loading&hellip;</p></div>
+  </div>
+
+  <div id="kh-queue" class="kh-pane" style="display:none;">
+    <div class="panel-head"><h2>Comment queue</h2>
+      <div class="panel-actions">
+        <select id="kh-qstatus" onchange="khLoadQueue()">
+          <option value="pending">Waiting for a decision</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="hidden">Hidden</option>
+        </select>
+        <button onclick="khLoadQueue()">Refresh</button>
+      </div>
+    </div>
+    <div id="kh-queue-box"><p class="loading">Loading&hellip;</p></div>
+  </div>
+</div>
+
 <div id="domain-research" class="domain-section" style="display:none;">
     <style>
       #research-box table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -792,7 +863,7 @@ function showGateResult(msg, ok) { const r = document.getElementById('gate-resul
 
 function pickDomain(name) {
   CURRENT_DOMAIN = name;
-  ['database','opportunities','community','book','consult','rsvp','research','newsletter'].forEach(d => {
+  ['database','opportunities','community','book','consult','rsvp','research','newsletter','khub'].forEach(d => {
     document.getElementById('card-' + d).classList.toggle('active', d === name);
     document.getElementById('domain-' + d).style.display = (d === name) ? '' : 'none';
   });
@@ -802,6 +873,171 @@ function pickDomain(name) {
   if (name === 'rsvp' && !RSVP_ROWS.length) loadRSVPs();
   if (name === 'research' && !RESEARCH_ROWS.length) loadResearch();
       if (name === 'newsletter' && !NL_ROWS.length) loadNewsletter();
+  if (name === 'khub' && !KH_PEOPLE.length && !KH_NOTIFY.length) khLoad();
+}
+
+/* ---------------------------------------------------------------------------
+   Knowledge Hub (/gcc-knowledge-hub)
+   Reads through the research-engage function rather than Supabase directly: the
+   research_* tables have their grants revoked from anon, so the service key is the
+   only way in and that key must never reach this page. Same X-Admin-Key the rest of
+   this console uses.
+   --------------------------------------------------------------------------- */
+const KH_URL = 'https://fufnvnvufmrhrzhcoeil.supabase.co/functions/v1/research-engage';
+let KH_PEOPLE = [], KH_NOTIFY = [];
+
+const khEsc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const khDate = s => { const d = new Date(s); return isNaN(d) ? '' :
+  d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ' ' +
+  d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); };
+
+const KH_STUDY_NAMES = {
+  'us-policy-2027': 'US policy and GCC jobs',
+  'global-gcc-report-2026': 'The Global GCC Report 2026',
+  'gcc-podcast-2027': 'The podcast'
+};
+
+function khTab(ev, which) {
+  ['people','notify','queue'].forEach(p => {
+    document.getElementById('kh-' + p).style.display = (p === which) ? '' : 'none';
+  });
+  [].forEach.call(ev.target.parentNode.querySelectorAll('.tab'), b => b.classList.remove('active'));
+  ev.target.classList.add('active');
+  if (which === 'queue') khLoadQueue();
+}
+
+async function khPost(action, extra) {
+  const body = Object.assign({ action: action }, extra || {});
+  const r = await fetch(KH_URL, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'X-Admin-Key': ADMIN_KEY },
+    body: JSON.stringify(body)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error === 'unauthorized' ? 'Admin key refused' : (j.error || ('HTTP ' + r.status)));
+  return j;
+}
+
+async function khLoad(force) {
+  const pb = document.getElementById('kh-people-box'), nb = document.getElementById('kh-notify-box');
+  if (KH_PEOPLE.length && !force) { khRenderPeople(); khRenderNotify(); return; }
+  pb.innerHTML = '<p class="loading">Loading\u2026</p>';
+  nb.innerHTML = '<p class="loading">Loading\u2026</p>';
+  try {
+    const [people, notify, stats] = await Promise.all([
+      khPost('adminPeople'), khPost('adminNotify'), khPost('adminStats')
+    ]);
+    KH_PEOPLE = people.rows || [];
+    KH_NOTIFY = notify.rows || [];
+    document.getElementById('kh-stats').innerHTML =
+      '<div class="kh-stat"><b>' + KH_PEOPLE.length + '</b><span>Profiles</span></div>' +
+      '<div class="kh-stat"><b>' + KH_NOTIFY.length + '</b><span>On waiting lists</span></div>' +
+      '<div class="kh-stat"><b>' + (stats.votes || 0) + '</b><span>Survey answers</span></div>' +
+      '<div class="kh-stat"><b>' + (stats.comments_approved || 0) + '</b><span>Comments live</span></div>' +
+      '<div class="kh-stat"><b>' + (stats.comments_pending || 0) + '</b><span>Awaiting a decision</span></div>';
+    khRenderPeople(); khRenderNotify();
+  } catch (e) {
+    pb.innerHTML = '<p class="err">Could not load profiles: ' + khEsc(e.message) + '</p>';
+    nb.innerHTML = '<p class="err">Could not load the waiting lists: ' + khEsc(e.message) + '</p>';
+  }
+}
+
+function khRenderPeople() {
+  const q = (document.getElementById('kh-search').value || '').toLowerCase().trim();
+  const rows = !q ? KH_PEOPLE : KH_PEOPLE.filter(x =>
+    ((x.display_name||'') + ' ' + (x.email||'') + ' ' + (x.linkedin_url||'')).toLowerCase().indexOf(q) > -1);
+  const box = document.getElementById('kh-people-box');
+  if (!rows.length) { box.innerHTML = '<p class="loading">Nobody has made a profile yet.</p>'; return; }
+  box.innerHTML = '<table><thead><tr><th>Name</th><th>Email</th><th>LinkedIn</th>' +
+    '<th>Answered</th><th>Comments</th><th>Joined</th><th>Status</th></tr></thead><tbody>' +
+    rows.map(r => '<tr>' +
+      '<td><b>' + khEsc(r.display_name) + '</b></td>' +
+      '<td><a href="mailto:' + khEsc(r.email) + '">' + khEsc(r.email) + '</a></td>' +
+      '<td>' + (r.linkedin_url ? '<a href="' + khEsc(r.linkedin_url) + '" target="_blank" rel="noopener">' +
+        khEsc(String(r.linkedin_url).replace(/^https?:\/\/(www\.)?linkedin\.com\//,'')) + '</a>' : '') + '</td>' +
+      '<td>' + r.questions_answered + ' of 19</td>' +
+      '<td>' + r.comments_approved + ' live' +
+        (r.comments_pending ? ' <span class="kh-tag warn">' + r.comments_pending + ' waiting</span>' : '') + '</td>' +
+      '<td>' + khEsc(khDate(r.created_at)) + '</td>' +
+      '<td>' + (r.blocked
+        ? '<span class="kh-tag warn">Blocked</span> <button onclick="khBlock(\'' + r.id + '\',false)">Unblock</button>'
+        : '<span class="kh-tag ok">Active</span> <button onclick="khBlock(\'' + r.id + '\',true)">Block</button>') + '</td>' +
+      '</tr>').join('') + '</tbody></table>';
+}
+
+function khRenderNotify() {
+  const q = (document.getElementById('kh-nsearch').value || '').toLowerCase().trim();
+  const rows = !q ? KH_NOTIFY : KH_NOTIFY.filter(x =>
+    ((x.email||'') + ' ' + (x.study_key||'') + ' ' + (KH_STUDY_NAMES[x.study_key]||'')).toLowerCase().indexOf(q) > -1);
+  const box = document.getElementById('kh-notify-box');
+  if (!rows.length) { box.innerHTML = '<p class="loading">No one is on a waiting list yet.</p>'; return; }
+  box.innerHTML = '<table><thead><tr><th>Waiting for</th><th>Email</th><th>Name</th><th>Came from</th><th>Signed up</th><th>Emailed</th></tr></thead><tbody>' +
+    rows.map(r => '<tr>' +
+      '<td><span class="kh-tag">' + khEsc(KH_STUDY_NAMES[r.study_key] || r.study_key) + '</span></td>' +
+      '<td><a href="mailto:' + khEsc(r.email) + '">' + khEsc(r.email) + '</a></td>' +
+      '<td>' + khEsc(r.display_name || '') + '</td>' +
+      '<td>' + khEsc(r.source || '') + '</td>' +
+      '<td>' + khEsc(khDate(r.created_at)) + '</td>' +
+      '<td>' + (r.notified_at ? khEsc(khDate(r.notified_at)) : '<span class="kh-mini">not yet</span>') + '</td>' +
+      '</tr>').join('') + '</tbody></table>';
+}
+
+async function khLoadQueue() {
+  const box = document.getElementById('kh-queue-box');
+  const st = document.getElementById('kh-qstatus').value;
+  box.innerHTML = '<p class="loading">Loading\u2026</p>';
+  try {
+    const r = await fetch(KH_URL + '?action=adminComments&status=' + encodeURIComponent(st) + '&_t=' + Date.now(),
+      { method: 'POST', headers: { 'content-type': 'application/json', 'X-Admin-Key': ADMIN_KEY },
+        body: JSON.stringify({ action: 'adminComments' }) });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error || ('HTTP ' + r.status));
+    const rows = j.rows || [];
+    if (!rows.length) { box.innerHTML = '<p class="loading">Nothing here.</p>'; return; }
+    box.innerHTML = '<table><thead><tr><th>Who</th><th>Comment</th><th>Posted</th><th>Decision</th></tr></thead><tbody>' +
+      rows.map(c => '<tr>' +
+        '<td><b>' + khEsc(c.display_name) + '</b><br><span class="kh-tag">' + khEsc(c.author_kind) + '</span></td>' +
+        '<td>' + khEsc(c.body) + '</td>' +
+        '<td>' + khEsc(khDate(c.created_at)) + '</td>' +
+        '<td>' +
+          (c.status !== 'approved' ? '<button onclick="khModerate(\'' + c.id + '\',\'approved\')">Approve</button> ' : '') +
+          (c.status !== 'rejected' ? '<button onclick="khModerate(\'' + c.id + '\',\'rejected\')">Reject</button> ' : '') +
+          (c.status !== 'hidden' ? '<button onclick="khModerate(\'' + c.id + '\',\'hidden\')">Hide</button>' : '') +
+        '</td></tr>').join('') + '</tbody></table>';
+  } catch (e) { box.innerHTML = '<p class="err">Could not load the queue: ' + khEsc(e.message) + '</p>'; }
+}
+
+async function khModerate(id, decision) {
+  try { await khPost('adminModerate', { ids: [id], decision: decision, by: 'admin-unified' }); khLoadQueue(); }
+  catch (e) { alert('Could not save that: ' + e.message); }
+}
+
+async function khBlock(id, blocked) {
+  if (blocked && !confirm('Block this profile? They keep the comments they have already posted, but cannot vote or comment again.')) return;
+  try { await khPost('adminBlock', { id: id, blocked: blocked }); khLoad(true); }
+  catch (e) { alert('Could not save that: ' + e.message); }
+}
+
+function khCsv(name, head, rows) {
+  const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const csv = [head.join(',')].concat(rows.map(r => r.map(esc).join(','))).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = name + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+function khExportPeople() {
+  khCsv('knowledge-hub-profiles',
+    ['Name','Email','LinkedIn','Questions answered','Comments live','Comments waiting','Joined','Blocked'],
+    KH_PEOPLE.map(r => [r.display_name, r.email, r.linkedin_url, r.questions_answered,
+      r.comments_approved, r.comments_pending, r.created_at, r.blocked ? 'yes' : 'no']));
+}
+function khExportNotify() {
+  khCsv('knowledge-hub-waiting-lists',
+    ['Waiting for','Email','Name','Came from','Signed up','Emailed'],
+    KH_NOTIFY.map(r => [KH_STUDY_NAMES[r.study_key] || r.study_key, r.email, r.display_name,
+      r.source, r.created_at, r.notified_at || '']));
 }
 
 async function loadBookOrders() {
