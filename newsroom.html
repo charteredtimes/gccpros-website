@@ -102,6 +102,12 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
 .nquote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
 @media(min-width:1001px){.ncard.is-lead{grid-column:1/-1}.ncard.is-lead .nclip{flex-basis:36%}.ncard.is-lead .nbody{padding:40px 48px}.ncard.is-lead h2{font-size:clamp(26px,2.5vw,36px)}.ncard.is-lead .nquote p{font-size:17.5px}}
 .nquote p+p{margin-top:12px;padding-top:12px;border-top:1px solid var(--brand-100)}/* eyebrow marker: small square, not a dash */.eyebrow:not(.eyebrow--pill)::before{width:6px;height:6px;border-radius:2px;opacity:1;background:var(--brand)}.band-dark .eyebrow:not(.eyebrow--pill)::before{background:var(--ice)}.ntrans{margin:-4px 0 12px;font-size:14px;font-style:italic;color:var(--muted)}.nquote[lang="hi"] p{line-height:1.75}
+/* web snapshots (Jan 2027): the headline area of the page itself, shown whole and never cropped by the card */
+.nsnap{display:block;background:#fff;border-bottom:1px solid var(--line);color:var(--brand)}
+.nsnap img{display:block;width:100%;height:auto}
+.nsnap__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 22px;background:var(--brand-50);font-size:12px;font-weight:800;letter-spacing:.02em}
+.nsnap__bar span:first-child{color:var(--ink)}
+.nquote[lang="mr"] p{line-height:1.75}.nbody h2[lang="mr"]{line-height:1.45}
 .nlinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:auto;padding-top:8px}
 .nthumb .kind{max-width:calc(100% - 24px)}
 .nclip--contain{background:#fff;display:flex;align-items:center}
@@ -111,7 +117,7 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
 @media (max-width:680px){.ncard.is-print{grid-column:auto;flex-direction:column}.nclip{flex:none;aspect-ratio:4/5}.nclip img{max-height:none}.ncard.is-print .nbody{padding:22px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"GCCPROs Newsroom","url":"https://www.gccpros.com/newsroom","description":"Press, media and government coverage of GCCPROs and India’s Global Capability Centre industry.","isPartOf":{"@type":"WebSite","name":"GCCPROs","url":"https://www.gccpros.com/"},"publisher":{"@id":"https://www.gccpros.com/#org"},"about":{"@type":"Thing","name":"Global Capability Centre"}}</script>
-<script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/newsroom#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/newsroom&quot;,&quot;name&quot;:&quot;GCCPROs Newsroom: Press &amp; Government Coverage&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.gccpros.com/newsroom#webpage","url":"https://www.gccpros.com/newsroom","name":"GCCPROs Newsroom: Press & Government Coverage","inLanguage":"en-IN","dateModified":"2027-01-01","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
+<script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/newsroom#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/newsroom&quot;,&quot;name&quot;:&quot;GCCPROs Newsroom: Press &amp; Government Coverage&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.gccpros.com/newsroom#webpage","url":"https://www.gccpros.com/newsroom","name":"GCCPROs Newsroom: Press & Government Coverage","inLanguage":"en-IN","dateModified":"2027-01-02","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
 </head>
 <body class="gp" data-line="intel">
 <!-- gp:nav -->
@@ -177,13 +183,13 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
         <div>
           <span class="eyebrow eyebrow--pill" data-reveal>Newsroom</span>
           <h1 class="display split-words">GCCPROs <em>in the news.</em></h1>
-      <p class="byline">By the <a href="/about">GCCPROs research team</a> &middot; Updated <time data-updated datetime="2027-01-01">1 January 2027</time></p>
+      <p class="byline">By the <a href="/about">GCCPROs research team</a> &middot; Updated <time data-updated datetime="2027-01-02">2 January 2027</time></p>
           <p class="lede" data-reveal style="--d:3">Press coverage, official communications and public conversations featuring GCCPROs and the community we build for India&rsquo;s Global Capability Centres.</p>
         </div>
         <div class="mix" data-reveal="right" data-bars>
-          <div class="mix__total"><b data-count="25">25</b><span>pieces of coverage in 2026</span></div>
-          <div class="mix__bar" role="img" aria-label="14 press, 5 government, 6 community"><i class="c-press" style="flex:14"></i><i class="c-gov" style="flex:5"></i><i class="c-com" style="flex:6"></i></div>
-          <div class="mix__legend"><span><i class="c-press"></i>Press &middot; 14</span><span><i class="c-gov"></i>Government &middot; 5</span><span><i class="c-com"></i>Community &middot; 6</span></div>
+          <div class="mix__total"><b data-count="30">30</b><span>pieces of coverage in 2026</span></div>
+          <div class="mix__bar" role="img" aria-label="19 press, 5 government, 6 community"><i class="c-press" style="flex:19"></i><i class="c-gov" style="flex:5"></i><i class="c-com" style="flex:6"></i></div>
+          <div class="mix__legend"><span><i class="c-press"></i>Press &middot; 19</span><span><i class="c-gov"></i>Government &middot; 5</span><span><i class="c-com"></i>Community &middot; 6</span></div>
         </div>
       </div>
     </div>
@@ -192,8 +198,8 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
   <section class="section section--tight" aria-label="Coverage">
     <div class="shell shell--wide">
       <div class="filters" role="group" aria-label="Filter coverage by type">
-        <button class="fchip" type="button" data-filter="all" aria-pressed="true">All <small>25</small></button>
-        <button class="fchip" type="button" data-filter="press" aria-pressed="false">Press <small>14</small></button>
+        <button class="fchip" type="button" data-filter="all" aria-pressed="true">All <small>30</small></button>
+        <button class="fchip" type="button" data-filter="press" aria-pressed="false">Press <small>19</small></button>
         <button class="fchip" type="button" data-filter="government" aria-pressed="false">Government <small>5</small></button>
         <button class="fchip" type="button" data-filter="community" aria-pressed="false">Community <small>6</small></button>
       </div>
@@ -266,6 +272,64 @@ mark.nm{background:linear-gradient(transparent 52%,rgba(168,198,230,.75) 52%);co
             </blockquote>
             <div class="nlinks"><a class="link-arrow" href="/assets/img/press/dainik-jagran-2026-07-11-clipping.jpg" target="_blank" rel="noopener">View the clipping <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="link-arrow" href="https://invest.up.gov.in/wp-content/uploads/2026/07/1-%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%9F_090726.pdf" target="_blank" rel="noopener noreferrer">Same report on Invest UP (PDF) <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
           </div>
+        </article>
+        <article class="ncard" data-type="press">
+          <a class="nsnap" href="/assets/img/press/bw-gcc-world-2026-12-28-snapshot.webp" target="_blank" rel="noopener" aria-label="Open the BW GCC World snapshot, full size">
+            <img src="/assets/img/press/bw-gcc-world-2026-12-28-snapshot.webp" width="1248" height="564" alt="Headline of the BW GCC World article of 28 December 2026 on India’s GCC footprint across 56 cities. The line below it credits the December 2026 Atlas by GCCPROs." loading="lazy" decoding="async">
+            <span class="nsnap__bar"><span>Snapshot &middot; BW GCC World</span><span class="nsnap__zoom">View full size</span></span>
+          </a>
+          <div class="nbody"><div class="nmeta"><span>BW GCC World &middot; BW Businessworld</span><span class="dot"></span><time datetime="2026-12-28">28 December 2026</time></div>
+            <h2>India&rsquo;s GCC Footprint Spans 56 Cities With <span data-stat-ignore>2,532</span> Centres, Report Finds</h2>
+            <p>A full report on the <mark class="nm">GCC India Atlas, published by GCCPROs</mark>: which cities lead, how many centres work from more than one city, and which industries gather where. The figures are as of 28 December 2026.</p>
+            <a class="link-arrow" href="https://www.bwgccworld.com/article/india-s-gcc-footprint-spans-56-cities-with-2-532-centres-report-finds-900198" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </article>
+        <article class="ncard" data-type="press">
+          <a class="nsnap" href="/assets/img/press/bw-people-2026-12-10-snapshot.webp" target="_blank" rel="noopener" aria-label="Open the BW People snapshot, full size">
+            <img src="/assets/img/press/bw-people-2026-12-10-snapshot.webp" width="1252" height="616" alt="Headline of the BW People article of 10 December 2026: Smiths Group’s John Crane Expands India Operations With New Pune Centre" loading="lazy" decoding="async">
+            <span class="nsnap__bar"><span>Snapshot &middot; BW People</span><span class="nsnap__zoom">View full size</span></span>
+          </a>
+          <div class="nbody"><div class="nmeta"><span>BW People &middot; BW Businessworld</span><span class="dot"></span><time datetime="2026-12-10">10 December 2026</time></div>
+            <h2>Smiths Group&rsquo;s John Crane Expands India Operations With New Pune Centre</h2>
+            <p>A business story on the new engineering and business services centre in Pune. It cites our data: &ldquo;According to <mark class="nm">GCCPROs</mark>, the city is home to 562 global capability centres (GCCs), including 34 with UK-based parent companies.&rdquo;</p>
+            <a class="link-arrow" href="https://www.bwpeople.in/article/smiths-group-s-john-crane-expands-india-operations-with-new-pune-centre-637670" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </article>
+        <article class="ncard" data-type="press">
+          <a class="nsnap" href="/assets/img/press/saam-tv-2026-08-11-snapshot.webp" target="_blank" rel="noopener" aria-label="Open the Saam TV snapshot, full size">
+            <img src="/assets/img/press/saam-tv-2026-08-11-snapshot.webp" width="1195" height="518" alt="Title of the Saam TV live broadcast on YouTube: LIVE, GCCPROS Leadership Summit, Pune, Chief Minister Devendra Fadnavis, streamed live on 11 August 2026" loading="lazy" decoding="async">
+            <span class="nsnap__bar"><span>Snapshot &middot; Saam TV</span><span class="nsnap__zoom">View full size</span></span>
+          </a>
+          <div class="nbody"><div class="nmeta"><span>Saam TV</span><span class="dot"></span><time datetime="2026-08-11">11 August 2026</time></div>
+            <h2 lang="mr">LIVE | <mark class="nm">GCCPROS</mark> Leadership Summit | Pune | मुख्यमंत्री देवेंद्र फडणवीस</h2>
+            <p class="ntrans">Live from Pune, with Chief Minister Devendra Fadnavis</p>
+            <p>The Marathi news channel Saam TV carried the <mark class="nm">GCCPROs</mark> Leadership Summit live on its YouTube channel. In Marathi.</p>
+            <a class="link-arrow" href="https://www.youtube.com/watch?v=w4qNtXh5yw8" target="_blank" rel="noopener noreferrer">Watch the broadcast <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </article>
+        <article class="ncard is-print" data-type="press">
+          <a class="nclip nclip--contain" href="/assets/img/press/all-india-radio-pune-2026-08-12-bulletin.webp" target="_blank" rel="noopener" aria-label="Open the All India Radio Pune bulletin of 12 August 2026, full size">
+            <img src="/assets/img/press/all-india-radio-pune-2026-08-12-bulletin.webp" width="762" height="772" alt="First page of the Akashvani Pune regional news bulletin, 7:10 AM, 12 August 2026, in Marathi. The lead item reports the Chief Minister speaking at the GCCPROs leadership summit in Pune." loading="lazy" decoding="async">
+            <span class="nclip__zoom">View full page</span>
+          </a>
+          <div class="nbody">
+            <div class="nmeta"><span>All India Radio (Akashvani)</span><span class="dot"></span><time datetime="2026-08-12">12 August 2026</time><span class="dot"></span><span>Pune, 7:10 AM bulletin</span></div>
+            <h2 lang="mr">महाराष्ट्राला जागतिक क्षमता केंद्रांसाठी देशातील सर्वाधिक पसंतीचं ठिकाण बनविण्याचा निर्धार असल्याचं मुख्यमंत्र्यांचं प्रतिपादन</h2>
+            <p class="ntrans">Chief Minister says the state is determined to make Maharashtra the country&rsquo;s most preferred destination for global capability centres</p>
+            <p>The Chief Minister&rsquo;s address at the <mark class="nm">GCCPROs</mark> Leadership Summit led All India Radio&rsquo;s regional news from Pune. The 8:30 AM national bulletin in Marathi and the morning bulletin from Chhatrapati Sambhajinagar reported it too. In Marathi.</p>
+            <blockquote class="nquote" lang="mr">
+              <p>&ldquo;काल पुण्यात <mark class="nm">जीसीसीप्रोज नेतृत्व शिखर परिषदेत</mark> मुख्यमंत्री बोलत होते.&rdquo;</p>
+              <cite lang="en">The Chief Minister was speaking at the GCCPROs leadership summit in Pune yesterday</cite>
+            </blockquote>
+            <div class="nlinks"><a class="link-arrow" href="https://newsonair.gov.in/wp-content/uploads/2026/08/pune-0710-2.pdf" target="_blank" rel="noopener noreferrer">Pune, 7:10 AM (PDF) <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="link-arrow" href="https://newsonair.gov.in/wp-content/uploads/2026/08/pune-0830-2.pdf" target="_blank" rel="noopener noreferrer">National, 8:30 AM (PDF) <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="link-arrow" href="https://newsonair.gov.in/wp-content/uploads/2026/08/Chhatrapati-Sambhajinagar-7-2.pdf" target="_blank" rel="noopener noreferrer">Chhatrapati Sambhajinagar (PDF) <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+          </div>
+        </article>
+        <article class="ncard" data-type="press">
+          <a class="nsnap" href="/assets/img/press/punjab-news-express-ians-2026-08-20-snapshot.webp" target="_blank" rel="noopener" aria-label="Open the Punjab News Express snapshot, full size">
+            <img src="/assets/img/press/punjab-news-express-ians-2026-08-20-snapshot.webp" width="1248" height="632" alt="Headline of the IANS story in Punjab News Express, 20 August 2026: Maharashtra approves operational guidelines for Global Capability Centre Policy 2025" loading="lazy" decoding="async">
+            <span class="nsnap__bar"><span>Snapshot &middot; Punjab News Express</span><span class="nsnap__zoom">View full size</span></span>
+          </a>
+          <div class="nbody"><div class="nmeta"><span>IANS &middot; Punjab News Express</span><span class="dot"></span><time datetime="2026-08-20">20 August 2026</time></div>
+            <h2>Maharashtra approves operational guidelines for Global Capability Centre Policy 2025</h2>
+            <p>The news agency IANS recalls the Chief Minister&rsquo;s 11 August address at the <mark class="nm">GCCPROs</mark> Leadership Summit, where he set a target of 400 new GCCs, 4 lakh high-skilled jobs and &#8377;50,000 crore in investment. IANS spells our name &ldquo;GCCProj&rdquo;.</p>
+            <a class="link-arrow" href="https://punjabnewsexpress.com/national/news/maharashtra-approves-operational-guidelines-for-global-capability-centre-policy-2025-328987" target="_blank" rel="noopener noreferrer">Read the coverage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </article>
         <article class="ncard" data-type="press">
           <div class="nthumb"><img src="/assets/img/press/hans-india-2026-08-12.webp" width="1000" height="600" alt="Photo published by The Hans India: CM Devendra Fadnavis speaking at the GCCPROs Leadership Summit podium" loading="lazy" decoding="async"><span class="kind">Photo &middot; The Hans India</span></div>
