@@ -4,17 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GCC Knowledge Hub: Research, Rankings and Leader Surveys</title>
-<meta name="description" content="The GCC knowledge hub: the Global 50 ranking, original research on capability centres, and 19 questions answered by GCC leaders in Pune and Hyderabad. New studies publish here first.">
+<meta name="description" content="GCC research from people who have run capability centres: the Global 50 ranking, the US policy study, and 19 questions GCC leaders answered anonymously.">
 <link rel="canonical" href="https://www.gccpros.com/gcc-knowledge-hub">
 <meta name="gp:priority" content="0.9">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GCCPROs">
-<meta property="og:title" content="GCC Knowledge Hub: research, rankings and leader surveys">
+<meta property="og:title" content="GCC Knowledge Hub: research from practitioners, not news makers">
 <meta property="og:description" content="The Global 50 ranking, original GCC research, and what GCC leaders answered when no name was attached.">
 <meta property="og:url" content="https://www.gccpros.com/gcc-knowledge-hub">
 <meta property="og:image" content="https://www.gccpros.com/assets/img/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GCC Knowledge Hub | GCCPROs">
+<meta name="twitter:description" content="GCC research from people who have run capability centres: the Global 50 ranking, the US policy study, and 19 questions answered by GCC leaders.">
 <meta name="twitter:image" content="https://www.gccpros.com/assets/img/og-home.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.gccpros.com/"},{"@type":"ListItem","position":2,"name":"GCC Knowledge Hub","item":"https://www.gccpros.com/gcc-knowledge-hub"}]},
+{"@type":"ItemList","name":"GCCPROs GCC research","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":5,"itemListElement":[
+{"@type":"ListItem","position":1,"name":"GCC Leaders Survey 2026","url":"https://www.gccpros.com/gcc-knowledge-hub#survey"},
+{"@type":"ListItem","position":2,"name":"The Global 50: the largest capability centres on earth, ranked","url":"https://www.gccpros.com/global50"},
+{"@type":"ListItem","position":3,"name":"GCC Industry @ 2030","url":"https://www.gccpros.com/research"},
+{"@type":"ListItem","position":4,"name":"The Impact of US Policy Changes on GCC Jobs","url":"https://www.gccpros.com/gcc-knowledge-hub#coming"},
+{"@type":"ListItem","position":5,"name":"The Global GCC Report 2026","url":"https://www.gccpros.com/gcc-knowledge-hub#coming"}]}
+]}
+</script>
+<script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;CollectionPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/gcc-knowledge-hub#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/gcc-knowledge-hub&quot;,&quot;name&quot;:&quot;GCC Knowledge Hub: Research, Rankings and Leader Surveys&quot;,&quot;description&quot;:&quot;GCC research from people who have run capability centres: the Global 50 ranking, the US policy study, and 19 questions answered by GCC leaders in Pune and Hyderabad.&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://www.gccpros.com/gcc-knowledge-hub#webpage","url":"https://www.gccpros.com/gcc-knowledge-hub","name":"GCC Knowledge Hub: Research, Rankings and Leader Surveys","description":"GCC research from people who have run capability centres: the Global 50 ranking, the US policy study, and 19 questions answered by GCC leaders in Pune and Hyderabad.","inLanguage":"en-IN","dateModified":"2027-01-01","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
 <!-- gp:head -->
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -30,176 +44,262 @@
 <!-- /gp:head -->
 <style>
 /* ---- GCC Knowledge Hub -------------------------------------------------------
-   An editorial shelf, not a marketing page: a masthead, a lead story, then the shelf.
-   Everything that asks the reader for something (an email, a name, a sign-in) lives in
-   ONE overlay and is only built at the moment they ask for it, so the landing view is
-   reading material and nothing else.
-   Two series run through every chart: GCC leaders in brand navy, site readers in teal.
-   No yellow, amber, gold or orange anywhere, per the house palette rule. */
-.khub{--lead:var(--brand);--site:var(--teal)}
+   Built to read like a research firm's shelf: every tile carries a data graphic and hard
+   figures, never a flat colour field with a caption on it. Covers are 8:5, not 3:4, so four
+   fit across a desktop row and nothing is left holding empty space.
+   All figures come from data-stat slots, so they track the live database and cannot drift.
+   The city chart takes its bar widths from those same slots at runtime, so it is drawn from
+   the real counts rather than from numbers typed into the markup.
+   Everything that asks the reader for something lives in ONE overlay, built at the moment
+   they ask for it. No yellow, amber, gold or orange anywhere, per the house palette rule. */
+/* Categories carry their own colour, the way a research firm colour-codes practice areas, so
+   the eye can tell a ranking from a policy study before reading a word. All five sit well
+   clear of the banned yellow-to-orange band: teal 172, royal 218, burgundy 353, plum 275,
+   green 150. Colour here encodes the category and is never decoration on its own. */
+.khub{
+  --lead:var(--brand);--site:var(--teal);
+  --c-survey:#2E6F66;   /* the leaders' survey */
+  --c-rank:#2F5DA8;     /* rankings */
+  --c-policy:#8C2F39;   /* policy and risk */
+  --c-audio:#6B4A86;    /* audio */
+  --c-annual:#2F6B4F;   /* the annual report */
+}
+.khub .section--tight{padding-block:clamp(34px,4.4vw,62px)}
 
-/* masthead */
-.mast{padding:calc(var(--nav-h) + clamp(26px,3.6vw,48px)) 0 0}
-.mast__kicker{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:13px;border-bottom:2px solid var(--ink)}
-.mast__name{font-family:var(--serif);font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.mast__tag{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-.mast__tag b{color:var(--brand);font-weight:500}
-.mast__body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;padding:clamp(24px,4vw,44px) 0 clamp(22px,3vw,34px)}
-.mast h1{font-family:var(--serif);font-size:clamp(38px,6.2vw,74px);line-height:.98;letter-spacing:-.035em;font-weight:700;margin:0;color:var(--ink)}
+/* ---------- masthead ---------- */
+.mast{padding:calc(var(--nav-h) + clamp(20px,2.6vw,34px)) 0 0;border-bottom:1px solid var(--line)}
+.mast__kick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.mast__name{font-family:var(--serif);font-size:clamp(16px,1.7vw,19px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.mast__meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mast__meta b{color:var(--brand);font-weight:500}
+.mast__body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3.4vw,52px);align-items:end;padding:clamp(20px,3vw,34px) 0 clamp(18px,2.4vw,26px)}
+.mast h1{font-family:var(--serif);font-size:clamp(31px,4.6vw,56px);line-height:1.02;letter-spacing:-.032em;font-weight:700;margin:0;color:var(--ink)}
 .mast h1 em{font-style:italic;color:var(--brand)}
-.mast__dek{font-size:clamp(15.5px,1.6vw,19px);line-height:1.55;color:var(--ink-2);margin:0}
-.mast__rule{display:flex;gap:clamp(18px,3vw,34px);flex-wrap:wrap;padding:13px 0 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.mast__rule b{color:var(--ink);font-weight:500}
-@media (max-width:860px){.mast__body{grid-template-columns:minmax(0,1fr);align-items:start}}
+.mast__dek{font-size:clamp(14.5px,1.45vw,16.5px);line-height:1.6;color:var(--ink-2);margin:0}
+@media (max-width:880px){.mast__body{grid-template-columns:minmax(0,1fr);align-items:start}}
 
-/* numbered section rules, like an issue contents */
-.sec-rule{display:flex;align-items:baseline;gap:15px;padding-bottom:11px;border-bottom:1px solid var(--ink);margin-bottom:clamp(22px,3vw,38px)}
-.sec-rule__n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--brand)}
-.sec-rule__t{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:500}
-.sec-rule__more{margin-left:auto;font-size:13px;font-weight:700;color:var(--brand);text-decoration:none;white-space:nowrap}
+/* the figure strip, the first thing that should land */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(50%,142px),1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.fig{padding:15px 4px 17px;background:var(--bg);text-align:left}
+.fig b{display:block;font-family:var(--serif);font-size:clamp(23px,2.9vw,34px);line-height:1;letter-spacing:-.03em;color:var(--brand);font-weight:700}
+.fig span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+/* Five figures over two columns leaves the last one beside an empty cell, which is the exact
+   blankness this page is trying to avoid. Let it take the full width instead. */
+@media (max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:last-child{grid-column:1/-1}}
 
-/* lead story */
-.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media (max-width:880px){.lead{grid-template-columns:minmax(0,1fr)}.lead__cov{order:-1;max-width:330px}}
-.lead__eye{display:block;margin-bottom:14px}
-.lead h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,43px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0 0 15px;color:var(--ink)}
-.lead h2 em{font-style:italic;color:var(--brand)}
-.lead__dek{font-size:clamp(15.5px,1.5vw,17.5px);line-height:1.62;color:var(--ink-2);margin:0 0 19px}
-.lead__list{display:grid;gap:9px;margin:0 0 23px;padding:0;list-style:none}
-.lead__list li{position:relative;padding-left:20px;font-size:14.8px;line-height:1.55;color:var(--ink-2)}
-.lead__list li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--ice)}
+/* ---------- section rules ---------- */
+.sec-rule{display:flex;align-items:baseline;gap:13px;padding-bottom:9px;border-bottom:1px solid var(--ink);margin-bottom:clamp(18px,2.4vw,28px)}
+.sec-rule__n{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--brand)}
+.sec-rule__t{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.sec-rule__more{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--brand);text-decoration:none;white-space:nowrap}
 
-/* report covers, drawn rather than photographed */
-.cov{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.4vw,28px);box-shadow:0 22px 50px -20px rgba(11,21,38,.5);color:#fff;transition:transform .35s var(--ease)}
-.cov--policy{background:linear-gradient(155deg,#0A1B3D 0%,#1B3A66 52%,#27477D 100%)}
-.cov--g50{background:linear-gradient(155deg,#0B1526 0%,#17314F 50%,#2F5DA8 100%)}
-.cov--global{background:linear-gradient(155deg,#07202A 0%,#11414A 55%,#2E6F66 100%)}
-.cov--pod{background:linear-gradient(155deg,#151C2E 0%,#2A3350 55%,#4A5B86 100%)}
-.cov--book{background:linear-gradient(155deg,#152B50 0%,#27477D 55%,#5C7CB0 100%)}
-.cov::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.16),transparent 60%);pointer-events:none}
-.cov__top{position:relative;z-index:1;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.cov__t{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(19px,2.3vw,27px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:0}
-.cov__m{position:relative;z-index:1;margin:10px 0 0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.76)}
-.cov--sm{aspect-ratio:4/3;box-shadow:0 14px 32px -16px rgba(11,21,38,.45)}
-.cov--sm .cov__t{font-size:clamp(17px,2vw,21px)}
+/* ---------- data-bearing covers ---------- */
+.cov{position:relative;aspect-ratio:8/5;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(13px,1.5vw,18px);color:#fff;transition:transform .3s var(--ease),box-shadow .3s var(--ease);box-shadow:0 10px 26px -14px rgba(11,21,38,.5)}
+.cov--policy{background:linear-gradient(142deg,#0A1B3D 0%,#1B3A66 55%,#27477D 100%)}
+.cov--g50{background:linear-gradient(142deg,#0B1526 0%,#17314F 48%,#2F5DA8 100%)}
+.cov--global{background:linear-gradient(142deg,#07202A 0%,#11414A 55%,#2E6F66 100%)}
+.cov--pod{background:linear-gradient(142deg,#151C2E 0%,#2A3350 55%,#4A5B86 100%)}
+/* the book sits beside the ranking, so it takes the green of the annual line rather than a
+   second blue: two published tiles should not read as the same thing */
+.cov--book{background:linear-gradient(142deg,#10291F 0%,#235140 52%,#2F6B4F 100%)}
+.cov__art{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+.cov__scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,16,32,.88) 0%,rgba(7,16,32,.34) 48%,transparent 78%)}
+.cov__lay{position:relative;z-index:2}
+.cov__kick{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:6px}
+.cov__t{font-family:var(--serif);font-size:clamp(16px,1.75vw,21px);line-height:1.14;letter-spacing:-.02em;font-weight:700;margin:0}
+.cov__badge{position:absolute;top:11px;left:11px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;background:rgba(255,255,255,.93);color:var(--brand-700);font-weight:600}
+.cov__badge i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.cov__badge--out{color:var(--teal)}
 
-/* status pill */
-.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
-.pill--out{background:#E8F1EF;color:var(--teal)}
-.pill--soon{background:var(--brand-50);color:var(--brand-700)}
-.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
-
-/* shelf cards */
-.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,2.6vw,34px)}
-.card{display:flex;flex-direction:column}
-.card__body h3{font-family:var(--serif);font-size:clamp(19px,2vw,23px);line-height:1.18;letter-spacing:-.02em;font-weight:700;margin:11px 0 9px;color:var(--ink)}
-.card__body p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.card__cta{display:inline-flex;align-items:center;gap:7px;margin-top:13px;font-size:13.5px;font-weight:700;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;font-family:var(--sans);text-decoration:none}
-.card__cta svg{width:14px;height:14px}
+/* ---------- the shelf ---------- */
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:clamp(15px,1.9vw,26px)}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.card:hover .cov{transform:translateY(-3px);box-shadow:0 18px 34px -16px rgba(11,21,38,.55)}
+.card__chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--brand-50);color:var(--brand-700);font-weight:700}
+.chip--soon{background:var(--bg-2);color:var(--muted)}
+.chip--rank{background:color-mix(in srgb,var(--c-rank) 12%,transparent);color:var(--c-rank)}
+.chip--annual{background:color-mix(in srgb,var(--c-annual) 13%,transparent);color:var(--c-annual)}
+.chip--survey{background:color-mix(in srgb,var(--c-survey) 13%,transparent);color:var(--c-survey)}
+.chip--policy{background:color-mix(in srgb,var(--c-policy) 11%,transparent);color:var(--c-policy)}
+.card h3{font-family:var(--serif);font-size:clamp(17px,1.75vw,20px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0 0 7px;color:var(--ink)}
+.card p{margin:0;font-size:13.8px;line-height:1.55;color:var(--muted)}
+.card__facts{display:grid;gap:4px;margin:11px 0 0;padding:11px 0 0;border-top:1px solid var(--line);list-style:none}
+.card__facts li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-2)}
+.card__facts b{font-family:var(--mono);font-size:12.5px;color:var(--brand);font-weight:600}
+.card__cta{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:13px;font-weight:700;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;font-family:var(--sans);text-decoration:none;text-align:left}
+.card__cta svg{width:13px;height:13px;flex:none}
 .card__cta:hover{color:var(--brand-600)}
-.card:hover .cov{transform:translateY(-3px)}
-.card__link{display:block;text-decoration:none;color:inherit}
 
-/* the survey, folded away until asked for */
-.fold__head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;padding:clamp(22px,2.6vw,30px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1);text-align:left;cursor:pointer;font:inherit;transition:box-shadow .3s var(--ease)}
-.fold__head:hover{box-shadow:var(--sh-2)}
-.fold__head h3{font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
-.fold__head p{margin:0;font-size:14.8px;line-height:1.55;color:var(--muted);max-width:64ch}
-.fold__go{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}
-.fold__go svg{width:15px;height:15px;flex:none}
-.fold__panel{display:none;padding-top:clamp(20px,2.6vw,30px)}
-.fold.is-open .fold__panel{display:block}
-.fold.is-open .fold__go{background:var(--bg-2);color:var(--ink-2)}
-@media (max-width:620px){.fold__head{grid-template-columns:minmax(0,1fr)}}
+/* ---------- the lead story ---------- */
+.lead{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,3.2vw,44px);align-items:center}
+@media (max-width:900px){.lead{grid-template-columns:minmax(0,1fr)}.lead__art{order:-1}}
+.lead h2{font-family:var(--serif);font-size:clamp(23px,3vw,37px);line-height:1.08;letter-spacing:-.026em;font-weight:700;margin:11px 0 13px;color:var(--ink)}
+.lead h2 em{font-style:italic;color:var(--brand)}
+.lead__dek{font-size:clamp(14.8px,1.4vw,16.5px);line-height:1.6;color:var(--ink-2);margin:0 0 16px}
+.lead__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 20px}
+.lead__cell{padding:13px 14px;background:var(--surface)}
+.lead__cell b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:5px}
+.lead__cell span{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.lead .cov{aspect-ratio:1/1;border-radius:6px}
+.lead .cov__t{font-size:clamp(20px,2.4vw,28px)}
+@media (max-width:900px){.lead .cov{aspect-ratio:8/5}}
+
+/* ---------- where the centres are ---------- */
+.geo{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3.4vw,52px);align-items:center}
+@media (max-width:840px){.geo{grid-template-columns:minmax(0,1fr)}}
+.geo h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,31px);line-height:1.12;letter-spacing:-.025em;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.geo p{margin:0 0 16px;font-size:15px;line-height:1.6;color:var(--muted)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 62px;gap:12px;align-items:center}
+.bar__n{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.bar__t{height:22px;border-radius:3px;background:var(--bg-2);overflow:hidden}
+.bar__f{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--brand-700),var(--brand));transition:width .8s var(--ease)}
+/* the leading city in teal, the rest in brand blue: two colours, so the top of the
+   distribution reads at a glance without tinting every bar a different shade for no reason */
+.bar:first-child .bar__f{background:linear-gradient(90deg,#24564D,var(--c-survey))}
+.bar:first-child .bar__n,.bar:first-child .bar__v{color:var(--c-survey)}
+.bar__v{font-family:var(--mono);font-size:13px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bar{grid-template-columns:74px minmax(0,1fr) 52px}.bar__n{font-size:12.5px}}
+
+/* ---------- the top half: survey on the left, what is coming on the right ----------
+   The survey is the only thing here with answers in it today, so it gets the width and the
+   top of the page. The forthcoming items are a list, not a gallery: a line each, because a
+   big tile for something that does not exist yet is just a blank canvas. */
+.top{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:start}
+@media (max-width:980px){.top{grid-template-columns:minmax(0,1fr)}}
+
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-1);overflow:hidden}
+.panel__h{padding:clamp(16px,2vw,24px);border-bottom:1px solid var(--line)}
+.panel__h h2{font-family:var(--serif);font-size:clamp(19px,2.2vw,26px);line-height:1.16;letter-spacing:-.022em;font-weight:700;margin:9px 0 7px;color:var(--ink)}
+.panel__h p{margin:0;font-size:13.8px;line-height:1.55;color:var(--muted);max-width:62ch}
+.panel__b{padding:clamp(14px,1.8vw,20px)}
+
+/* the forthcoming rail */
+.soon{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.soon__h{display:flex;align-items:center;gap:9px;padding:13px 16px;background:var(--ink);color:#fff}
+.soon__h span{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.soon__h i{width:6px;height:6px;border-radius:50%;background:var(--ice);flex:none}
+.soon__i{padding:15px 16px 15px 19px;border-top:1px solid var(--line);border-left:4px solid var(--cat,var(--brand))}
+.soon__i:first-of-type{border-top:0}
+.soon__i--policy{--cat:var(--c-policy)}
+.soon__i--annual{--cat:var(--c-annual)}
+.soon__i--audio{--cat:var(--c-audio)}
+.soon__tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:color-mix(in srgb,var(--cat) 12%,transparent);color:var(--cat);font-weight:700;margin-bottom:8px}
+.soon__i h3{font-family:var(--serif);font-size:16px;line-height:1.22;letter-spacing:-.018em;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.soon__i p{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.soon__go{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:700 12.5px var(--sans);color:var(--cat);cursor:pointer}
+.soon__go svg{width:12px;height:12px;flex:none}
+.soon__go:hover{opacity:.75}
+.soon__foot{padding:13px 16px;border-top:1px solid var(--line);background:var(--bg-2);font-size:12.5px;line-height:1.55;color:var(--muted)}
 
 /* poll */
-.khub__bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);margin-bottom:20px}
-.khub__prog{flex:1;min-width:140px;height:7px;border-radius:999px;background:var(--brand-100);overflow:hidden}
+.khub__bar{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);margin-bottom:17px}
+.khub__prog{flex:1;min-width:130px;height:6px;border-radius:999px;background:var(--brand-100);overflow:hidden}
 .khub__prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--ice));transition:width .5s var(--ease)}
-.khub__count{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.khub__count b{color:var(--ink);font-size:14px}
-.khub__filters{display:flex;gap:7px;flex-wrap:wrap}
-.khub__filters button{min-height:34px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font:700 12.5px var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.khub__count{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.khub__count b{color:var(--ink);font-size:13.5px}
+.khub__filters{display:flex;gap:6px;flex-wrap:wrap}
+.khub__filters button{min-height:32px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font:700 12px var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .khub__filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-
-.qlist{display:grid;gap:12px}
+.qlist{display:grid;gap:10px}
 .q{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:box-shadow .3s var(--ease)}
 .q.is-open{box-shadow:var(--sh-1)}
 .q.is-hidden{display:none}
-.q__head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;width:100%;padding:17px 20px;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
-.q__q{font-family:var(--serif);font-size:clamp(16px,1.6vw,18.5px);font-weight:700;line-height:1.3;letter-spacing:-.012em;color:var(--ink);margin:0}
-.q__city{display:block;margin-top:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.q__state{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.q__head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px 16px;align-items:center;width:100%;padding:15px 18px;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.q__q{font-family:var(--serif);font-size:clamp(15.5px,1.5vw,17.5px);font-weight:700;line-height:1.3;letter-spacing:-.012em;color:var(--ink);margin:0}
+.q__city{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.q__state{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
 .q__state--todo{background:var(--brand-50);color:var(--brand-700)}
 .q__state--done{background:#E8F1EF;color:var(--teal)}
-.q__state svg{width:12px;height:12px}
-.q__body{display:none;padding:0 20px 20px;border-top:1px solid var(--line)}
+.q__state svg{width:11px;height:11px}
+.q__body{display:none;padding:0 18px 18px;border-top:1px solid var(--line)}
 .q.is-open .q__body{display:block}
-.q__ask{margin:16px 0 0;font-size:13.5px;color:var(--muted)}
-.opts{display:grid;gap:8px;margin-top:12px}
-.opt{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;padding:12px 16px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);font:700 14.5px var(--sans);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.q__ask{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.opts{display:grid;gap:7px;margin-top:11px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:11px 15px;border:1.5px solid var(--line-2);border-radius:10px;background:var(--surface);font:700 14px var(--sans);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
 .opt:hover:not(:disabled){border-color:var(--brand);background:var(--brand-50)}
 .opt:disabled{cursor:default;opacity:.6}
-.opt__k{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--brand-50);color:var(--brand);font:700 11px var(--mono);text-transform:uppercase}
-
-.res{margin-top:15px}
-.res__legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
-.res__legend span{display:inline-flex;align-items:center;gap:7px}
-.res__legend i{width:11px;height:11px;border-radius:3px;flex:none}
-.res__row{padding:11px 0;border-top:1px solid var(--line)}
+.opt__k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand-50);color:var(--brand);font:700 10.5px var(--mono);text-transform:uppercase}
+.res{margin-top:14px}
+.res__legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--muted)}
+.res__legend span{display:inline-flex;align-items:center;gap:6px}
+.res__legend i{width:10px;height:10px;border-radius:2px;flex:none}
+.res__row{padding:10px 0;border-top:1px solid var(--line)}
 .res__row:first-child{border-top:0}
 .res__row.is-mine .res__label{color:var(--brand)}
-.res__label{font-size:14px;font-weight:700;color:var(--ink-2);margin-bottom:8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.res__you{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--brand);color:#fff}
-.res__pair{display:grid;gap:5px}
-.res__line{display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center}
-.res__who{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.res__track{height:9px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+.res__label{font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.res__you{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--brand);color:#fff}
+.res__pair{display:grid;gap:4px}
+.res__line{display:grid;grid-template-columns:74px minmax(0,1fr) 42px;gap:9px;align-items:center}
+.res__who{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.res__track{height:8px;border-radius:999px;background:var(--bg-2);overflow:hidden}
 .res__fill{display:block;height:100%;border-radius:999px;width:0;transition:width .7s var(--ease)}
 .res__fill--lead{background:var(--lead)}
 .res__fill--site{background:var(--site)}
-.res__pct{font-family:var(--mono);font-size:12.5px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.res__foot{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
-@media (max-width:560px){.res__line{grid-template-columns:58px minmax(0,1fr) 40px}.q__head{grid-template-columns:minmax(0,1fr)}}
+.res__pct{font-family:var(--mono);font-size:12px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.res__foot{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+@media (max-width:560px){.res__line{grid-template-columns:56px minmax(0,1fr) 38px}.q__head{grid-template-columns:minmax(0,1fr)}}
 
-/* discussion */
-.thread{display:grid;gap:13px}
-.cm{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
-.cm--reply{margin-left:clamp(14px,4vw,40px);border-left:3px solid var(--brand-100)}
-.cm__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.cm__who{font-size:14.5px;font-weight:800;color:var(--ink)}
-.cm__tier{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--brand-50);color:var(--brand-700)}
+/* ---------- discussion ---------- */
+.thread{display:grid;gap:11px}
+.cm{padding:15px 17px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.cm--reply{margin-left:clamp(13px,3.6vw,36px);border-left:3px solid var(--brand-100)}
+.cm__top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+.cm__who{font-size:14px;font-weight:800;color:var(--ink)}
+.cm__tier{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--brand-50);color:var(--brand-700)}
 .cm__tier--member{background:#E8F1EF;color:var(--teal)}
-.cm__when{font-size:12px;color:var(--muted-2);margin-left:auto}
-.cm__body{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2);white-space:pre-wrap}
-.cm__act{margin-top:10px}
-.cm__act button{border:0;background:none;padding:6px 0;font:700 13px var(--sans);color:var(--brand);cursor:pointer}
-.empty{padding:26px;text-align:center;color:var(--muted);font-size:15px;border:1px dashed var(--line-2);border-radius:var(--r)}
+.cm__when{font-size:11.5px;color:var(--muted-2);margin-left:auto}
+.cm__body{margin:0;font-size:14.5px;line-height:1.62;color:var(--ink-2);white-space:pre-wrap}
+.cm__act{margin-top:9px}
+.cm__act button{border:0;background:none;padding:5px 0;font:700 12.5px var(--sans);color:var(--brand);cursor:pointer}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:14.5px;border:1px dashed var(--line-2);border-radius:var(--r)}
 
-/* ---- the one overlay everything asks through ---- */
+/* ---------- library ---------- */
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lib a{display:block;padding:19px;background:var(--surface);color:inherit;text-decoration:none;transition:background .2s}
+.lib a:hover{background:var(--brand-50)}
+.lib h3{font-family:var(--serif);font-size:17px;line-height:1.2;margin:0 0 6px;color:var(--ink)}
+.lib p{margin:0;font-size:13.2px;line-height:1.55;color:var(--muted)}
+
+/* ---------- the one overlay ---------- */
 .layer{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,21,38,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .layer.is-on{display:flex}
-.layer__panel{width:min(520px,100%);max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:var(--r-lg);box-shadow:0 40px 90px -25px rgba(11,21,38,.55);padding:clamp(24px,3.4vw,36px);position:relative}
-.layer__x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg-2);color:var(--ink-2);font-size:19px;line-height:1;cursor:pointer}
-.layer__eye{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:0 0 9px}
-.layer__t{font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);line-height:1.18;letter-spacing:-.02em;margin:0 0 9px;color:var(--ink)}
-.layer__p{margin:0 0 18px;font-size:14.5px;line-height:1.6;color:var(--muted)}
-.layer label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:14px 0 6px}
-.layer input,.layer textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:11px;font:400 15px var(--sans);color:var(--ink);background:var(--surface)}
+.layer__panel{width:min(520px,100%);max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:var(--r-lg);box-shadow:0 40px 90px -25px rgba(11,21,38,.55);padding:clamp(22px,3vw,34px);position:relative}
+.layer__x{position:absolute;top:13px;right:13px;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg-2);color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer}
+.layer__eye{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
+.layer__t{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.18;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+.layer__p{margin:0 0 16px;font-size:14.2px;line-height:1.6;color:var(--muted)}
+.layer label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:13px 0 5px}
+.layer input,.layer textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line-2);border-radius:10px;font:400 15px var(--sans);color:var(--ink);background:var(--surface)}
 .layer input:focus,.layer textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
-.layer textarea{min-height:120px;resize:vertical;line-height:1.6}
+.layer textarea{min-height:116px;resize:vertical;line-height:1.6}
 .layer .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.layer__err{margin:12px 0 0;font-size:13px;color:var(--err);font-weight:700}
-.layer__row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.layer__alt{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.6}
-.layer__alt button{border:0;background:none;padding:0;font:700 13.5px var(--sans);color:var(--brand);cursor:pointer}
-.tiers{display:grid;gap:10px;margin-top:6px}
-.tier{display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px;align-items:start;width:100%;padding:15px 16px;border:1.5px solid var(--line-2);border-radius:13px;background:var(--surface);text-align:left;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.layer__err{margin:11px 0 0;font-size:12.5px;color:var(--err);font-weight:700}
+.layer__row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.layer__alt{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+.layer__alt button{border:0;background:none;padding:0;font:700 13px var(--sans);color:var(--brand);cursor:pointer}
+.tiers{display:grid;gap:9px;margin-top:5px}
+.tier{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;width:100%;padding:14px 15px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);text-align:left;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
 .tier:hover{border-color:var(--brand);background:var(--brand-50)}
-.tier__ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand-50);color:var(--brand)}
-.tier__ic svg{width:17px;height:17px}
-.tier b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
-.tier span.t-d{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.tier__ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--brand-50);color:var(--brand)}
+.tier__ic svg{width:16px;height:16px}
+.tier b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.tier span.t-d{display:block;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+/* ---------- touch ----------
+   Text links that act as buttons measured 18 to 21px tall, well under the 44px a finger
+   needs. On a touch viewport they get real height without changing how they look on a
+   desktop, where a cursor is precise and the extra padding would push the layout apart. */
+@media (max-width:980px){
+  .soon__go,.card__cta{min-height:44px;padding:6px 0}
+  .sec-rule__more{min-height:44px;display:inline-flex;align-items:center}
+  .khub__filters button{min-height:42px;padding:10px 15px;font-size:13px}
+  .cm__act button{min-height:44px}
+  .layer__alt button{min-height:44px;display:inline-flex;align-items:center}
+  .soon__i{padding-block:4px}
+  .opt{min-height:52px}
+}
 </style>
 </head>
 <body class="gp khub" data-line="intel">
@@ -262,211 +362,221 @@
   <!-- ===================== masthead ===================== -->
   <section class="mast">
     <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:18px">
+      <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:14px">
         <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">GCC Knowledge Hub</span>
       </nav>
-      <div class="mast__kicker">
+      <div class="mast__kick">
         <span class="mast__name">GCC Knowledge Hub</span>
-        <span class="mast__tag">Research &middot; Rankings &middot; Surveys</span>
-        <span class="mast__tag" style="margin-left:auto"><b>Updated</b> <time data-updated datetime="2027-01-01">1 January 2027</time></span>
+        <span class="mast__meta">Research &middot; Rankings &middot; Surveys</span>
+        <span class="mast__meta" style="margin-left:auto"><b>Updated</b> <time data-updated datetime="2027-01-01">1 January 2027</time></span>
       </div>
       <div class="mast__body">
-        <h1>Inside the<br>GCC <em>industry</em>.</h1>
-        <p class="mast__dek">Original research, the first ranking of the world&rsquo;s largest capability centres, and what GCC leaders answered when no name was attached. New studies publish here first.</p>
+        <h1>From the research lens of<br><em>practitioners</em>, not news makers.</h1>
+        <p class="mast__dek">Every study here is built by people who have run capability centres, on a database we verify ourselves. The first ranking of the world&rsquo;s largest GCCs, a technical study of US policy, and 19 questions GCC leaders answered with no name attached.</p>
       </div>
-      <div class="mast__rule">
-        <span><b><span data-stat="world">5,106</span></b> verified centres</span>
-        <span><b><span data-stat="countries">63</span></b> countries</span>
-        <span><b>19</b> survey questions</span>
-        <span><b>2</b> summits, Pune and Hyderabad</span>
+      <div class="figs">
+        <div class="fig"><b><span data-stat="world">5,106</span></b><span>Verified centres</span></div>
+        <div class="fig"><b><span data-stat="countries">63</span></b><span>Countries</span></div>
+        <div class="fig"><b><span data-stat="india">2,638</span></b><span>In India</span></div>
+        <div class="fig"><b>19</b><span>Survey questions</span></div>
+        <div class="fig"><b>50</b><span>Ranked worldwide</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 01 lead story: US policy ===================== -->
-  <section class="section--tight">
+  <!-- ===================== 01 the survey, and what is coming ===================== -->
+  <section class="section--tight" id="survey">
     <div class="shell">
       <div class="sec-rule">
         <span class="sec-rule__n">01</span>
-        <span class="sec-rule__t">The next study</span>
+        <span class="sec-rule__t">What GCC leaders answered</span>
+        <a class="sec-rule__more" href="#discussion">Join the discussion &rarr;</a>
       </div>
-      <div class="lead">
-        <div>
-          <span class="lead__eye"><span class="pill pill--soon"><i></i>In progress</span></span>
-          <h2>What US policy changes<br>will do to <em>GCC jobs</em>.</h2>
-          <p class="lead__dek">Visas, the tax treatment of offshore work and federal procurement rules are all moving at once. We are working out what that does to GCC hiring in India over the next three years, and which roles carry the risk.</p>
-          <ul class="lead__list">
-            <li>Which GCC roles are most exposed, by function and by city</li>
-            <li>What the last two comparable policy shifts did to hiring, with the numbers</li>
-            <li>Where demand moved instead, and how quickly it got there</li>
-            <li>What GCC leaders told us they would do, from the survey below</li>
-          </ul>
-          <p class="byline" style="margin:0 0 20px">Built from our own database of verified centres, the survey answers on this page, and published hiring data. We will show the working.</p>
-          <button class="btn btn--primary" type="button" data-notify="us-policy-2027" data-title="US policy and GCC jobs">
-            Tell me when it publishes
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </button>
-        </div>
-        <div class="lead__cov">
-          <div class="cov cov--policy" data-reveal>
-            <span class="cov__top">GCCPROs Research &middot; 2027</span>
-            <div>
-              <h3 class="cov__t">The Impact of US Policy Changes on GCC Jobs</h3>
-              <p class="cov__m">A technical study of exposure, displacement, and where the work goes next.</p>
+
+      <div class="top">
+        <!-- the survey -->
+        <div class="panel">
+          <div class="panel__h">
+            <span class="chip chip--survey">Original research &middot; Pune and Hyderabad, 2026</span>
+            <h2>Nineteen questions. Answer one, see how GCC leaders answered it.</h2>
+            <p>We put these to GCC leaders at our summits. They answered anonymously, in the session, on the day. The figures for a question stay hidden until you have answered that one, which is the only way the comparison means anything.</p>
+          </div>
+          <div class="panel__b">
+            <div class="khub__bar">
+              <span class="khub__count">Answered <b id="pAnswered">0</b> of <b id="pTotal">19</b></span>
+              <span class="khub__prog" aria-hidden="true"><i id="pProg"></i></span>
+              <span class="khub__filters" role="group" aria-label="Filter questions">
+                <button type="button" data-city="all" aria-pressed="true">All</button>
+                <button type="button" data-city="Pune" aria-pressed="false">Pune</button>
+                <button type="button" data-city="Hyderabad" aria-pressed="false">Hyderabad</button>
+                <button type="button" data-city="todo" aria-pressed="false">Not answered</button>
+              </span>
             </div>
+            <div class="qlist" id="qlist"><p class="empty">Loading the questions.</p></div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===================== 02 the Global 50 ===================== -->
-  <section class="section--tight section--alt">
-    <div class="shell">
-      <div class="sec-rule">
-        <span class="sec-rule__n">02</span>
-        <span class="sec-rule__t">Published</span>
-        <a class="sec-rule__more" href="/global50">See the full ranking &rarr;</a>
-      </div>
-      <div class="lead">
-        <div class="lead__cov">
-          <a href="/global50" style="display:block;text-decoration:none">
-            <div class="cov cov--g50" data-reveal>
-              <span class="cov__top">GCCPROs Ranking</span>
-              <div>
-                <h3 class="cov__t">The Global 50</h3>
-                <p class="cov__m">The largest capability centres on earth, ranked for the first time.</p>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div>
-          <span class="lead__eye"><span class="pill pill--out"><i></i>Out now</span></span>
-          <h2>The largest capability centres<br>on earth, <em>ranked</em>.</h2>
-          <p class="lead__dek">Nobody had put the world&rsquo;s biggest GCCs in order before, so we did it. Fifty centres, sized on the people they employ and the work they actually own, rather than on the parent company&rsquo;s revenue, which is what most lists fall back on.</p>
-          <ul class="lead__list">
-            <li>Ranked on headcount and owned scope, not parent revenue</li>
-            <li>Drawn from <span data-stat="world">5,106</span> verified centres across <span data-stat="countries">63</span> countries</li>
-            <li>Every placement shows the evidence behind it</li>
-            <li>India&rsquo;s share of the top fifty, set out plainly</li>
-          </ul>
-          <a class="btn btn--primary" href="/global50">
-            Read the ranking
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- what is coming -->
+        <aside class="soon" id="coming" aria-labelledby="comingH">
+          <div class="soon__h"><i></i><span id="comingH">Coming soon</span></div>
 
-  <!-- ===================== 03 on the way ===================== -->
-  <section class="section--tight">
-    <div class="shell">
-      <div class="sec-rule">
-        <span class="sec-rule__n">03</span>
-        <span class="sec-rule__t">On the way</span>
-      </div>
-      <div class="shelf">
-
-        <article class="card">
-          <div class="cov cov--global cov--sm">
-            <span class="cov__top">GCCPROs Research &middot; 2026</span>
-            <h3 class="cov__t">The Global GCC Report 2026</h3>
+          <div class="soon__i soon__i--policy">
+            <span class="soon__tag">Next study</span>
+            <h3>The Impact of US Policy Changes on GCC Jobs</h3>
+            <p>Visas, the tax treatment of offshore work and procurement rules are all moving at once. Which GCC roles carry the risk, and where demand goes instead.</p>
+            <button class="soon__go" type="button" data-notify="us-policy-2027" data-title="US policy and GCC jobs">
+              Tell me when it publishes
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
           </div>
-          <div class="card__body">
-            <span class="pill pill--soon"><i></i>Coming soon</span>
+
+          <div class="soon__i soon__i--annual">
+            <span class="soon__tag">Annual report</span>
             <h3>The Global GCC Report 2026</h3>
-            <p>The year in full: how many centres opened and where, which functions moved in house, what leadership hiring cost, and how the maturity curve shifted in every market we track.</p>
-            <button class="card__cta" type="button" data-notify="global-gcc-report-2026" data-title="The Global GCC Report 2026">
+            <p>The year in full: centres opened, functions moved in house, what leadership hiring cost, market by market.</p>
+            <button class="soon__go" type="button" data-notify="global-gcc-report-2026" data-title="The Global GCC Report 2026">
               Notify me when it lands
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </button>
           </div>
-        </article>
 
-        <article class="card">
-          <div class="cov cov--pod cov--sm">
-            <span class="cov__top">GCCPROs Audio</span>
-            <h3 class="cov__t">The people who built this industry</h3>
-          </div>
-          <div class="card__body">
-            <span class="pill pill--soon"><i></i>Coming soon</span>
-            <h3>The podcast</h3>
-            <p>Long conversations with the people who started India&rsquo;s first capability centres and the ones running the biggest today. How they won the mandate, what they got wrong, and what they would do differently.</p>
-            <button class="card__cta" type="button" data-notify="gcc-podcast-2027" data-title="The GCCPROs podcast">
+          <div class="soon__i soon__i--audio">
+            <span class="soon__tag">Podcast</span>
+            <h3>The people who built this industry</h3>
+            <p>Long conversations with the people who started India&rsquo;s first capability centres, and the ones running the biggest today.</p>
+            <button class="soon__go" type="button" data-notify="gcc-podcast-2027" data-title="The GCCPROs podcast">
               Notify me at episode one
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </button>
           </div>
-        </article>
 
-        <article class="card">
-          <a class="card__link" href="/research">
-            <div class="cov cov--book cov--sm">
-              <span class="cov__top">GCCPROs &middot; Published</span>
+          <p class="soon__foot">One email per item, on the day it publishes. Nothing else.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section--tight section--alt">
+    <!-- ===================== 02 published ===================== -->
+  <div class="shell">
+      <div class="sec-rule">
+        <span class="sec-rule__n">02</span>
+        <span class="sec-rule__t">Published</span>
+        <a class="sec-rule__more" href="/research">All research &rarr;</a>
+      </div>
+      <div class="shelf">
+
+        <!-- Global 50 -->
+        <a class="card" href="/global50">
+          <div class="cov cov--g50">
+            <svg class="cov__art" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="#A8C6E6" opacity=".34">
+                <rect x="0" y="12" width="208" height="8" rx="4"/>
+                <rect x="0" y="28" width="186" height="8" rx="4"/>
+                <rect x="0" y="44" width="163" height="8" rx="4"/>
+                <rect x="0" y="60" width="141" height="8" rx="4"/>
+                <rect x="0" y="76" width="122" height="8" rx="4"/>
+                <rect x="0" y="92" width="104" height="8" rx="4"/>
+              </g>
+              <g fill="#CEDFF0">
+                <rect x="0" y="12" width="208" height="8" rx="4"/>
+                <rect x="0" y="28" width="186" height="8" rx="4"/>
+              </g>
+            </svg>
+            <span class="cov__scrim"></span>
+            <span class="cov__badge cov__badge--out"><i></i>Out now</span>
+            <div class="cov__lay">
+              <span class="cov__kick">GCCPROs Ranking</span>
+              <h3 class="cov__t">The Global 50</h3>
+            </div>
+          </div>
+          <div class="card__chips"><span class="chip chip--rank">Ranking</span><span class="chip chip--rank">Worldwide</span></div>
+          <h3>The largest capability centres on earth, ranked</h3>
+          <p>Nobody had put the world&rsquo;s biggest GCCs in order before. Sized on the people they employ and the work they own, not on parent revenue.</p>
+          <ul class="card__facts">
+            <li>Centres ranked <b>50</b></li>
+            <li>Drawn from <b><span data-stat="world">5,106</span></b></li>
+            <li>Countries covered <b><span data-stat="countries">63</span></b></li>
+          </ul>
+          <span class="card__cta">Read the ranking
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </span>
+        </a>
+
+
+        <!-- GCC Industry @ 2030 -->
+        <a class="card" href="/research">
+          <div class="cov cov--book">
+            <svg class="cov__art" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
+              <g stroke="#A8C6E6" fill="none" stroke-width="1.5" opacity=".42">
+                <path d="M-10 124 Q 60 106 120 112 T 250 92"/>
+                <path d="M-10 108 Q 60 88 120 96 T 250 74"/>
+                <path d="M-10 92 Q 60 70 120 80 T 250 56"/>
+                <path d="M-10 76 Q 60 52 120 64 T 250 38"/>
+                <path d="M-10 60 Q 60 34 120 48 T 250 20"/>
+              </g>
+              <path d="M-10 44 Q 60 16 120 32 T 250 2" stroke="#CEDFF0" stroke-width="2.4" fill="none"/>
+            </svg>
+            <span class="cov__scrim"></span>
+            <span class="cov__badge cov__badge--out"><i></i>Out now</span>
+            <div class="cov__lay">
+              <span class="cov__kick">GCCPROs &middot; Published</span>
               <h3 class="cov__t">GCC Industry @ 2030</h3>
             </div>
-          </a>
-          <div class="card__body">
-            <span class="pill pill--out"><i></i>Out now</span>
-            <h3>GCC Industry @ 2030</h3>
-            <p>The book, and the state-by-state policy handbooks that sit behind it. Free to read, with no form in the way.</p>
-            <a class="card__cta" href="/research">
-              Open the research shelf
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
           </div>
-        </article>
+          <div class="card__chips"><span class="chip chip--annual">Book</span><span class="chip chip--annual">Policy handbooks</span></div>
+          <h3>Where the industry is heading, and the state rules behind it</h3>
+          <p>The book, and the state-by-state policy handbooks that sit behind it. Free to read, with no form in the way.</p>
+          <ul class="card__facts">
+            <li>Price <b>Free</b></li>
+            <li>Gate <b>None</b></li>
+            <li>Horizon <b>2030</b></li>
+          </ul>
+          <span class="card__cta">Open the research shelf
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </span>
+        </a>
 
       </div>
     </div>
   </section>
 
-  <!-- ===================== 04 the survey ===================== -->
-  <section class="section--tight section--alt" id="survey">
+  <!-- ===================== 03 where the centres are ===================== -->
+  <section class="section--tight">
     <div class="shell">
       <div class="sec-rule">
-        <span class="sec-rule__n">04</span>
-        <span class="sec-rule__t">The leaders&rsquo; survey</span>
+        <span class="sec-rule__n">03</span>
+        <span class="sec-rule__t">The evidence base</span>
+        <a class="sec-rule__more" href="/gcc-india-atlas">Open the Atlas &rarr;</a>
       </div>
-
-      <div class="fold" id="fold">
-        <button class="fold__head" type="button" id="foldBtn" aria-expanded="false" aria-controls="foldPanel">
-          <span>
-            <h3>Nineteen questions. Answer one, see how GCC leaders answered it.</h3>
-            <p>We put these to GCC leaders at our Pune and Hyderabad summits. They answered anonymously, in the session, on the day. You will not see the figures for a question until you have answered that one, which is the only way the comparison means anything.</p>
-          </span>
-          <span class="fold__go" id="foldGo"><span id="foldGoT">Open the survey</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
-          </span>
-        </button>
-
-        <div class="fold__panel" id="foldPanel">
-          <div class="khub__bar">
-            <span class="khub__count">Answered <b id="pAnswered">0</b> of <b id="pTotal">19</b></span>
-            <span class="khub__prog" aria-hidden="true"><i id="pProg"></i></span>
-            <span class="khub__filters" role="group" aria-label="Filter questions">
-              <button type="button" data-city="all" aria-pressed="true">All</button>
-              <button type="button" data-city="Pune" aria-pressed="false">Pune</button>
-              <button type="button" data-city="Hyderabad" aria-pressed="false">Hyderabad</button>
-              <button type="button" data-city="todo" aria-pressed="false">Not answered</button>
-            </span>
-          </div>
-          <div class="qlist" id="qlist"><p class="empty">Loading the questions.</p></div>
+      <div class="geo">
+        <div>
+          <h2>Every study here stands on the same verified count.</h2>
+          <p>We do not cite other people&rsquo;s estimates. <span data-stat="world">5,106</span> centres across <span data-stat="countries">63</span> countries, each one checked, and <span data-stat="india">2,638</span> of them in India. This is where they are.</p>
+          <a class="btn btn--primary btn--sm" href="/data">Search the database</a>
+        </div>
+        <div class="bars" id="cityBars">
+          <div class="bar"><span class="bar__n">Bengaluru</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="bengaluru">1,436</span></span></div>
+          <div class="bar"><span class="bar__n">Hyderabad</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="hyderabad">549</span></span></div>
+          <div class="bar"><span class="bar__n">NCR</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="ncr">439</span></span></div>
+          <div class="bar"><span class="bar__n">Mumbai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="mumbai">309</span></span></div>
+          <div class="bar"><span class="bar__n">Pune</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="pune">560</span></span></div>
+          <div class="bar"><span class="bar__n">Chennai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="chennai">365</span></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 05 discussion ===================== -->
+
   <section class="section--tight" id="discussion">
     <div class="shell shell--narrow">
       <div class="sec-rule">
-        <span class="sec-rule__n">05</span>
+        <span class="sec-rule__n">04</span>
         <span class="sec-rule__t">The discussion</span>
       </div>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:26px">
-        <p style="margin:0;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:54ch">What does this match, or contradict, in your own centre? Say your piece with a name and nothing else, or make a profile so your comments appear straight away.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px">
+        <p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:54ch">What does this match, or contradict, in your own centre? Say your piece with a name and nothing else, or make a profile so your comments appear straight away.</p>
         <button class="btn btn--primary" type="button" id="joinBtn">
           Join the discussion
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
@@ -480,42 +590,18 @@
   <section class="section--tight section--alt" id="library">
     <div class="shell">
       <div class="sec-rule">
-        <span class="sec-rule__n">06</span>
+        <span class="sec-rule__n">05</span>
         <span class="sec-rule__t">Everything else we publish</span>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden">
-        <a href="/data" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">The GCC Database</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)">Every verified capability centre, <span data-stat="world">5,106</span> of them, searchable by city, industry and parent group.</p>
-        </a>
-        <a href="/gcc-india-atlas" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">The GCC India Atlas</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)"><span data-stat="india">2,638</span> Indian GCCs by city, industry and how mature each centre is.</p>
-        </a>
-        <a href="/how-many-gccs-in-india" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">How many GCCs are in India?</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)">The count we stand behind, and an honest account of why published figures differ.</p>
-        </a>
-        <a href="/what-is-a-gcc" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">What is a GCC?</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)">The plain explainer, for anyone who has just been handed one to run.</p>
-        </a>
-        <a href="/faq" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">FAQ and glossary</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)">Straight answers to the questions people actually ask, and the jargon decoded.</p>
-        </a>
-        <a href="/newsroom" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">Newsroom</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)">Press and government coverage of GCCPROs and the summits.</p>
-        </a>
-        <a href="/event" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">Summits</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)">Where the survey questions were asked, and where the next set will be.</p>
-        </a>
-        <a href="/community" style="display:block;padding:24px;background:var(--surface);color:inherit;text-decoration:none">
-          <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 8px">The leaders&rsquo; community</h3>
-          <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)">An invite-only peer group for people in full-time GCC roles. No vendors.</p>
-        </a>
+      <div class="lib">
+        <a href="/data"><h3>The GCC Database</h3><p>Every verified capability centre, <span data-stat="world">5,106</span> of them, searchable by city, industry and parent group.</p></a>
+        <a href="/gcc-india-atlas"><h3>The GCC India Atlas</h3><p><span data-stat="india">2,638</span> Indian GCCs by city, industry and how mature each centre is.</p></a>
+        <a href="/how-many-gccs-in-india"><h3>How many GCCs are in India?</h3><p>The count we stand behind, and why published figures differ.</p></a>
+        <a href="/what-is-a-gcc"><h3>What is a GCC?</h3><p>The plain explainer, for anyone who has just been handed one to run.</p></a>
+        <a href="/faq"><h3>FAQ and glossary</h3><p>Straight answers to the questions people ask, and the jargon decoded.</p></a>
+        <a href="/newsroom"><h3>Newsroom</h3><p>Press and government coverage of GCCPROs and the summits.</p></a>
+        <a href="/event"><h3>Summits</h3><p>Where the survey questions were asked, and where the next set will be.</p></a>
+        <a href="/community"><h3>The leaders&rsquo; community</h3><p>An invite-only peer group for people in full-time GCC roles. No vendors.</p></a>
       </div>
     </div>
   </section>
@@ -527,20 +613,20 @@
         <h2 class="h2">Where this work <em>comes from</em>.</h2>
         <p class="lede">The research on this page sits on top of what we do every day.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(18px,2.4vw,28px)">
-        <div style="padding:26px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
-          <h3 style="font-family:var(--serif);font-size:21px;color:#fff;margin:0 0 10px">GCC Database</h3>
-          <p style="margin:0 0 18px;color:#B3BECE;font-size:15px;line-height:1.6">Every verified capability centre, by city, industry and maturity.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(15px,2vw,24px)">
+        <div style="padding:24px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
+          <h3 style="font-family:var(--serif);font-size:20px;color:#fff;margin:0 0 9px">GCC Database</h3>
+          <p style="margin:0 0 16px;color:#B3BECE;font-size:14.5px;line-height:1.6">Every verified capability centre, by city, industry and maturity.</p>
           <a class="btn btn--ice btn--sm" href="/data">Open the database</a>
         </div>
-        <div style="padding:26px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
-          <h3 style="font-family:var(--serif);font-size:21px;color:#fff;margin:0 0 10px">GCC Consulting</h3>
-          <p style="margin:0 0 18px;color:#B3BECE;font-size:15px;line-height:1.6">Setting one up, or fixing how yours is measured. We have done both.</p>
+        <div style="padding:24px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
+          <h3 style="font-family:var(--serif);font-size:20px;color:#fff;margin:0 0 9px">GCC Consulting</h3>
+          <p style="margin:0 0 16px;color:#B3BECE;font-size:14.5px;line-height:1.6">Setting one up, or fixing how yours is measured. We have done both.</p>
           <a class="btn btn--ice btn--sm" href="/consult">Talk to an advisor</a>
         </div>
-        <div style="padding:26px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
-          <h3 style="font-family:var(--serif);font-size:21px;color:#fff;margin:0 0 10px">GCC Talent</h3>
-          <p style="margin:0 0 18px;color:#B3BECE;font-size:15px;line-height:1.6">The roles these leaders said are hardest to fill, and the people who fill them.</p>
+        <div style="padding:24px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
+          <h3 style="font-family:var(--serif);font-size:20px;color:#fff;margin:0 0 9px">GCC Talent</h3>
+          <p style="margin:0 0 16px;color:#B3BECE;font-size:14.5px;line-height:1.6">The roles these leaders said are hardest to fill, and the people who fill them.</p>
           <a class="btn btn--ice btn--sm" href="/talent">Hire GCC talent</a>
         </div>
       </div>
@@ -632,6 +718,33 @@
     get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
   };
+
+  /* The city chart takes its widths from the data-stat figures already in the markup, which
+     sync.js fills from the live database. Drawing them here rather than typing percentages
+     means the bars cannot drift out of step with the counts printed beside them. */
+  function drawCities() {
+    var box = document.getElementById('cityBars');
+    if (!box) return;
+    var rows = [].slice.call(box.querySelectorAll('.bar'));
+    if (!rows.length) return;
+
+    var pairs = rows.map(function (r) {
+      return { el: r, v: parseFloat((r.querySelector('.bar__v').textContent || '').replace(/[^0-9.]/g, '')) || 0 };
+    });
+
+    /* Sort by the live figure rather than trusting the order they were typed in. The counts
+       move every night, so a hard-coded order goes wrong silently: on 1 Jan 2027 Pune had
+       already overtaken Hyderabad in the markup order and the chart stopped descending.
+       Sorting here also means the teal "leading city" rule always lands on the real leader. */
+    pairs.sort(function (a, b) { return b.v - a.v; });
+    pairs.forEach(function (p) { box.appendChild(p.el); });
+
+    var max = pairs[0].v;
+    if (!max) return;
+    pairs.forEach(function (p) {
+      p.el.querySelector('.bar__f').style.width = Math.max(4, Math.round((p.v / max) * 100)) + '%';
+    });
+  }
 
   /* A guest is recognised by a token this browser makes once, so a returning reader keeps
      their own answers without ever being asked for anything. */
@@ -939,13 +1052,6 @@
   }
 
   // ---------------------------------------------------------------- events
-  $('foldBtn').addEventListener('click', function () {
-    var open = $('fold').classList.toggle('is-open');
-    this.setAttribute('aria-expanded', open ? 'true' : 'false');
-    $('foldGoT').textContent = open ? 'Close the survey' : 'Open the survey';
-    if (open && !state.loaded) loadPoll();
-  });
-
   $('joinBtn').addEventListener('click', function () { state.replyTo = null; joinLayer(); });
 
   document.addEventListener('click', function (ev) {
@@ -953,7 +1059,7 @@
     if (!t || !t.closest) return;
 
     var nb = t.closest('[data-notify]');
-    if (nb) { notifyLayer(nb.getAttribute('data-notify'), nb.getAttribute('data-title')); return; }
+    if (nb) { ev.preventDefault(); notifyLayer(nb.getAttribute('data-notify'), nb.getAttribute('data-title')); return; }
 
     var rep = t.closest('[data-reply]');
     if (rep) { state.replyTo = rep.getAttribute('data-reply'); state.replyName = rep.getAttribute('data-name'); joinLayer(); return; }
@@ -1017,8 +1123,11 @@
     });
   } catch (e) { /* guests and quick profiles still work, which is most of the page */ }
 
-  /* Only the thread loads on arrival. The survey waits until it is opened, and nothing asks
-     the reader for anything until they choose to act. */
+  /* The survey, the chart and the thread all draw on arrival: the survey is the reason most
+     people are here, so it is not hidden behind a click. Nothing asks the reader for anything
+     until they choose to act: the vote gate and the overlay do that work. */
+  drawCities();
+  loadPoll();
   loadComments();
 })();
 </script>
