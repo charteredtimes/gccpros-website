@@ -105,7 +105,10 @@
   .state .go{font-size:12px;color:var(--blue)}
 
   /* READ-ONLY VIEWER */
-  #viewer{position:fixed;inset:0;z-index:200;background:rgba(4,9,18,.96);display:none;flex-direction:column}
+  /* 700, not 200: the site nav is fixed at 500, so at 200 the nav sat on top of the open
+   document and the reader's own title bar ran underneath the logo. A full-screen reader has
+   to cover the page chrome, and it has its own Close control. */
+#viewer{position:fixed;inset:0;z-index:700;background:rgba(4,9,18,.96);display:none;flex-direction:column}
   .vtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:#0b1526}
   .vtop .vt{font-weight:700;font-size:15px}
   .vtop .vctrl{display:flex;align-items:center;gap:8px}
