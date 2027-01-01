@@ -1417,11 +1417,12 @@ async function fileToBase64(file) {
 async function uploadPartnerFile(email, file, actionQuery) {
   try {
     const b64 = await fileToBase64(file);
-    await apiFetch(SCRIPT_URL + '?action=' + actionQuery + '&email=' + encodeURIComponent(email), {
+    const r = await apiFetch(SCRIPT_URL + '?action=' + actionQuery + '&email=' + encodeURIComponent(email), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fileBase64: b64, fileName: file.name, mimeType: file.type || 'application/octet-stream' })
     });
-    return true;
+    const j = await r.json();
+    return !!(j && j.status === 'ok');
   } catch(_) { return false; }
 }
 function mountTS(elId) {
@@ -1611,32 +1612,25 @@ async function handleGoogleCredentialResponse(response) {
   googleVerifiedEmail = email;
   applyPwdVisibility();
 
-  let exists = false, blacklisted = false, prefetchedStatus = null;
-  try {
-    const typeHint = (googleSignInIntent !== 'login') ? googleSignInIntent : (loginRolePref || '');
-    const sr = await fetch(SCRIPT_URL + '?action=oppsCheckUserStatus&email=' + encodeURIComponent(email) + (typeHint ? '&type=' + typeHint : '') + '&_t=' + Date.now());
-    prefetchedStatus = await sr.json();
-    exists = !!prefetchedStatus.exists; blacklisted = !!prefetchedStatus.blacklisted;
-    window._prefetchedStatus = prefetchedStatus;
-  } catch (_) {}
-  if (blacklisted) { alert('This account has been blocked. Contact admin@gccpros.com.'); return; }
-
-  if (googleSignInIntent === 'login' && exists) closeModal('login-modal');
   setSignedInChrome(true);
+  let status = null;
   try {
     const cred = firebase.auth.GoogleAuthProvider.credential(idToken);
     await firebase.auth().signInWithCredential(cred);
+    CURRENT_EMAIL = email;
+    status = await fetchUserStatus();
   } catch (err) {
     openModal('login-modal');
     setSignedInChrome(false);
     showResult('li-result', 'Google credential rejected by Firebase: ' + (err.message || err.code), false);
     return;
   }
+  if (status && status.blacklisted) { alert('This account has been blocked. Contact admin@gccpros.com.'); signOut(); return; }
 
   if (googleSignInIntent === 'login') {
     // Signing in closes the login box and hides the Register tiles, so a message there was never seen.
     // Only act on a definite "not registered", never on a failed status check.
-    if (prefetchedStatus && prefetchedStatus.exists === false) startRegistration(loginRolePref);
+    if (status && status.exists === false) startRegistration(loginRolePref);
   } else if (googleSignInIntent === 'jobSeeker') {
     openModal('js-modal');
     document.getElementById('js-step-1').style.display = 'block';
@@ -1701,28 +1695,30 @@ function _normalizeRole(t) {
   if (s === 'both') return 'both';
   return 'job_seeker';
 }
-async function loadProfileAndDashboard() {
-  if (!CURRENT_EMAIL) return;
+// Who is signed in, according to the server. Sent with the sign-in token, because the answer holds
+// personal details. Callers that ask at the same moment share one request.
+let STATUS_PROBLEM = '';
+let _statusCall = null, _statusFor = '';
+function fetchUserStatus() {
+  if (_statusCall && _statusFor === CURRENT_EMAIL) return _statusCall;
+  _statusFor = CURRENT_EMAIL;
   const ctrl = new AbortController();
   const tmo = setTimeout(() => ctrl.abort(), 12000);
-  let sj = null;
-  if (window._prefetchedStatus && window._prefetchedStatus.exists !== undefined) {
-    sj = window._prefetchedStatus;
-    window._prefetchedStatus = null;
-    clearTimeout(tmo);
-  } else {
-    try {
-      const sr = await fetch(SCRIPT_URL + '?action=oppsCheckUserStatus&email=' + encodeURIComponent(CURRENT_EMAIL) + (loginRolePref ? '&type=' + encodeURIComponent(loginRolePref) : '') + '&_t=' + Date.now(), { signal: ctrl.signal });
-      sj = await sr.json();
-    } catch (err) {
-      console.warn('[role] checkUserStatus failed:', err && err.message);
-    } finally { clearTimeout(tmo); }
-  }
+  const call = _statusCall = apiFetch(SCRIPT_URL + '?action=oppsCheckUserStatus&email=' + encodeURIComponent(CURRENT_EMAIL) + (loginRolePref ? '&type=' + encodeURIComponent(loginRolePref) : '') + '&_t=' + Date.now(), { signal: ctrl.signal })
+    .then(r => r.json())
+    .catch(err => { console.warn('[role] checkUserStatus failed:', err && err.message); return null; })
+    .finally(() => { clearTimeout(tmo); if (_statusCall === call) _statusCall = null; });
+  return call;
+}
+async function loadProfileAndDashboard() {
+  if (!CURRENT_EMAIL) return;
+  const asked = CURRENT_EMAIL;
+  const sj = await fetchUserStatus();
+  if (asked !== CURRENT_EMAIL) return; // signed out or switched account meanwhile
+  STATUS_PROBLEM = (sj && sj.exists !== undefined) ? '' : ((sj && sj.reason === 'email_not_verified') ? 'confirm' : 'failed');
 
   if (sj && sj.exists !== undefined) {
     CURRENT_PROFILE = sj;
-    console.log('[role] oppsCheckUserStatus →', JSON.stringify(sj));
-    if (sj.debug) console.log('[role] DEBUG payload:', sj.debug);
     CURRENT_USER_TYPE = _normalizeRole(sj.effective_role || sj.type);
     CURRENT_APPROVAL = sj.approvalStatus || 'pending';
     CURRENT_PRIMARY_DOMAIN = sj.primaryDomain || sj.domain || '';
@@ -1732,7 +1728,7 @@ async function loadProfileAndDashboard() {
       CURRENT_ACTIVE_VIEW = CURRENT_USER_TYPE === 'partner' ? 'partner' : 'job_seeker';
     }
   } else {
-    console.warn('[role] no opps_users row for', CURRENT_EMAIL, '→ defaulting to job_seeker');
+    console.warn('[role] status not available:', STATUS_PROBLEM);
     CURRENT_USER_TYPE = 'job_seeker';
     CURRENT_APPROVAL = 'pending';
     CURRENT_ACTIVE_VIEW = 'job_seeker';
@@ -2122,9 +2118,53 @@ function startRegistration(role, typed) {
   for (const id in (typed || {})) { const el = document.getElementById(id); if (el && !el.value && typed[id]) el.value = typed[id]; }
   showResult(partner ? 'pt-result' : 'js-result-1', 'You are signed in, but this email is not registered yet. Complete this form once and your details and CV will be saved.', 'warn');
 }
+// No editable form until the server has answered: an empty form over an unknown record looks like
+// lost data, and nothing typed into it can be trusted to save.
+function renderStatusProblem() {
+  const confirm = STATUS_PROBLEM === 'confirm';
+  document.getElementById('dashboard-body').innerHTML = NOTICE_BOX +
+    (confirm
+      ? '<h3 style="margin:0 0 8px;font-size:18px;">Confirm your email once</h3>' +
+        '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;">To keep your profile private, we need to check that ' + esc(CURRENT_EMAIL) + ' is yours. We will email you a 6-digit code. You only do this once.</p>' +
+        '<button class="btn brand-orange" id="cf-send" onclick="sendConfirmCode()">Email me the code</button>' +
+        '<div id="cf-row" style="display:none;margin-top:14px;">' +
+          '<input type="text" id="cf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="6-digit code" style="max-width:150px;display:inline-block;margin-right:8px;">' +
+          '<button class="btn" onclick="submitConfirmCode()">Confirm</button></div>' +
+        '<div id="cf-result" class="form-result"></div>'
+      : '<h3 style="margin:0 0 8px;font-size:18px;">We could not load your profile</h3>' +
+        '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;">Nothing is lost. Please try again. If it still does not load, sign out and sign in again.</p>' +
+        '<button class="btn brand-orange" onclick="loadProfileAndDashboard()">Try again</button>') +
+    '</div>';
+}
+async function sendConfirmCode() {
+  showResult('cf-result', 'Sending the code…', true);
+  try {
+    const r = await fetch(SCRIPT_URL + '?action=oppsSendOtp&email=' + encodeURIComponent(CURRENT_EMAIL) + '&_t=' + Date.now());
+    const j = await r.json();
+    if (j.error || j.sent === false) return showResult('cf-result', 'The code could not be sent. Please try again, or write to admin@gccpros.com.', false);
+    document.getElementById('cf-row').style.display = '';
+    document.getElementById('cf-send').textContent = 'Send a new code';
+    showResult('cf-result', 'Code sent to ' + CURRENT_EMAIL + '. It works for 10 minutes. Please check spam too.', true);
+  } catch (e) { showResult('cf-result', 'The code could not be sent. Please try again.', false); }
+}
+async function submitConfirmCode() {
+  const code = (document.getElementById('cf-code').value || '').trim();
+  if (!/^\d{6}$/.test(code)) return showResult('cf-result', 'Enter the 6-digit code from the email.', false);
+  const why = await linkSignIn(CURRENT_EMAIL, code);
+  if (why) return showResult('cf-result', why, false);
+  await loadProfileAndDashboard();
+}
+// Ties this password account to its mailbox, so the server accepts it. Returns '' or the reason.
+async function linkSignIn(email, code) {
+  try {
+    const r = await apiFetch(SCRIPT_URL + '?action=oppsLinkSignIn&email=' + encodeURIComponent(email) + '&code=' + encodeURIComponent(code) + '&_t=' + Date.now());
+    const j = await r.json();
+    return j.status === 'ok' ? '' : (j.message || 'The code was not accepted.');
+  } catch (e) { return 'Could not check the code. Please try again.'; }
+}
+const NOTICE_BOX = '<div style="background:#fff;border:1px solid var(--border);border-left:4px solid var(--brand-orange);border-radius:6px;padding:22px 24px;max-width:720px;margin:0 auto;">';
 function renderUnregistered() {
-  document.getElementById('dashboard-body').innerHTML =
-    '<div style="background:#fff;border:1px solid var(--border);border-left:4px solid var(--brand-orange);border-radius:6px;padding:22px 24px;max-width:720px;margin:0 auto;">' +
+  document.getElementById('dashboard-body').innerHTML = NOTICE_BOX +
       '<h3 style="margin:0 0 8px;font-size:18px;">Finish your registration</h3>' +
       '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;">You are signed in, but ' + esc(CURRENT_EMAIL) + ' is not registered yet, so there is no profile to save to. It takes one short form. Please keep your CV ready, and attach it again if you uploaded it here before.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
@@ -2194,6 +2234,7 @@ async function jsSubmit() {
     if (!_isGoogleJS) {
       try {
         await firebase.auth().createUserWithEmailAndPassword(email, document.getElementById('js-pwd').value);
+        await linkSignIn(email, v('js-otp'));
       } catch (pe) {
         const c = String(pe.code || '');
         if (!c.includes('email-already-in-use')) {
@@ -2213,7 +2254,7 @@ async function jsSubmit() {
         body: JSON.stringify({ fileBase64: p.b64, fileName: p.name, mimeType: p.type })
       });
       const uj = await ur.json();
-      if (uj.error) { cvWhy = [uj.error, uj.hint, uj.details ? ',  ' + uj.details : ''].filter(Boolean).join(' · '); console.error('[CV upload failed]', uj); }
+      if (uj.error) { cvWhy = uj.hint || [uj.error, uj.details].filter(Boolean).join(' · '); console.error('[CV upload failed]', uj); }
       else cvDone = true;
     } catch (ce) {
       console.error('[CV could not be read or sent]', ce);
@@ -2295,6 +2336,7 @@ async function ptSubmit() {
     if (!_isGooglePT) {
       try {
         await firebase.auth().createUserWithEmailAndPassword(email, document.getElementById('pt-pwd').value);
+        await linkSignIn(email, v('pt-otp'));
       } catch (pe) {
         const c = String(pe.code || '');
         if (!c.includes('email-already-in-use')) {
@@ -2305,10 +2347,12 @@ async function ptSubmit() {
       }
     }
     showResult('pt-result', 'Uploading your CV and photo...', true);
-    await uploadPartnerFile(email, cvFile, 'oppsUploadCV&context=profile');
-    await uploadPartnerFile(email, photoFile, 'oppsUploadPhoto');
-    showResult('pt-result', '✓ Application received. Admin will review and email you within 48 hours. Until then your dashboard will show a pending banner.', true);
-    setTimeout(() => { closeModal('pt-modal'); loadProfileAndDashboard(); }, 2200);
+    const missed = [];
+    if (!(await uploadPartnerFile(email, cvFile, 'oppsUploadCV&context=profile'))) missed.push('CV');
+    if (!(await uploadPartnerFile(email, photoFile, 'oppsUploadPhoto'))) missed.push('photo');
+    if (missed.length) showResult('pt-result', '✓ Application received, but your ' + missed.join(' and ') + ' did not attach. Please email ' + (missed.length > 1 ? 'them' : 'it') + ' to admin@gccpros.com. We will email you within 48 hours.', 'warn');
+    else showResult('pt-result', '✓ Application received. Admin will review and email you within 48 hours. Until then your dashboard will show a pending banner.', true);
+    setTimeout(() => { closeModal('pt-modal'); loadProfileAndDashboard(); }, missed.length ? 9000 : 2200);
   } catch (err) {
     showResult('pt-result', err.message, false);
   } finally {
@@ -2323,6 +2367,7 @@ function openApplyModal(jobId, title, company) {
     openReferModal(jobId);
     return;
   }
+  if (STATUS_PROBLEM) { document.getElementById('dashboard-section').scrollIntoView({ behavior: 'smooth' }); return; }
   if (isUnregistered()) { startRegistration('jobSeeker'); return; }
   document.getElementById('ap-jobid').value = jobId;
   document.getElementById('apply-title').textContent = 'Apply: ' + title;
@@ -2481,7 +2526,7 @@ async function kycSubmit() {
     if (!(_cuj && _cuj.status === 'ok')) throw new Error('Cheque upload failed: ' + ((_cuj && (_cuj.hint || _cuj.error)) || 'unknown'));
     const chequePath = _cuj.path;
     showResult('kyc-result', 'Uploading address proof...', true);
-    await uploadPartnerFile(CURRENT_EMAIL, addrFile, 'oppsUploadAddressProof');
+    if (!(await uploadPartnerFile(CURRENT_EMAIL, addrFile, 'oppsUploadAddressProof'))) throw new Error('The address proof did not upload, so nothing was submitted. Please try again.');
     const params = new URLSearchParams({
       action: 'oppsSubmitKYC', email: CURRENT_EMAIL,
       pan, bankLast4: last4, ifsc,
@@ -2578,6 +2623,7 @@ async function loadDashboard() {
   const body = document.getElementById('dashboard-body');
   body.innerHTML = '<p style="text-align:center;color:var(--muted);">Loading…</p>';
 
+  if (STATUS_PROBLEM) { renderStatusProblem(); return; }
   if (isUnregistered()) { renderUnregistered(); return; }
 
   const showingPartner = (CURRENT_USER_TYPE === 'partner') || (CURRENT_USER_TYPE === 'both' && CURRENT_ACTIVE_VIEW === 'partner');
@@ -2778,6 +2824,7 @@ async function savePfCv() {
     const j = await r.json();
     if (j && j.error) {
       console.error('[CV upload failed]', j);
+      if (j.error === 'not_registered') { CURRENT_PROFILE = { exists: false }; renderUnregistered(); startRegistration('jobSeeker'); return; }
       showResult('pf-cv-result', 'Upload failed: ' + [j.error, j.hint].filter(Boolean).join(' \u00b7 ') + '. You can also email it to admin@gccpros.com.', false);
     } else {
       CURRENT_PROFILE = Object.assign({}, CURRENT_PROFILE, { cvFilename: j && j.filename ? j.filename : p.name });
