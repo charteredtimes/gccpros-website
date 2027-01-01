@@ -8,7 +8,19 @@ const SITE = 'https://www.gccpros.com';
 const MAPV = require('crypto').createHash('md5').update(fs.readFileSync(S + 'assets/js/gp-map.js')).digest('hex').slice(0, 8);
 const RAMP = ['#16294A', '#152B50', '#243F6C', '#27477D', '#3C6CB8', '#4A7BC4', '#5C8BCE', '#7CA3DC', '#A8C6E6', '#BBD2E9'];
 
-const fmt = n => n.toLocaleString('en-IN');
+/* Counts of centres carry a trailing +, matching the hand-built pages: the database grows
+   between refreshes and a centre only enters it once verified, so every published count is a
+   floor rather than a final number.
+
+   fmtExact is the same number without the +, for the few sentences that state arithmetic about
+   the set as it stands ("these add up to X"). A sum is exact by definition, so a + there would
+   contradict the sentence around it. Anything printed with fmtExact must sit inside a
+   <span data-stat-ignore>, or sync.js reads the bare figure as a stale copy of the live one. */
+const fmtExact = n => n.toLocaleString('en-IN');
+/* Below ten the + is dropped. "Panama 1+" reads as a broken template rather than a floor, and
+   at that size the exact number is both more credible and more useful to a reader. The + earns
+   its place on counts big enough to read as an approximation. */
+const fmt = n => (Number(n) < 10 ? fmtExact(n) : fmtExact(n) + '+');
 const pc = (n, d) => Math.round(n / d * 1000) / 10;
 const esc = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /* Cities without a scope in atlas_stats() arrive under extra_cities. Folding them into dims and
@@ -159,7 +171,7 @@ const companySection = (C, n, slug) => {
            figure outside a slot. Never quote a count in this comment: it is published on every
            city page, so the quoted number becomes a stale figure the next time the count moves,
            which is what stopped the run on 13 Dec 2026. -->
-      <p data-reveal style="margin-top:18px">That is the top ${rows.length}. The remaining <span data-stat-ignore>${fmt(Math.max(0, n - rows.length))}</span> centres in ${esc(C.name)}, with site leadership, domains, year established and 46 fields each, are in <a href="/data">the GCC database</a>.</p>
+      <p data-reveal style="margin-top:18px">That is the top ${rows.length}. The remaining <span data-stat-ignore>${fmtExact(Math.max(0, n - rows.length))}</span> centres in ${esc(C.name)}, with site leadership, domains, year established and 46 fields each, are in <a href="/data">the GCC database</a>.</p>
     </div>
   </section>
 `;
@@ -383,7 +395,7 @@ function cityPage(slug, C) {
       <div class="section-head"><span class="eyebrow" data-reveal>The number</span>
       <h2 class="h2" id="ct-count" data-reveal style="--d:1">How many GCCs are in ${esc(C.name)}?</h2></div>
       ${C.facts.map(f => `<p class="lede" data-reveal>${f()}</p>`).join('\n      ')}
-      <p data-reveal><strong>How we count.</strong> ${esc(D.meta.method)} A centre operating in ${esc(C.name)} and one other city appears in both, which is why India\u2019s city figures add up to more than ${fmt(t)}. ${fmt(D.meta.multi_city)} of the ${fmt(t)} GCCs in India have offices in more than one city.</p>
+      <p data-reveal><strong>How we count.</strong> ${esc(D.meta.method)} A centre operating in ${esc(C.name)} and one other city appears in both, which is why India\u2019s city figures add up to more than the national total. ${fmt(D.meta.multi_city)} of the ${fmt(t)} GCCs in India have offices in more than one city.</p>
     </div>
   </section>
 
@@ -392,7 +404,7 @@ function cityPage(slug, C) {
     <div class="shell shell--narrow">
       <div class="section-head"><span class="eyebrow" data-reveal>Industry</span>
       <h2 class="h2" id="ct-ind" data-reveal style="--d:1">Which industries run GCCs in ${esc(C.name)}?</h2>
-      <p class="lede" data-reveal style="--d:2">Every centre is classified into exactly one industry, so these add up to ${fmt(n)}.</p></div>
+      <p class="lede" data-reveal style="--d:2">Every centre is classified into exactly one industry, so these add up to <span data-stat-ignore>${fmtExact(n)}</span>.</p></div>
       ${bars(ind, n)}
     </div>
   </section>
@@ -518,7 +530,7 @@ function atlasPage() {
   <section class="section section--alt" aria-labelledby="at-count">
     <div class="shell shell--narrow">
       <div class="section-head"><span class="eyebrow" data-reveal>Method</span>
-      <h2 class="h2" id="at-count" data-reveal style="--d:1">Why the city numbers add up to more than ${fmt(t)}.</h2></div>
+      <h2 class="h2" id="at-count" data-reveal style="--d:1">Why the city numbers add up to more than <span data-stat-ignore>${fmtExact(t)}</span>.</h2></div>
       <p class="lede" data-reveal>Because a Global Capability Centre is not one building. ${fmt(D.meta.multi_city)} of India\u2019s ${fmt(t)} GCCs, ${pc(D.meta.multi_city, t)}% of them, have offices in two or more cities.</p>
       <p data-reveal>A company with engineering in Bengaluru and a finance hub in Pune is a real employer in both places. Counting it once, in whichever city happens to be listed first, would understate both. So every city figure here counts the centres with an office in that city, and the city column deliberately sums to more than the national total.</p>
       <p data-reveal>Where a region is made of several cities, the opposite correction applies. Delhi NCR is the clearest case: Gurugram, Noida, New Delhi, Greater Noida, Manesar and Faridabad add up to ${fmt(D.meta.ncr_sum)}, but ${fmt(D.scope_totals['Delhi NCR'])} GCCs actually operate there, because many of them have offices in more than one NCR city. Every regional total on this page counts each GCC once; it is never a sum of its cities.</p>
@@ -610,7 +622,7 @@ function whatIsPage() {
         <a class="btn btn--primary btn--magnetic" href="/gcc-india-atlas">See the ${fmt(t)} in India <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn--ghost" href="/consult">Get help setting one up</a>
       </div>
-      ${statStrip([[fmt(t), 'GCCs in India'], [fmt(D.meta.total_global), 'tracked worldwide'], [String(D.meta.countries), 'countries covered'], [fmt(val('generation','India','Gen 4')), 'at Gen 4 maturity']])}
+      ${statStrip([[fmt(t), 'GCCs in India'], [fmt(D.meta.total_global), 'tracked worldwide'], [fmt(D.meta.countries), 'countries covered'], [fmt(val('generation','India','Gen 4')), 'at Gen 4 maturity']])}
     </div>
   </section>
 

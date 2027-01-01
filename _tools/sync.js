@@ -103,8 +103,16 @@ function stamp(c, file) {
 // kept and searched, minus its {{slots}}.
 // A published figure only counts when it stands alone. Without the boundaries, "2,500" matches
 // inside "12,500", and a ranking of company headcounts trips the guard on every other row.
+/* The replacement was '\\function unslotted(c) {', a line of this file pasted over '\\$&' at
+   some point. For a plain figure the character class matches nothing, so the damage stayed
+   invisible; but any figure carrying a regex character came out as a broken pattern that
+   silently matched nothing. world_floor ("4,800+") has always ended in one, so that key has
+   never actually been policed, and counts now carry a trailing + as well.
+
+   The lookahead excludes + too: without that, the old bare "2,528" matches inside the current
+   "2,528+" and the guard reports every up-to-date figure as stale. */
 function hasFigure(text, fig) {
-  return new RegExp('(?<![\\d,.])' + fig.replace(/[.*+?^${}()|[\]\\]/g, '\\function unslotted(c) {') + '(?![\\d,.])').test(text);
+  return new RegExp('(?<![\\d,.])' + fig.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\d,.+])').test(text);
 }
 
 function unslotted(c) {
@@ -122,7 +130,12 @@ function unslotted(c) {
 }
 // Figures distinctive enough to police: four-digit counts. Small numbers (e.g. "20", "364") are too
 // common in ordinary prose to police blindly; they must simply be written as slots.
-const POLICED = ['world', 'world_floor', 'india', 'india_floor', 'bengaluru', 'setup_captive', 'setup_recorded'];
+/* world_floor is deliberately not policed. No page has used it since the floor figures were
+   replaced by exact counts (zero data-stat="world_floor" slots), and its historical values are
+   round thousands like "5,000+" that collide with the headcount band labels the city pages
+   print ("with 5,000+ staff"). Policing a key nothing renders only produced false reports on
+   thirteen pages. The rest stay: they are live slots whose old values really would be stale. */
+const POLICED = ['world', 'india', 'india_floor', 'bengaluru', 'setup_captive', 'setup_recorded'];
 
 // ---- run ----------------------------------------------------------------------------------
 let changed = 0; const urls = []; const PAGE_DATE = {};
@@ -160,7 +173,9 @@ for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
 if (fs.existsSync(P('_partials/llms.txt')) && Object.keys(STATS).length) {
   const txt = render(read('_partials/llms.txt'), 'llms.txt', { updated: longDate(todayISO), updated_iso: todayISO });
   if (!fs.existsSync(P('llms.txt')) || read('llms.txt') !== txt) { fs.writeFileSync(P('llms.txt'), txt); changed++; }
-  for (const k of POLICED) for (const old of (HIST[k] || [])) if (old !== STATS[k] && txt.includes(old)) errors.push(`llms.txt: stale figure "${old}"`);
+  // hasFigure, not includes: a bare substring match reports "2,528" as stale inside the
+  // current "2,528+", and every count now carries that +.
+  for (const k of POLICED) for (const old of (HIST[k] || [])) if (old !== STATS[k] && hasFigure(txt, old)) errors.push(`llms.txt: stale figure "${old}" (${k} is now ${STATS[k]})`);
 }
 
 // remember every value ever published, so the guard can catch it if it reappears
