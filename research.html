@@ -772,7 +772,12 @@ try{
 (function(){
   var API='https://fufnvnvufmrhrzhcoeil.supabase.co/functions/v1/research-hub';
   var PORTAL='/data';
-  var DOCS={magazine:{url:'/GCCPROs_YTD_Magazine.pdf',title:'GCC Wave Report',short:'GCC Wave Report'},maharashtra:{url:'/Maharashtra_GCC_Company_Benefits_and_Application_Guide.pdf',title:'Maharashtra - GCC Policy, Simplified',short:'Maharashtra GCC Policy, Simplified'}};
+  /* Titles only. These entries once carried url:'/Name.pdf' pointing at the site root, which
+     nothing reads: both openSecureDoc and renderThumbs get their bytes from docUrl(), which
+     calls research-hub and returns a short-lived signed URL for a PRIVATE bucket. The dead
+     paths are removed because they were a standing trap: drop a file at the repo root with
+     one of those names and it would be served ungated, with no code change to notice it. */
+  var DOCS={magazine:{title:'GCC Wave Report',short:'GCC Wave Report'},maharashtra:{title:'Maharashtra - GCC Policy, Simplified',short:'Maharashtra GCC Policy, Simplified'}};
   async function docUrl(key){ try{ var cu=(window.__auth&&window.__auth.currentUser)?window.__auth.currentUser:await waitUser(1200); var tok=cu?await cu.getIdToken():''; var r=await fetch(API+'?action=doc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key, idToken:tok, email:token()})}); var j=await r.json(); return j&&j.url; }catch(e){ return null; } }
   function waitUser(ms){ return new Promise(function(res){ var t0=Date.now(); (function chk(){ if(window.__auth&&window.__auth.currentUser) return res(window.__auth.currentUser); if(Date.now()-t0>ms) return res(null); setTimeout(chk,200); })(); }); }
   window.openSecureDoc=async function(key){var d=DOCS[key]||{};try{var u=await docUrl(key);if(!u){window.__pendingDoc=key;try{rtoast('Please sign in to open this document.');}catch(_){}try{openSignin();}catch(_){}return;}openDoc(u,d.title||'Document');}catch(e){openDoc('',d.title||'Document');}};
