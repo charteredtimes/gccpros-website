@@ -1955,6 +1955,7 @@ window.addEventListener('load',function(){setTimeout(load,12000);});})();</scrip
 .gh-tile{cursor:pointer;position:relative;overflow:hidden;border-radius:16px;padding:22px 22px 24px;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:0;min-height:196px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.11);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
 .gh-tile:hover{transform:translateY(-4px);background:rgba(255,255,255,.045)}
 .gh-tile:hover,.gh-tile:focus-visible{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 22px 50px -26px var(--gl);outline:none}
+.gh-tile .gh-halo-clip{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .gh-tile .gh-halo{position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;filter:blur(44px);background:var(--gl);opacity:0;transition:opacity .25s}
 .gh-tile:hover .gh-halo{opacity:.5}
 .gh-tile>*{position:relative;z-index:1}
@@ -2004,21 +2005,21 @@ window.addEventListener('load',function(){setTimeout(load,12000);});})();</scrip
     <p class="gh-sub">Tell us who you are. Each option opens one focused view, with nothing else competing for your attention.</p>
     <div class="gh-tiles">
       <button type="button" class="gh-tile gh-i" data-aud="individual">
-        <span class="gh-halo"></span>
+        <span class="gh-halo-clip"><span class="gh-halo"></span></span>
         <span class="gh-ico">◎</span>
         <span class="gh-num">Individuals</span>
         <span class="gh-th">Find a GCC, anywhere on the planet</span>
         <span class="gh-d">Look up any GCC. 12 fields per reveal, pay as you go.</span>
       </button>
       <button type="button" class="gh-tile gh-b" data-aud="business">
-        <span class="gh-halo"></span>
+        <span class="gh-halo-clip"><span class="gh-halo"></span></span>
         <span class="gh-ico">▤</span>
         <span class="gh-num">Business / Corporate</span>
         <span class="gh-th">Licence the full dataset</span>
         <span class="gh-d">All 46 fields, custom scope and a secure API.</span>
       </button>
       <button type="button" class="gh-tile gh-gv" data-aud="government">
-        <span class="gh-halo"></span>
+        <span class="gh-halo-clip"><span class="gh-halo"></span></span>
         <span class="gh-ico">⬡</span>
         <span class="gh-num">Government</span>
         <span class="gh-th">Build policy on hard data</span>
