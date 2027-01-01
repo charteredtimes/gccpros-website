@@ -13,7 +13,12 @@ const fmt = n => Number(n).toLocaleString('en-US');
 const pc = (n, d) => Math.round(n / d * 1000) / 10;
 const pct0 = (n, d) => Math.round(n / d * 100) + '%';
 const floor100 = n => fmt(Math.floor(n / 100) * 100) + '+';
-const val = (dim, scope, key) => { const r = (A.dims[dim][scope] || []).find(x => x[0] === key); return r ? r[1] : 0; };
+// Same rule as buildpages.js: a label nobody in India carries was renamed, so stop rather than print 0.
+// 'Not disclosed' is the one label that can honestly reach 0.
+const val = (dim, scope, key) => {
+  if (key !== 'Not disclosed' && !(A.dims[dim].India || []).some(x => x[0] === key && x[1] > 0)) throw new Error(`"${key}" has no centres in India under ${dim}; the label was probably renamed in the database`);
+  const r = (A.dims[dim][scope] || []).find(x => x[0] === key); return r ? r[1] : 0;
+};
 const known = (dim, scope) => A.scope_totals[scope] - val(dim, scope, 'Not disclosed');
 const LONG = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 

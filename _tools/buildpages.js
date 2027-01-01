@@ -22,7 +22,22 @@ for (const [city, p] of Object.entries(D.extra_cities || {})) {
 }
 
 const T = (dim, scope) => D.dims[dim][scope];
-const val = (dim, scope, label) => { const r = (D.dims[dim][scope] || []).find(x => x[0] === label); return r ? r[1] : 0; };
+/* A label that no centre in India carries is a label that was renamed in the database, not a real
+   zero. On 15 December 2026 the domain labels changed, and this page set printed "0 run technology"
+   for two weeks because a missing label quietly read as 0. Stop instead. A genuine 0 in one city is
+   still fine, because the label exists nationally. */
+const val = (dim, scope, label) => {
+  if (!(D.dims[dim].India || []).some(x => x[0] === label && x[1] > 0)) {
+    throw new Error(`"${label}" has no centres in India under ${dim}. The label was probably renamed in the database; fix the mapping in atlas_stats() and atlas_city_profile(), or the copy that quotes it.`);
+  }
+  const r = (D.dims[dim][scope] || []).find(x => x[0] === label);
+  return r ? r[1] : 0;
+};
+/* The three headline functions in a city, largest first, so the sentence never claims an order the
+   counts do not support. */
+const WORK = { 'Technology': 'technology', 'Engineering & R&D': 'engineering and R&amp;D', 'Data, Analytics & AI': 'data, analytics and AI' };
+const workMix = scope => Object.keys(WORK).map(k => [WORK[k], val('domain', scope, k)]).sort((a, b) => b[1] - a[1]);
+const cap = s => s[0].toUpperCase() + s.slice(1);
 
 /* ---------- static bar list, same markup/CSS as the interactive chart ---------- */
 function bars(rows, denom, limit) {
@@ -171,7 +186,7 @@ const CITIES = {
     facts: [
       () => `Pune is India\u2019s <strong>second-largest GCC city</strong>, with ${fmt(D.scope_totals.Pune)} centres, ${pc(D.scope_totals.Pune, D.meta.total_india)}% of the national total, narrowly ahead of Hyderabad.`,
       () => `It is the automotive capital. <strong>${val('industry','Pune','Automotive & Auto Components')} of India\u2019s ${val('industry','India','Automotive & Auto Components')}</strong> automotive GCCs are in Pune, ${pc(val('industry','Pune','Automotive & Auto Components'), val('industry','India','Automotive & Auto Components'))}%, alongside ${val('industry','Pune','Industrial, Engineering & Manufacturing')} industrial and manufacturing centres.`,
-      () => `Engineering is the job. <strong>${val('domain','Pune','Engineering & R&D')} of Pune\u2019s ${fmt(D.scope_totals.Pune)} centres</strong> run engineering or R&amp;D work, ${pc(val('domain','Pune','Engineering & R&D'), D.scope_totals.Pune)}%, against ${pc(val('domain','Mumbai','Engineering & R&D'), D.scope_totals.Mumbai)}% in Mumbai, and ${val('domain','Pune','Manufacturing Technology')} run manufacturing technology.`
+      () => `Engineering is the job. <strong>${val('domain','Pune','Engineering & R&D')} of Pune\u2019s ${fmt(D.scope_totals.Pune)} centres</strong> run engineering or R&amp;D work, ${pc(val('domain','Pune','Engineering & R&D'), D.scope_totals.Pune)}%, against ${pc(val('domain','Mumbai','Engineering & R&D'), D.scope_totals.Mumbai)}% in Mumbai.`
     ],
     faq: [
       ['How many GCCs are there in Pune?', `GCCPROs has ${fmt(D.scope_totals.Pune)} verified Global Capability Centres with an office in Pune, which makes it India\u2019s second-largest GCC city after Bengaluru. Many of these also operate in Mumbai or Bengaluru; each unit is counted in the city where it sits.`],
@@ -185,7 +200,7 @@ const CITIES = {
     facts: [
       () => `Hyderabad has ${fmt(D.scope_totals.Hyderabad)} GCCs, ${pc(D.scope_totals.Hyderabad, D.meta.total_india)}% of India\u2019s total.`,
       () => `It is growing fastest. <strong>${val('vintage','Hyderabad','2023-2026')} of its centres were established from 2023 onward</strong>: ${pc(val('vintage','Hyderabad','2023-2026'), D.scope_totals.Hyderabad)}% of the city\u2019s base. The comparable figure is ${pc(val('vintage','Bengaluru','2023-2026'), D.scope_totals.Bengaluru)}% for Bengaluru, ${pc(val('vintage','Pune','2023-2026'), D.scope_totals.Pune)}% for Pune and ${pc(val('vintage','Chennai','2023-2026'), D.scope_totals.Chennai)}% for Chennai.`,
-      () => `Two specialisms stand out. Hyderabad holds <strong>${val('industry','Hyderabad','Pharma & Life Sciences')} of India\u2019s ${val('industry','India','Pharma & Life Sciences')}</strong> pharma and life-sciences GCCs, and <strong>${pc(val('domain','Hyderabad','Data, Analytics & AI'), D.scope_totals.Hyderabad)}% of its centres run data, analytics or AI work</strong>: a higher share than any other major city.`
+      () => `Two specialisms stand out. Hyderabad holds <strong>${val('industry','Hyderabad','Pharma & Life Sciences')} of India\u2019s ${val('industry','India','Pharma & Life Sciences')}</strong> pharma and life-sciences GCCs, and <strong>${pc(val('domain','Hyderabad','Data, Analytics & AI'), D.scope_totals.Hyderabad)}% of its centres run data, analytics or AI work</strong>: the highest share among India\u2019s five largest GCC cities.`
     ],
     faq: [
       ['How many GCCs are there in Hyderabad?', `GCCPROs has ${fmt(D.scope_totals.Hyderabad)} verified Global Capability Centres with an office in Hyderabad, out of ${fmt(D.meta.total_india)} in India.`],
@@ -204,7 +219,7 @@ const CITIES = {
     faq: [
       ['How many GCCs are there in Delhi NCR?', `${fmt(D.scope_totals['Delhi NCR'])} Global Capability Centres operate across the National Capital Region. Many have offices in two or more NCR cities, so adding up the figures for Gurugram, Noida, New Delhi, Greater Noida, Manesar and Faridabad would count them twice and give ${fmt(D.meta.ncr_sum)}.`],
       ['Which NCR city has the most GCCs?', `Gurugram, with ${D.cities.find(c => c[0] === 'Gurugram')[1]} centres, followed by Noida with ${D.cities.find(c => c[0] === 'Noida')[1]} and New Delhi with ${D.cities.find(c => c[0] === 'New Delhi')[1]}.`],
-      ['What kind of work do NCR GCCs do?', `Technology is the most common function (${val('domain','Delhi NCR','Technology')} centres), but the NCR over-indexes on professional services and consulting (${val('industry','Delhi NCR','Professional Services & Consulting')} centres) and under-indexes sharply on cybersecurity, with only ${val('industry','Delhi NCR','Technology: Cybersecurity')} centres against Bengaluru\u2019s ${val('industry','Bengaluru','Technology: Cybersecurity')}.`]
+      ['What kind of work do NCR GCCs do?', `${cap(workMix('Delhi NCR')[0][0])} is the most common function (${workMix('Delhi NCR')[0][1]} centres), but the NCR over-indexes on professional services and consulting (${val('industry','Delhi NCR','Professional Services & Consulting')} centres) and under-indexes sharply on cybersecurity, with only ${val('industry','Delhi NCR','Technology: Cybersecurity')} centres against Bengaluru\u2019s ${val('industry','Bengaluru','Technology: Cybersecurity')}.`]
     ]
   },
   'mumbai': {
@@ -246,7 +261,7 @@ const CITIES = {
     faq: [
       ['How many GCCs are there in Gurugram?', `GCCPROs has ${fmt(D.scope_totals.Gurugram)} verified Global Capability Centres with a unit in Gurugram, which is ${pc(D.scope_totals.Gurugram, D.meta.total_india)}% of the ${fmt(D.meta.total_india)} it tracks across India.`],
       ['Is Gurugram the same as Delhi NCR?', `No. Gurugram is one city inside the National Capital Region. This site counts Delhi NCR as a region of ${fmt(D.scope_totals['Delhi NCR'])} centres across Gurugram, Noida, New Delhi and the smaller NCR towns, and a centre with units in two of them is counted once in the region. <a href="/gcc-in-delhi-ncr">See the Delhi NCR page</a> for the combined picture.`],
-      ['What work do Gurugram GCCs do?', `Technology is the most common function, run by ${val('domain','Gurugram','Technology')} centres, followed by engineering and R&amp;D (${val('domain','Gurugram','Engineering & R&D')}) and data, analytics and AI (${val('domain','Gurugram','Data, Analytics & AI')}). Most centres run several, so these add up to more than the total.`]
+      ['What work do Gurugram GCCs do?', `${cap(workMix('Gurugram')[0][0])} is the most common function, run by ${workMix('Gurugram')[0][1]} centres, followed by ${workMix('Gurugram')[1][0]} (${workMix('Gurugram')[1][1]}) and ${workMix('Gurugram')[2][0]} (${workMix('Gurugram')[2][1]}). Most centres run several, so these add up to more than the total.`]
     ]
   },
   'noida': {
@@ -260,7 +275,7 @@ const CITIES = {
     faq: [
       ['How many GCCs are there in Noida?', `GCCPROs has ${fmt(D.scope_totals.Noida)} verified Global Capability Centres with a unit in Noida, ${pc(D.scope_totals.Noida, D.meta.total_india)}% of the ${fmt(D.meta.total_india)} it tracks across India.`],
       ['Is Noida counted inside Delhi NCR?', `Yes. Noida is one of the cities that make up the National Capital Region on this site, alongside Gurugram, New Delhi and the smaller NCR towns. <a href="/gcc-in-delhi-ncr">The Delhi NCR page</a> holds the combined figure of ${fmt(D.scope_totals['Delhi NCR'])}.`],
-      ['What is Noida known for in GCC terms?', `Hardware. ${val('industry','Noida','Technology: Semiconductors & Hardware')} of its ${fmt(D.scope_totals.Noida)} centres are in semiconductors and hardware, and engineering and R&amp;D is run by ${val('domain','Noida','Engineering & R&D')} centres, second only to technology on ${val('domain','Noida','Technology')}.`]
+      ['What is Noida known for in GCC terms?', `Hardware. ${val('industry','Noida','Technology: Semiconductors & Hardware')} of its ${fmt(D.scope_totals.Noida)} centres are in semiconductors and hardware, and engineering and R&amp;D is run by ${val('domain','Noida','Engineering & R&D')} centres, alongside technology on ${val('domain','Noida','Technology')}.`]
     ]
   },
   'kolkata': {
@@ -274,15 +289,15 @@ const CITIES = {
     faq: [
       ['How many GCCs are there in Kolkata?', `GCCPROs has ${fmt(D.scope_totals.Kolkata)} verified Global Capability Centres with a unit in Kolkata, ${pc(D.scope_totals.Kolkata, D.meta.total_india)}% of the ${fmt(D.meta.total_india)} it tracks across India.`],
       ['Is Kolkata growing as a GCC location?', `Not on these records. The database holds no Kolkata centre established from 2023 onward, against ${val('vintage','Kolkata','2000-2009')} established between 2000 and 2009. That is a settled base rather than a growing one, and it is the honest reading of what is recorded.`],
-      ['What work do Kolkata GCCs do?', `Technology is the most common function, run by ${val('domain','Kolkata','Technology')} of the ${fmt(D.scope_totals.Kolkata)} centres, with engineering and R&amp;D on ${val('domain','Kolkata','Engineering & R&D')} and data, analytics and AI on ${val('domain','Kolkata','Data, Analytics & AI')}.`]
+      ['What work do Kolkata GCCs do?', `${cap(workMix('Kolkata')[0][0])} is the most common function, run by ${workMix('Kolkata')[0][1]} of the ${fmt(D.scope_totals.Kolkata)} centres, with ${workMix('Kolkata')[1][0]} on ${workMix('Kolkata')[1][1]} and ${workMix('Kolkata')[2][0]} on ${workMix('Kolkata')[2][1]}.`]
     ]
   },
   'coimbatore': {
     name: 'Coimbatore', scope: 'Coimbatore', alt: 'Kovai', state: 'Tamil Nadu',
-    blurb: 'Coimbatore is the engineering one. More of its centres run engineering and R&D than run anything else, which is true of almost no other Indian city.',
+    blurb: 'Coimbatore is the engineering one. More of its centres run engineering and R&D than run anything else.',
     facts: [
       () => `Coimbatore has ${fmt(D.scope_totals.Coimbatore)} GCCs, ${pc(D.scope_totals.Coimbatore, D.meta.total_india)}% of India’s ${fmt(D.meta.total_india)}, which makes it Tamil Nadu’s second GCC city after Chennai (${fmt(D.scope_totals.Chennai)}).`,
-      () => `<strong>Engineering and R&amp;D is the leading function, run by ${val('domain','Coimbatore','Engineering & R&D')} of its centres</strong>, ahead of technology on ${val('domain','Coimbatore','Technology')}. In most Indian cities that order is the other way round.`,
+      () => `<strong>Engineering and R&amp;D is the leading function, run by ${val('domain','Coimbatore','Engineering & R&D')} of its centres</strong>, with technology on ${val('domain','Coimbatore','Technology')} and data, analytics and AI on ${val('domain','Coimbatore','Data, Analytics & AI')}.`,
       () => `The industries follow the engineering. Enterprise software leads on ${val('industry','Coimbatore','Technology: SaaS & Software')}, then industrial and manufacturing (${val('industry','Coimbatore','Industrial, Engineering & Manufacturing')}) and automotive (${val('industry','Coimbatore','Automotive & Auto Components')}). ${val('vintage','Coimbatore','2023-2026')} centres were established from 2023 onward.`
     ],
     faq: [
@@ -302,7 +317,7 @@ const CITIES = {
     faq: [
       ['How many GCCs are there in Ahmedabad?', `GCCPROs has ${fmt(D.scope_totals.Ahmedabad)} verified Global Capability Centres with a unit in Ahmedabad, ${pc(D.scope_totals.Ahmedabad, D.meta.total_india)}% of the ${fmt(D.meta.total_india)} it tracks across India.`],
       ['Does this include GIFT City?', `No. GIFT City sits in Gandhinagar and is counted there, so a centre at GIFT City does not appear in the Ahmedabad figure. Keeping them apart is the reason the Ahmedabad number is smaller than some published counts for the region.`],
-      ['What work do Ahmedabad GCCs do?', `Engineering and R&amp;D and technology are level on ${val('domain','Ahmedabad','Engineering & R&D')} centres each, with finance and accounting close behind on ${val('domain','Ahmedabad','Finance & Accounting')}. Most centres run more than one function.`]
+      ['What work do Ahmedabad GCCs do?', `Engineering and R&amp;D is run by ${val('domain','Ahmedabad','Engineering & R&D')} centres and technology by ${val('domain','Ahmedabad','Technology')}, with finance and accounting on ${val('domain','Ahmedabad','Finance & Accounting')}. Most centres run more than one function.`]
     ]
   },
   'kochi': {

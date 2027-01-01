@@ -10,6 +10,8 @@ const SUPA = 'https://fufnvnvufmrhrzhcoeil.supabase.co';
 const KEY = (fs.readFileSync(S + 'console.html', 'utf8').match(/sb_publishable_[A-Za-z0-9_-]{10,}|eyJhbGciOi[A-Za-z0-9_.-]{20,}/) || [])[0];
 if (!KEY) throw 'No publishable key found in console.html';
 
+const { guardDomains } = require('./domain-guard.js');
+
 const SCOPES = ['India', 'Bengaluru', 'Pune', 'Hyderabad', 'Delhi NCR', 'Mumbai', 'Chennai'];
 const ORDERS = {
   generation: ['Gen 1', 'Gen 2', 'Gen 3', 'Gen 4', 'Not disclosed'],
@@ -44,6 +46,9 @@ const fmt = n => n.toLocaleString('en-US');
   if (!rCity.ok) throw 'atlas_city_profile failed: ' + rCity.status + ' ' + await rCity.text();
   const EXTRA = await rCity.json();
   for (const c of EXTRA_CITIES) if (!EXTRA[c]) throw 'atlas_city_profile returned nothing for ' + c;
+
+  // A large function that vanishes overnight is a renamed label, not a real change. See domain-guard.js.
+  guardDomains(X, EXTRA);
 
   // Rows per scope: ordered dims follow their order list; others by count desc, then label.
   const dim = (key, extra) => {
