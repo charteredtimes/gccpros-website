@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GCC Research, State Policies &amp; GCC Industry @ 2030 | GCCPROs</title>
-<meta name="description" content="The GCC Wave Report, simplified state GCC policies for Maharashtra and Uttar Pradesh, a research assistant, and the book GCC Industry @ 2030.">
+<title>GCC Research: Leader Surveys, Rankings and Policy Studies</title>
+<meta name="description" content="GCC research from people who have run capability centres: 19 questions leaders answered anonymously, the Global 50 ranking, and state policy guides.">
 <link rel="canonical" href="https://www.gccpros.com/research">
 <meta name="gp:priority" content="0.9">
 <!-- gp:head -->
@@ -113,6 +113,14 @@
   #vpages{flex:1;overflow:auto;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:14px}
   #vpages canvas{max-width:min(900px,96vw);width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#fff}
   .vmsg{color:var(--mut);font-size:14px;margin-top:40px;text-align:center;max-width:420px}
+/* the end of the ungated opening share. It sits after the last page the reader was given,
+   which is the last page the FILE has: the rest was never downloaded. */
+.vgate{position:relative;z-index:3;width:100%;max-width:min(900px,96vw);margin:18px 0 32px;padding:clamp(22px,4vw,34px);border-radius:16px;background:#FFFFFF;border:1px solid rgba(14,26,43,.14);box-shadow:0 12px 30px rgba(11,21,38,.12);text-align:center;-webkit-user-select:text;user-select:text}
+.vgate__eye{margin:0 0 9px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5A6377}
+.vgate__t{margin:0 0 10px;font-family:'Fraunces',Georgia,serif;font-size:clamp(20px,3vw,27px);font-weight:600;letter-spacing:-.02em;color:#0B1526;line-height:1.15}
+.vgate__p{margin:0 auto 20px;max-width:46ch;font-size:15px;line-height:1.65;color:#243246}
+.vgate__row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vgate__row .btn{min-height:46px}
   /* copy protection */
   .noselect{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
   #viewer .guard{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -354,6 +362,309 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .doc-thumb .cover[data-cover="magazine"]{background:linear-gradient(155deg,#07202A 0%,#0E3F47 55%,#2E6F66 100%)}
 .doc-thumb .cover[data-cover="maharashtra"]{background:linear-gradient(155deg,#0B1733 0%,#1A3A6E 55%,#27477D 100%)}
 .doc-thumb .cover[data-cover="uttar-pradesh"]{background:linear-gradient(155deg,#140F33 0%,#2A2168 55%,#4C43A8 100%)}
+
+/* ---------------------------------------------------------------------
+   The Knowledge Hub, merged in. Every rule is scoped under .khub because this page
+   and the hub both use .card and .soon: unscoped, these would restyle the member
+   shelf and the book panel below.
+   --------------------------------------------------------------------- */
+/* ---- GCC Knowledge Hub -------------------------------------------------------
+   Built to read like a research firm's shelf: every tile carries a data graphic and hard
+   figures, never a flat colour field with a caption on it. Covers are 8:5, not 3:4, so four
+   fit across a desktop row and nothing is left holding empty space.
+   All figures come from data-stat slots, so they track the live database and cannot drift.
+   The city chart takes its bar widths from those same slots at runtime, so it is drawn from
+   the real counts rather than from numbers typed into the markup.
+   Everything that asks the reader for something lives in ONE overlay, built at the moment
+   they ask for it. No yellow, amber, gold or orange anywhere, per the house palette rule. */
+/* Categories carry their own colour, the way a research firm colour-codes practice areas, so
+   the eye can tell a ranking from a policy study before reading a word. All five sit well
+   clear of the banned yellow-to-orange band: teal 172, royal 218, burgundy 353, plum 275,
+   green 150. Colour here encodes the category and is never decoration on its own. */
+.khub {
+  --lead:var(--brand);--site:var(--teal);
+  --c-survey:#2E6F66;   /* the leaders' survey */
+  --c-rank:#2F5DA8;     /* rankings */
+  --c-policy:#8C2F39;   /* policy and risk */
+  --c-audio:#6B4A86;    /* audio */
+  --c-annual:#2F6B4F;   /* the annual report */
+}
+.khub .section--tight {padding-block:clamp(34px,4.4vw,62px)}
+
+/* ---------- masthead ---------- */
+.khub .mast {padding:calc(var(--nav-h) + clamp(20px,2.6vw,34px)) 0 0;border-bottom:1px solid var(--line)}
+.khub .mast__kick {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.khub .mast__name {font-family:var(--serif);font-size:clamp(16px,1.7vw,19px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.khub .mast__meta {font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.khub .mast__meta b {color:var(--brand);font-weight:500}
+.khub .mast__body {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3.4vw,52px);align-items:end;padding:clamp(20px,3vw,34px) 0 clamp(18px,2.4vw,26px)}
+.khub .mast h1 {font-family:var(--serif);font-size:clamp(31px,4.6vw,56px);line-height:1.02;letter-spacing:-.032em;font-weight:700;margin:0;color:var(--ink)}
+.khub .mast h1 em {font-style:italic;color:var(--brand)}
+.khub .mast__dek {font-size:clamp(14.5px,1.45vw,16.5px);line-height:1.6;color:var(--ink-2);margin:0}
+@media (max-width:880px) {.khub .mast__body {grid-template-columns:minmax(0,1fr);align-items:start}}
+
+/* the figure strip, the first thing that should land */
+.khub .figs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(50%,142px),1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.khub .fig {padding:15px 4px 17px;background:var(--bg);text-align:left}
+.khub .fig b {display:block;font-family:var(--serif);font-size:clamp(23px,2.9vw,34px);line-height:1;letter-spacing:-.03em;color:var(--brand);font-weight:700}
+.khub .fig span {display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+/* Five figures over two columns leaves the last one beside an empty cell, which is the exact
+   blankness this page is trying to avoid. Let it take the full width instead. */
+@media (max-width:560px) {.khub .figs {grid-template-columns:repeat(2,minmax(0,1fr))}.khub .fig:last-child {grid-column:1/-1}}
+
+/* ---------- section rules ---------- */
+.khub .sec-rule {display:flex;align-items:baseline;gap:13px;padding-bottom:9px;border-bottom:1px solid var(--ink);margin-bottom:clamp(18px,2.4vw,28px)}
+.khub .sec-rule__n {font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--brand)}
+.khub .sec-rule__t {font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.khub .sec-rule__more {margin-left:auto;font-size:12.5px;font-weight:700;color:var(--brand);text-decoration:none;white-space:nowrap}
+
+/* ---------- data-bearing covers ---------- */
+.khub .cov {position:relative;aspect-ratio:8/5;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(13px,1.5vw,18px);color:#fff;transition:transform .3s var(--ease),box-shadow .3s var(--ease);box-shadow:0 10px 26px -14px rgba(11,21,38,.5)}
+.khub .cov--policy {background:linear-gradient(142deg,#0A1B3D 0%,#1B3A66 55%,#27477D 100%)}
+.khub .cov--g50 {background:linear-gradient(142deg,#0B1526 0%,#17314F 48%,#2F5DA8 100%)}
+.khub .cov--global {background:linear-gradient(142deg,#07202A 0%,#11414A 55%,#2E6F66 100%)}
+.khub .cov--pod {background:linear-gradient(142deg,#151C2E 0%,#2A3350 55%,#4A5B86 100%)}
+/* the book sits beside the ranking, so it takes the green of the annual line rather than a
+   second blue: two published tiles should not read as the same thing */
+.khub .cov--book {background:linear-gradient(142deg,#10291F 0%,#235140 52%,#2F6B4F 100%)}
+.khub .cov__art {position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+.khub .cov__scrim {position:absolute;inset:0;background:linear-gradient(to top,rgba(7,16,32,.88) 0%,rgba(7,16,32,.34) 48%,transparent 78%)}
+.khub .cov__lay {position:relative;z-index:2}
+.khub .cov__kick {display:block;font-family:var(--mono);font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:6px}
+.khub .cov__t {font-family:var(--serif);font-size:clamp(16px,1.75vw,21px);line-height:1.14;letter-spacing:-.02em;font-weight:700;margin:0}
+.khub .cov__badge {position:absolute;top:11px;left:11px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;background:rgba(255,255,255,.93);color:var(--brand-700);font-weight:600}
+.khub .cov__badge i {width:5px;height:5px;border-radius:50%;background:currentColor}
+.khub .cov__badge--out {color:var(--teal)}
+
+/* ---------- the shelf ---------- */
+.khub .shelf {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:clamp(15px,1.9vw,26px)}
+.khub .card {display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.khub .card:hover .cov {transform:translateY(-3px);box-shadow:0 18px 34px -16px rgba(11,21,38,.55)}
+.khub .card__chips {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px}
+.khub .chip {font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--brand-50);color:var(--brand-700);font-weight:700}
+.khub .chip--soon {background:var(--bg-2);color:var(--muted)}
+.khub .chip--rank {background:color-mix(in srgb,var(--c-rank) 12%,transparent);color:var(--c-rank)}
+.khub .chip--annual {background:color-mix(in srgb,var(--c-annual) 13%,transparent);color:var(--c-annual)}
+.khub .chip--survey {background:color-mix(in srgb,var(--c-survey) 13%,transparent);color:var(--c-survey)}
+.khub .chip--policy {background:color-mix(in srgb,var(--c-policy) 11%,transparent);color:var(--c-policy)}
+.khub .card h3 {font-family:var(--serif);font-size:clamp(17px,1.75vw,20px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0 0 7px;color:var(--ink)}
+.khub .card p {margin:0;font-size:13.8px;line-height:1.55;color:var(--muted)}
+.khub .card__facts {display:grid;gap:4px;margin:11px 0 0;padding:11px 0 0;border-top:1px solid var(--line);list-style:none}
+.khub .card__facts li {display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-2)}
+.khub .card__facts b {font-family:var(--mono);font-size:12.5px;color:var(--brand);font-weight:600}
+.khub .card__cta {display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:13px;font-weight:700;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;font-family:var(--sans);text-decoration:none;text-align:left}
+.khub .card__cta svg {width:13px;height:13px;flex:none}
+.khub .card__cta:hover {color:var(--brand-600)}
+
+/* ---------- the lead story ---------- */
+.khub .lead {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,3.2vw,44px);align-items:center}
+@media (max-width:900px) {.khub .lead {grid-template-columns:minmax(0,1fr)}.khub .lead__art {order:-1}}
+.khub .lead h2 {font-family:var(--serif);font-size:clamp(23px,3vw,37px);line-height:1.08;letter-spacing:-.026em;font-weight:700;margin:11px 0 13px;color:var(--ink)}
+.khub .lead h2 em {font-style:italic;color:var(--brand)}
+.khub .lead__dek {font-size:clamp(14.8px,1.4vw,16.5px);line-height:1.6;color:var(--ink-2);margin:0 0 16px}
+.khub .lead__grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 20px}
+.khub .lead__cell {padding:13px 14px;background:var(--surface)}
+.khub .lead__cell b {display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:5px}
+.khub .lead__cell span {font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.khub .lead .cov {aspect-ratio:1/1;border-radius:6px}
+.khub .lead .cov__t {font-size:clamp(20px,2.4vw,28px)}
+@media (max-width:900px) {.khub .lead .cov {aspect-ratio:8/5}}
+
+/* ---------- where the centres are ---------- */
+.khub .geo {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3.4vw,52px);align-items:center}
+@media (max-width:840px) {.khub .geo {grid-template-columns:minmax(0,1fr)}}
+.khub .geo h2 {font-family:var(--serif);font-size:clamp(22px,2.6vw,31px);line-height:1.12;letter-spacing:-.025em;font-weight:700;margin:0 0 12px;color:var(--ink)}
+.khub .geo p {margin:0 0 16px;font-size:15px;line-height:1.6;color:var(--muted)}
+.khub .bars {display:grid;gap:9px}
+.khub .bar {display:grid;grid-template-columns:96px minmax(0,1fr) 62px;gap:12px;align-items:center}
+.khub .bar__n {font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.khub .bar__t {height:22px;border-radius:3px;background:var(--bg-2);overflow:hidden}
+.khub .bar__f {display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--brand-700),var(--brand));transition:width .8s var(--ease)}
+/* the leading city in teal, the rest in brand blue: two colours, so the top of the
+   distribution reads at a glance without tinting every bar a different shade for no reason */
+.khub .bar:first-child .bar__f {background:linear-gradient(90deg,#24564D,var(--c-survey))}
+.khub .bar:first-child .bar__n, .khub .bar:first-child .bar__v {color:var(--c-survey)}
+.khub .bar__v {font-family:var(--mono);font-size:13px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px) {.khub .bar {grid-template-columns:74px minmax(0,1fr) 52px}.khub .bar__n {font-size:12.5px}}
+
+/* ---------- the top half: survey on the left, what is coming on the right ----------
+   The survey is the only thing here with answers in it today, so it gets the width and the
+   top of the page. The forthcoming items are a list, not a gallery: a line each, because a
+   big tile for something that does not exist yet is just a blank canvas. */
+.khub .top {display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:start}
+@media (max-width:980px) {.khub .top {grid-template-columns:minmax(0,1fr)}}
+
+.khub .panel {border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-1);overflow:hidden}
+.khub .panel__h {padding:clamp(16px,2vw,24px);border-bottom:1px solid var(--line)}
+.khub .panel__h h2 {font-family:var(--serif);font-size:clamp(19px,2.2vw,26px);line-height:1.16;letter-spacing:-.022em;font-weight:700;margin:9px 0 7px;color:var(--ink)}
+.khub .panel__h p {margin:0;font-size:13.8px;line-height:1.55;color:var(--muted);max-width:62ch}
+.khub .panel__b {padding:clamp(14px,1.8vw,20px)}
+
+/* the forthcoming rail */
+.khub .soon {border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.khub .soon__h {display:flex;align-items:center;gap:9px;padding:13px 16px;background:var(--ink);color:#fff}
+.khub .soon__h span {font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.khub .soon__h i {width:6px;height:6px;border-radius:50%;background:var(--ice);flex:none}
+.khub .soon__i {padding:15px 16px 15px 19px;border-top:1px solid var(--line);border-left:4px solid var(--cat,var(--brand))}
+.khub .soon__i:first-of-type {border-top:0}
+.khub .soon__i--policy {--cat:var(--c-policy)}
+.khub .soon__i--annual {--cat:var(--c-annual)}
+.khub .soon__i--audio {--cat:var(--c-audio)}
+.khub .soon__tag {display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:color-mix(in srgb,var(--cat) 12%,transparent);color:var(--cat);font-weight:700;margin-bottom:8px}
+.khub .soon__i h3 {font-family:var(--serif);font-size:16px;line-height:1.22;letter-spacing:-.018em;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.khub .soon__i p {margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.khub .soon__go {display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:700 12.5px var(--sans);color:var(--cat);cursor:pointer}
+.khub .soon__go svg {width:12px;height:12px;flex:none}
+.khub .soon__go:hover {opacity:.75}
+.khub .soon__foot {padding:13px 16px;border-top:1px solid var(--line);background:var(--bg-2);font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+/* poll */
+.khub .khub__bar {display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);margin-bottom:17px}
+.khub .khub__prog {flex:1;min-width:130px;height:6px;border-radius:999px;background:var(--brand-100);overflow:hidden}
+.khub .khub__prog i {display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--ice));transition:width .5s var(--ease)}
+.khub .khub__count {font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.khub .khub__count b {color:var(--ink);font-size:13.5px}
+.khub .khub__filters {display:flex;gap:6px;flex-wrap:wrap}
+.khub .khub__filters button {min-height:32px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font:700 12px var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.khub .khub__filters button[aria-pressed="true"] {background:var(--ink);color:#fff;border-color:var(--ink)}
+.khub .qlist {display:grid;gap:10px}
+.khub .q {border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:box-shadow .3s var(--ease)}
+.khub .q.is-open {box-shadow:var(--sh-1)}
+.khub .q.is-hidden {display:none}
+.khub .q__head {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px 16px;align-items:center;width:100%;padding:15px 18px;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.khub .q__q {font-family:var(--serif);font-size:clamp(15.5px,1.5vw,17.5px);font-weight:700;line-height:1.3;letter-spacing:-.012em;color:var(--ink);margin:0}
+.khub .q__city {display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.khub .q__state {display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.khub .q__state--todo {background:var(--brand-50);color:var(--brand-700)}
+.khub .q__state--done {background:#E8F1EF;color:var(--teal)}
+.khub .q__state svg {width:11px;height:11px}
+.khub .q__body {display:none;padding:0 18px 18px;border-top:1px solid var(--line)}
+.khub .q.is-open .q__body {display:block}
+.khub .q__ask {margin:14px 0 0;font-size:13px;color:var(--muted)}
+.khub .opts {display:grid;gap:7px;margin-top:11px}
+.khub .opt {display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:11px 15px;border:1.5px solid var(--line-2);border-radius:10px;background:var(--surface);font:700 14px var(--sans);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.khub .opt:hover:not(:disabled) {border-color:var(--brand);background:var(--brand-50)}
+.khub .opt:disabled {cursor:default;opacity:.6}
+.khub .opt__k {flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand-50);color:var(--brand);font:700 10.5px var(--mono);text-transform:uppercase}
+.khub .res {margin-top:14px}
+.khub .res__legend {display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--muted)}
+.khub .res__legend span {display:inline-flex;align-items:center;gap:6px}
+.khub .res__legend i {width:10px;height:10px;border-radius:2px;flex:none}
+.khub .res__row {padding:10px 0;border-top:1px solid var(--line)}
+.khub .res__row:first-child {border-top:0}
+.khub .res__row.is-mine .res__label {color:var(--brand)}
+.khub .res__label {font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.khub .res__you {font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--brand);color:#fff}
+.khub .res__pair {display:grid;gap:4px}
+.khub .res__line {display:grid;grid-template-columns:74px minmax(0,1fr) 42px;gap:9px;align-items:center}
+.khub .res__who {font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.khub .res__track {height:8px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+.khub .res__fill {display:block;height:100%;border-radius:999px;width:0;transition:width .7s var(--ease)}
+.khub .res__fill--lead {background:var(--lead)}
+.khub .res__fill--site {background:var(--site)}
+.khub .res__pct {font-family:var(--mono);font-size:12px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.khub .res__foot {margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+@media (max-width:560px) {.khub .res__line {grid-template-columns:56px minmax(0,1fr) 38px}.khub .q__head {grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- discussion ---------- */
+.khub .thread {display:grid;gap:11px}
+.khub .cm {padding:15px 17px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.khub .cm--reply {margin-left:clamp(13px,3.6vw,36px);border-left:3px solid var(--brand-100)}
+.khub .cm__top {display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+.khub .cm__who {font-size:14px;font-weight:800;color:var(--ink)}
+.khub .cm__tier {font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--brand-50);color:var(--brand-700)}
+.khub .cm__tier--member {background:#E8F1EF;color:var(--teal)}
+.khub .cm__when {font-size:11.5px;color:var(--muted-2);margin-left:auto}
+.khub .cm__body {margin:0;font-size:14.5px;line-height:1.62;color:var(--ink-2);white-space:pre-wrap}
+.khub .cm__act {margin-top:9px}
+.khub .cm__act button {border:0;background:none;padding:5px 0;font:700 12.5px var(--sans);color:var(--brand);cursor:pointer}
+.khub .empty {padding:22px;text-align:center;color:var(--muted);font-size:14.5px;border:1px dashed var(--line-2);border-radius:var(--r)}
+
+/* ---------- library ---------- */
+.khub .lib {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.khub .lib a {display:block;padding:19px;background:var(--surface);color:inherit;text-decoration:none;transition:background .2s}
+.khub .lib a:hover {background:var(--brand-50)}
+.khub .lib h3 {font-family:var(--serif);font-size:17px;line-height:1.2;margin:0 0 6px;color:var(--ink)}
+.khub .lib p {margin:0;font-size:13.2px;line-height:1.55;color:var(--muted)}
+
+/* ---------- the one overlay ---------- */
+.khub .layer {position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,21,38,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.khub .layer.is-on {display:flex}
+.khub .layer__panel {width:min(520px,100%);max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:var(--r-lg);box-shadow:0 40px 90px -25px rgba(11,21,38,.55);padding:clamp(22px,3vw,34px);position:relative}
+.khub .layer__x {position:absolute;top:13px;right:13px;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg-2);color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer}
+.khub .layer__eye {font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
+.khub .layer__t {font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.18;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+.khub .layer__p {margin:0 0 16px;font-size:14.2px;line-height:1.6;color:var(--muted)}
+.khub .layer label {display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:13px 0 5px}
+.khub .layer input, .khub .layer textarea {width:100%;padding:11px 13px;border:1.5px solid var(--line-2);border-radius:10px;font:400 15px var(--sans);color:var(--ink);background:var(--surface)}
+.khub .layer input:focus, .khub .layer textarea:focus {outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.khub .layer textarea {min-height:116px;resize:vertical;line-height:1.6}
+.khub .layer .hp {position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.khub .layer__err {margin:11px 0 0;font-size:12.5px;color:var(--err);font-weight:700}
+.khub .layer__row {display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.khub .layer__alt {margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+.khub .layer__alt button {border:0;background:none;padding:0;font:700 13px var(--sans);color:var(--brand);cursor:pointer}
+.khub .tiers {display:grid;gap:9px;margin-top:5px}
+.khub .tier {display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;width:100%;padding:14px 15px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);text-align:left;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.khub .tier:hover {border-color:var(--brand);background:var(--brand-50)}
+.khub .tier__ic {width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--brand-50);color:var(--brand)}
+.khub .tier__ic svg {width:16px;height:16px}
+.khub .tier b {display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.khub .tier span.t-d {display:block;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+/* ---------- touch ----------
+   Text links that act as buttons measured 18 to 21px tall, well under the 44px a finger
+   needs. On a touch viewport they get real height without changing how they look on a
+   desktop, where a cursor is precise and the extra padding would push the layout apart. */
+@media (max-width:980px) {
+  .khub .soon__go, .khub .card__cta {min-height:44px;padding:6px 0}
+  .khub .sec-rule__more {min-height:44px;display:inline-flex;align-items:center}
+  .khub .khub__filters button {min-height:42px;padding:10px 15px;font-size:13px}
+  .khub .cm__act button {min-height:44px}
+  .khub .layer__alt button {min-height:44px;display:inline-flex;align-items:center}
+  .khub .soon__i {padding-block:4px}
+  .khub .opt {min-height:52px}
+}
+/* the right rail: the coming-soon box, then the published work. Before this the rail
+   held three short items beside a nineteen-row survey, so the column ran out of content
+   about a third of the way down and left a tall empty gap. */
+.khub .rail{display:flex;flex-direction:column;gap:18px;min-width:0}
+.khub .railpub{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.khub .railpub__h{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line);font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.khub .railpub__h i{width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+.khub .pcard{display:block;padding:15px 16px 17px;border-bottom:1px solid var(--line-2);text-decoration:none;color:inherit;transition:background .18s var(--ease)}
+.khub .pcard:last-child{border-bottom:0}
+.khub .pcard:hover{background:var(--brand-50)}
+.khub .pcard .cov{aspect-ratio:16/7;border-radius:var(--r);margin-bottom:12px}
+.khub .pcard .cov__t{font-size:clamp(17px,2vw,21px)}
+.khub .pcard .cov__kick{font-size:9px}
+.khub .pcard__chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.khub .pcard h3{font-family:var(--serif);font-size:16.5px;line-height:1.3;margin:0 0 6px;color:var(--ink)}
+.khub .pcard p{margin:0 0 11px;font-size:13.5px;line-height:1.58;color:var(--ink-2)}
+.khub .pcard__cta{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--sans);color:var(--brand)}
+.khub .pcard__cta svg{width:14px;height:14px}
+.khub .pcard:hover .pcard__cta svg{transform:translateX(3px)}
+.khub .pcard__cta svg{transition:transform .18s var(--ease)}
+@media (max-width:980px){.khub .pcard__cta{min-height:44px;display:inline-flex;align-items:center}}
+/* the discussion switcher: the survey thread the page ships with, then reader topics a
+   moderator has approved. Reader topics only ever appear here once approved, so an empty
+   row is the normal state rather than a fault. */
+.khub .tt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.khub .tt__b{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font:700 13.5px/1 var(--sans);color:var(--ink-2);cursor:pointer;transition:background .18s var(--ease),border-color .18s,color .18s}
+.khub .tt__b:hover{border-color:var(--brand);color:var(--brand)}
+.khub .tt__b.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.khub .tt__b i{font-style:normal;font:600 11px/1 var(--mono);padding:3px 6px;border-radius:999px;background:var(--brand-50);color:var(--brand)}
+.khub .tt__b.is-on i{background:rgba(255,255,255,.2);color:#fff}
+.khub .tt__none{font-size:13px;color:var(--muted)}
+.khub .tt__ctx{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:var(--ink-2);padding-left:13px;border-left:3px solid var(--brand-100)}
+.khub .tt__ctx span{display:block;margin-top:5px;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* Touch targets. 44px is the floor Apple and Google both publish, and the shelf buttons,
+   the survey filters and the discussion tabs all sat just under it. */
+@media (max-width:980px){
+  .khub .tt__b{min-height:44px}
+  .khub .khub__filters button{min-height:44px}
+  .pv-read{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GCCPROs">
@@ -396,9 +707,8 @@ try{
         <li class="has-drop">
           <button type="button" aria-expanded="false" aria-haspopup="true">Intelligence <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
           <ul class="gp-drop">
-            <li><a href="/gcc-knowledge-hub"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 14l10 5 10-5"/></svg></span><b>GCC Knowledge Hub</b><small>What GCC leaders answered, and every report</small></a></li>
+            <li><a href="/research"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></span><b>GCC Research</b><small>What GCC leaders answered, the Global 50 and the reports</small></a></li>
             <li><a href="/data"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>GCC Database</b><small>Find any GCC on the planet. <span data-stat="world">5,106</span>+ verified.</small></a></li>
-            <li><a href="/research"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></span><b>Research &amp; reports</b><small>GCC Industry @ 2030, policy handbooks</small></a></li>
             <li><a href="/global50"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>The Global 50</b><small>The largest capability centres on earth, ranked</small></a></li><li><a href="/gcc-india-atlas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>GCC India Atlas</b><small><span data-stat="india">2,638</span> GCCs by city, industry and maturity</small></a></li>
             <li><a href="/how-many-gccs-in-india"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></span><b>How many GCCs in India?</b><small>The count, and why sources differ</small></a></li>
             <li><a href="/what-is-a-gcc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17.5h.01"/></svg></span><b>What is a GCC?</b><small>The plain-English explainer</small></a></li>
@@ -407,7 +717,7 @@ try{
           </ul>
         </li>
         <li><a href="/data">Database</a></li>
-        <li><a href="/gcc-knowledge-hub">Knowledge Hub</a></li>
+        <li><a href="/research">Research</a></li>
         <li><a href="/consult">Consulting</a></li>
         <li><a href="/community">Community</a></li>
         <li><a href="/event">Events</a></li>
@@ -422,8 +732,9 @@ try{
 <div class="gp-mob">
   <div class="gp-mob__sec">
     <button type="button" class="gp-mob__head" aria-expanded="false" aria-controls="gpmData"><span class="gp-mob__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="gp-mob__t">Data<small>GCC database, research and guides</small></span><svg class="gp-mob__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
-    <div class="gp-mob__panel" id="gpmData"><a href="/gcc-knowledge-hub">GCC Knowledge Hub</a><a href="/data">GCC Database</a><a href="/research">Research &amp; reports</a><a href="/global50">The Global 50</a><a href="/gcc-india-atlas">GCC India Atlas</a><a href="/how-many-gccs-in-india">How many GCCs in India?</a><a href="/what-is-a-gcc">What is a GCC?</a><a href="/faq">FAQ &amp; glossary</a></div>
+    <div class="gp-mob__panel" id="gpmData"><a href="/data">GCC Database</a><a href="/global50">The Global 50</a><a href="/gcc-india-atlas">GCC India Atlas</a><a href="/how-many-gccs-in-india">How many GCCs in India?</a><a href="/what-is-a-gcc">What is a GCC?</a><a href="/faq">FAQ &amp; glossary</a></div>
   </div>
+  <div class="gp-mob__sec"><a class="gp-mob__head" href="/research"><span class="gp-mob__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="gp-mob__t">Research<small>Leader surveys, the Global 50 and the reports</small></span><svg class="gp-mob__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 3 7.5 6l-3 3"/></svg></a></div>
   <div class="gp-mob__sec">
     <button type="button" class="gp-mob__head" aria-expanded="false" aria-controls="gpmConsult"><span class="gp-mob__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="gp-mob__t">Consulting<small>GCC and enterprise advisory</small></span><svg class="gp-mob__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
     <div class="gp-mob__panel" id="gpmConsult"><a href="/consult">Consulting overview</a><a href="/consult#beyond-gcc">Advisory beyond GCCs</a><a href="/consult#by-market">US, UK, Europe and Japan</a><a href="/consult#network">Practitioner network</a><a href="/consult#join">Join as an expert</a></div>
@@ -443,22 +754,181 @@ try{
 
 
 <main class="gp-main gp-main--flush">
-<!-- HERO -->
-<section class="rhero" id="main">
-  <div class="wrap">
-    <span class="eyebrow eyebrow--pill">Research &amp; intelligence</span>
-    <h1>GCC research and <em>industry reports.</em></h1>
-      <p class="byline">By the <a href="/about">GCCPROs research team</a> &middot; Updated <time data-updated datetime="2027-01-01">1 January 2027</time></p>
-    <p>Original GCC research, every state GCC policy explained in plain English, and the book <a href="#book">GCC Industry @ 2030</a>. A free account opens every report in full, in the browser, along with a research assistant that answers from our own work.</p>
-    <div class="rhero-cta"><a class="btn btn-primary" href="#book">Order the book</a><a class="btn btn-ghost" href="/data">Explore the GCC database</a></div>
-  </div>
-</section>
+  <!-- ===================== the hub masthead, and 01 the survey ===================== -->
+  <div class="khub" id="main">
 
+  <!-- ===================== masthead ===================== -->
+  <section class="mast">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:14px">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">GCC Knowledge Hub</span>
+      </nav>
+      <div class="mast__kick">
+        <span class="mast__name">GCC Knowledge Hub</span>
+        <span class="mast__meta">Research &middot; Rankings &middot; Surveys</span>
+        <span class="mast__meta" style="margin-left:auto"><b>Updated</b> <time data-updated datetime="2027-01-01">1 January 2027</time></span>
+      </div>
+      <div class="mast__body">
+        <h1>From the research lens of<br><em>practitioners</em>, not news makers.</h1>
+        <p class="mast__dek">Every study here is built by people who have run capability centres, on a database we verify ourselves. The first ranking of the world&rsquo;s largest GCCs, a technical study of US policy, and 19 questions GCC leaders answered with no name attached.</p>
+      </div>
+      <div class="figs">
+        <div class="fig"><b><span data-stat="world">5,106</span></b><span>Verified centres</span></div>
+        <div class="fig"><b><span data-stat="countries">63</span></b><span>Countries</span></div>
+        <div class="fig"><b><span data-stat="india">2,638</span></b><span>In India</span></div>
+        <div class="fig"><b>19</b><span>Survey questions</span></div>
+        <div class="fig"><b>50</b><span>Ranked worldwide</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 01 the survey, and what is coming ===================== -->
+  <section class="section--tight" id="survey">
+    <div class="shell">
+      <div class="sec-rule">
+        <span class="sec-rule__n">01</span>
+        <span class="sec-rule__t">What GCC leaders answered</span>
+        <a class="sec-rule__more" href="#library">The library &rarr;</a>
+      </div>
+
+      <div class="top">
+        <!-- the survey -->
+        <div class="panel">
+          <div class="panel__h">
+            <span class="chip chip--survey">Original research &middot; Pune and Hyderabad, 2026</span>
+            <h2>Nineteen questions. Answer one, see how GCC leaders answered it.</h2>
+            <p>We put these to GCC leaders at our summits. They answered anonymously, in the session, on the day. The figures for a question stay hidden until you have answered that one, which is the only way the comparison means anything.</p>
+          </div>
+          <div class="panel__b">
+            <div class="khub__bar">
+              <span class="khub__count">Answered <b id="pAnswered">0</b> of <b id="pTotal">19</b></span>
+              <span class="khub__prog" aria-hidden="true"><i id="pProg"></i></span>
+              <span class="khub__filters" role="group" aria-label="Filter questions">
+                <button type="button" data-city="all" aria-pressed="true">All</button>
+                <button type="button" data-city="Pune" aria-pressed="false">Pune</button>
+                <button type="button" data-city="Hyderabad" aria-pressed="false">Hyderabad</button>
+                <button type="button" data-city="todo" aria-pressed="false">Not answered</button>
+              </span>
+            </div>
+            <div class="qlist" id="qlist"><p class="empty">Loading the questions.</p></div>
+          </div>
+        </div>
+
+        <!-- what is coming -->
+        <aside class="rail">
+          <div class="soon" id="coming" aria-labelledby="comingH">
+          <div class="soon__h"><i></i><span id="comingH">Coming soon</span></div>
+
+          <div class="soon__i soon__i--policy">
+            <span class="soon__tag">Next study</span>
+            <h3>The Impact of US Policy Changes on GCC Jobs</h3>
+            <p>Visas, the tax treatment of offshore work and procurement rules are all moving at once. Which GCC roles carry the risk, and where demand goes instead.</p>
+            <button class="soon__go" type="button" data-notify="us-policy-2027" data-title="US policy and GCC jobs">
+              Tell me when it publishes
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <div class="soon__i soon__i--annual">
+            <span class="soon__tag">Annual report</span>
+            <h3>The Global GCC Report 2026</h3>
+            <p>The year in full: centres opened, functions moved in house, what leadership hiring cost, market by market.</p>
+            <button class="soon__go" type="button" data-notify="global-gcc-report-2026" data-title="The Global GCC Report 2026">
+              Notify me when it lands
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <div class="soon__i soon__i--audio">
+            <span class="soon__tag">Podcast</span>
+            <h3>The people who built this industry</h3>
+            <p>Long conversations with the people who started India&rsquo;s first capability centres, and the ones running the biggest today.</p>
+            <button class="soon__go" type="button" data-notify="gcc-podcast-2027" data-title="The GCCPROs podcast">
+              Notify me at episode one
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <p class="soon__foot">One email per item, on the day it publishes. Nothing else.</p>
+          </div>
+          <div class="railpub">
+            <div class="railpub__h"><i></i><span>Published</span></div>
+          <!-- Global 50 -->
+          <a class="pcard" href="/global50">
+            <div class="cov cov--g50">
+              <svg class="cov__art" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="#A8C6E6" opacity=".34">
+                  <rect x="0" y="12" width="208" height="8" rx="4"/>
+                  <rect x="0" y="28" width="186" height="8" rx="4"/>
+                  <rect x="0" y="44" width="163" height="8" rx="4"/>
+                  <rect x="0" y="60" width="141" height="8" rx="4"/>
+                  <rect x="0" y="76" width="122" height="8" rx="4"/>
+                  <rect x="0" y="92" width="104" height="8" rx="4"/>
+                </g>
+                <g fill="#CEDFF0">
+                  <rect x="0" y="12" width="208" height="8" rx="4"/>
+                  <rect x="0" y="28" width="186" height="8" rx="4"/>
+                </g>
+              </svg>
+              <span class="cov__scrim"></span>
+              <span class="cov__badge cov__badge--out"><i></i>Out now</span>
+              <div class="cov__lay">
+                <span class="cov__kick">GCCPROs Ranking</span>
+                <h3 class="cov__t">The Global 50</h3>
+              </div>
+            </div>
+            <div class="pcard__chips"><span class="chip chip--rank">Ranking</span><span class="chip chip--rank">Worldwide</span></div>
+            <h3>The largest capability centres on earth, ranked</h3>
+            <p>Nobody had put the world&rsquo;s biggest GCCs in order before. Sized on the people they employ and the work they own, not on parent revenue.</p>
+            <span class="pcard__cta">Read the ranking<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </a>
+          <!-- GCC Industry @ 2030 -->
+          <a class="pcard" href="#library">
+            <div class="cov cov--book">
+              <svg class="cov__art" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
+                <g stroke="#A8C6E6" fill="none" stroke-width="1.5" opacity=".42">
+                  <path d="M-10 124 Q 60 106 120 112 T 250 92"/>
+                  <path d="M-10 108 Q 60 88 120 96 T 250 74"/>
+                  <path d="M-10 92 Q 60 70 120 80 T 250 56"/>
+                  <path d="M-10 76 Q 60 52 120 64 T 250 38"/>
+                  <path d="M-10 60 Q 60 34 120 48 T 250 20"/>
+                </g>
+                <path d="M-10 44 Q 60 16 120 32 T 250 2" stroke="#CEDFF0" stroke-width="2.4" fill="none"/>
+              </svg>
+              <span class="cov__scrim"></span>
+              <span class="cov__badge cov__badge--out"><i></i>Out now</span>
+              <div class="cov__lay">
+                <span class="cov__kick">GCCPROs &middot; Published</span>
+                <h3 class="cov__t">GCC Industry @ 2030</h3>
+              </div>
+            </div>
+            <div class="pcard__chips"><span class="chip chip--annual">Book</span><span class="chip chip--annual">Policy handbooks</span></div>
+            <h3>Where the industry is heading, and the state rules behind it</h3>
+            <p>The book, and the state-by-state policy handbooks that sit behind it. Free to read, with no form in the way.</p>
+            <span class="pcard__cta">Open the library<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===================== 02 the library (the page's own gated shelf) ===================== -->
+  <div class="khub">
+    <div class="shell" style="padding-top:clamp(34px,5vw,60px)">
+      <div class="sec-rule">
+        <span class="sec-rule__n">02</span>
+        <span class="sec-rule__t">The library</span>
+        <a class="sec-rule__more" href="#book">The book &rarr;</a>
+      </div>
+    </div>
+  </div>
 <!-- PREVIEW (signed out): what is on the shelf -->
 <div class="wrap" id="preview">
   <div class="pv-head">
     <h2>What is on the shelf</h2>
-    <p>Three publications, written by our own research team. An account is free, and it is the same login as the GCC Database.</p>
+    <p>Written by our own research team. The opening fifth of every report is free to read with no account at all; the rest needs a free login, the same one as the GCC Database.</p>
   </div>
   <div class="tiles">
     <div class="tile pv-card">
@@ -485,7 +955,7 @@ try{
         <li>Talent: what is getting harder to hire, and why</li>
         <li>AI, location strategy and operating models</li>
       </ul>
-      <button class="pv-read" onclick="openSignin()">Read it free</button>
+      <button class="pv-read" onclick="openSecureDoc('magazine')">Read the first 20% free</button>
     </div>
 
     <div class="tile pv-card">
@@ -500,7 +970,10 @@ try{
         <li>Maharashtra and Uttar Pradesh, with more states to come</li>
         <li>What each state offers, in language you can act on</li>
       </ul>
-      <button class="pv-read" onclick="openSignin()">Read them free</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pv-read" style="flex:1;min-width:140px" onclick="openState('Maharashtra')">Maharashtra</button>
+        <button class="pv-read" style="flex:1;min-width:140px" onclick="openState('Uttar Pradesh')">Uttar Pradesh</button>
+      </div>
     </div>
 
     <div class="tile pv-card">
@@ -514,14 +987,14 @@ try{
     </div>
 
   </div>
-  <p class="pv-note">The members’ reports open in the browser, and nothing is emailed to you. The Global 50 needs no account at all.</p>
+  <p class="pv-note">Reports open in the browser and there is nothing to download: the opening fifth needs no account, the rest does, and nothing is emailed to you. The Global 50 needs no account at all.</p>
 </div>
 
 <!-- GATE (signed out) -->
 <div class="wrap"><div id="gate">
   <div class="lock"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
-  <h2>Read the full reports, free</h2>
-  <p>Creating an account costs nothing and takes a minute. It is the same login as the GCC Database, so if you already have one, just sign in.</p>
+  <h2>Read past the first 20%, free</h2>
+  <p>The opening fifth of every report is open to anyone, with no account. For the rest, an account costs nothing and takes a minute. It is the same login as the GCC Database, so if you already have one, just sign in.</p>
   <div class="g-actions">
     <a class="btn btn-primary" id="btnSignin">Sign in</a>
     <a class="btn btn-ghost" id="btnSignup">Create free account</a>
@@ -721,7 +1194,119 @@ try{
 </div>
 
 
+
+  <!-- ===================== the hub: evidence, discussion, everything else =====================  -->
+  <div class="khub">
+  <!-- ===================== 03 where the centres are ===================== -->
+  <section class="section--tight">
+    <div class="shell">
+      <div class="sec-rule">
+        <span class="sec-rule__n">03</span>
+        <span class="sec-rule__t">The evidence base</span>
+        <a class="sec-rule__more" href="/gcc-india-atlas">Open the Atlas &rarr;</a>
+      </div>
+      <div class="geo">
+        <div>
+          <h2>Every study here stands on the same verified count.</h2>
+          <p>We do not cite other people&rsquo;s estimates. <span data-stat="world">5,106</span> centres across <span data-stat="countries">63</span> countries, each one checked, and <span data-stat="india">2,638</span> of them in India. This is where they are.</p>
+          <a class="btn btn--primary btn--sm" href="/data">Search the database</a>
+        </div>
+        <div class="bars" id="cityBars">
+          <div class="bar"><span class="bar__n">Bengaluru</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="bengaluru">1,436</span></span></div>
+          <div class="bar"><span class="bar__n">Hyderabad</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="hyderabad">549</span></span></div>
+          <div class="bar"><span class="bar__n">NCR</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="ncr">439</span></span></div>
+          <div class="bar"><span class="bar__n">Mumbai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="mumbai">309</span></span></div>
+          <div class="bar"><span class="bar__n">Pune</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="pune">560</span></span></div>
+          <div class="bar"><span class="bar__n">Chennai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="chennai">365</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" id="discussion">
+    <div class="shell shell--narrow">
+      <div class="sec-rule">
+        <span class="sec-rule__n">04</span>
+        <span class="sec-rule__t">The discussion</span>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:54ch">What does this match, or contradict, in your own centre? Say your piece with a name and nothing else, or make a profile so your comments appear straight away.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn--ghost btn--sm" type="button" id="startBtn">
+            Start a discussion
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
+          </button>
+          <button class="btn btn--primary btn--sm" type="button" id="joinBtn">
+            Join the discussion
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Which conversation is open. The first is the survey thread the page ships with;
+           the rest are reader topics a moderator has approved. -->
+      <div class="tt" id="threadTabs" role="group" aria-label="Choose a discussion"></div>
+
+      <p class="tt__ctx" id="threadCtx" hidden></p>
+      <div class="thread" id="thread"></div>
+    </div>
+  </section>
+  <!-- ===================== 06 the library ===================== -->
+  <section class="section--tight section--alt" id="library">
+    <div class="shell">
+      <div class="sec-rule">
+        <span class="sec-rule__n">05</span>
+        <span class="sec-rule__t">Everything else we publish</span>
+      </div>
+      <div class="lib">
+        <a href="/data"><h3>The GCC Database</h3><p>Every verified capability centre, <span data-stat="world">5,106</span> of them, searchable by city, industry and parent group.</p></a>
+        <a href="/gcc-india-atlas"><h3>The GCC India Atlas</h3><p><span data-stat="india">2,638</span> Indian GCCs by city, industry and how mature each centre is.</p></a>
+        <a href="/how-many-gccs-in-india"><h3>How many GCCs are in India?</h3><p>The count we stand behind, and why published figures differ.</p></a>
+        <a href="/what-is-a-gcc"><h3>What is a GCC?</h3><p>The plain explainer, for anyone who has just been handed one to run.</p></a>
+        <a href="/faq"><h3>FAQ and glossary</h3><p>Straight answers to the questions people ask, and the jargon decoded.</p></a>
+        <a href="/newsroom"><h3>Newsroom</h3><p>Press and government coverage of GCCPROs and the summits.</p></a>
+        <a href="/event"><h3>Summits</h3><p>Where the survey questions were asked, and where the next set will be.</p></a>
+        <a href="/community"><h3>The leaders&rsquo; community</h3><p>An invite-only peer group for people in full-time GCC roles. No vendors.</p></a>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== products ===================== -->
+  <section class="section--tight band-dark cta-panel" style="background:var(--navy)">
+    <div class="shell">
+      <div class="section-head center">
+        <h2 class="h2">Where this work <em>comes from</em>.</h2>
+        <p class="lede">The research on this page sits on top of what we do every day.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(15px,2vw,24px)">
+        <div style="padding:24px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
+          <h3 style="font-family:var(--serif);font-size:20px;color:#fff;margin:0 0 9px">GCC Database</h3>
+          <p style="margin:0 0 16px;color:#B3BECE;font-size:14.5px;line-height:1.6">Every verified capability centre, by city, industry and maturity.</p>
+          <a class="btn btn--ice btn--sm" href="/data">Open the database</a>
+        </div>
+        <div style="padding:24px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
+          <h3 style="font-family:var(--serif);font-size:20px;color:#fff;margin:0 0 9px">GCC Consulting</h3>
+          <p style="margin:0 0 16px;color:#B3BECE;font-size:14.5px;line-height:1.6">Setting one up, or fixing how yours is measured. We have done both.</p>
+          <a class="btn btn--ice btn--sm" href="/consult">Talk to an advisor</a>
+        </div>
+        <div style="padding:24px;border:1px solid rgba(168,198,230,.18);border-radius:var(--r-lg)">
+          <h3 style="font-family:var(--serif);font-size:20px;color:#fff;margin:0 0 9px">GCC Talent</h3>
+          <p style="margin:0 0 16px;color:#B3BECE;font-size:14.5px;line-height:1.6">The roles these leaders said are hardest to fill, and the people who fill them.</p>
+          <a class="btn btn--ice btn--sm" href="/talent">Hire GCC talent</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
 </main>
+
+<!-- The single overlay. Built on demand, never part of the landing view. -->
+<div class="layer" id="layer" role="dialog" aria-modal="true" aria-labelledby="layerT">
+  <div class="layer__panel">
+    <button class="layer__x" type="button" id="layerX" aria-label="Close">&times;</button>
+    <div id="layerBody"></div>
+  </div>
+</div>
+
 
 <!-- gp:footer -->
 <footer class="gp-footer">
@@ -777,10 +1362,48 @@ try{
      calls research-hub and returns a short-lived signed URL for a PRIVATE bucket. The dead
      paths are removed because they were a standing trap: drop a file at the repo root with
      one of those names and it would be served ungated, with no code change to notice it. */
-  var DOCS={magazine:{title:'GCC Wave Report',short:'GCC Wave Report'},maharashtra:{title:'Maharashtra - GCC Policy, Simplified',short:'Maharashtra GCC Policy, Simplified'}};
+  var DOCS={
+    magazine:{title:'GCC Wave Report',short:'GCC Wave Report'},
+    maharashtra:{title:'Maharashtra - GCC Policy, Simplified',short:'Maharashtra GCC Policy, Simplified'},
+    'uttar-pradesh':{title:'Uttar Pradesh - GCC Policy, Simplified',short:'Uttar Pradesh GCC Policy, Simplified'},
+    book:{title:'GCC Industry @ 2030',short:'GCC Industry @ 2030'}
+  };
+
+  /* The ungated opening share.
+     ---------------------------------------------------------------------------------
+     A signed-out reader gets the first fifth of a report and then a gate. The limit is
+     NOT enforced here: report-preview cuts a genuinely separate, shorter PDF and serves
+     only that, so the pages past the gate are not in the file this viewer receives. If
+     the limit lived in this function instead, the whole report would be one devtools
+     request away and the gate would be decoration. What the page does with the number
+     below is only cosmetic: it decides where to draw the "read the rest" card. */
+  var PREVIEW_API='https://fufnvnvufmrhrzhcoeil.supabase.co/functions/v1/report-preview';
+  async function previewDoc(key){
+    try{
+      var r=await fetch(PREVIEW_API,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:'preview',key:key})});
+      var j=await r.json();
+      return (j&&j.status==='ok'&&j.url)?j:null;
+    }catch(e){ return null; }
+  }
   async function docUrl(key){ try{ var cu=(window.__auth&&window.__auth.currentUser)?window.__auth.currentUser:await waitUser(1200); var tok=cu?await cu.getIdToken():''; var r=await fetch(API+'?action=doc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key, idToken:tok, email:token()})}); var j=await r.json(); return j&&j.url; }catch(e){ return null; } }
   function waitUser(ms){ return new Promise(function(res){ var t0=Date.now(); (function chk(){ if(window.__auth&&window.__auth.currentUser) return res(window.__auth.currentUser); if(Date.now()-t0>ms) return res(null); setTimeout(chk,200); })(); }); }
-  window.openSecureDoc=async function(key){var d=DOCS[key]||{};try{var u=await docUrl(key);if(!u){window.__pendingDoc=key;try{rtoast('Please sign in to open this document.');}catch(_){}try{openSignin();}catch(_){}return;}openDoc(u,d.title||'Document');}catch(e){openDoc('',d.title||'Document');}};
+  /* Members get the whole document. Everyone else gets the opening share and a gate at the
+     end of it, rather than a sign-in wall in front of the whole thing: a reader who has read
+     a fifth of the report has a reason to make an account that a locked cover never gives
+     them. The sign-in prompt is kept only for the case where even the preview is missing. */
+  window.openSecureDoc=async function(key){
+    var d=DOCS[key]||{};
+    try{
+      var u=await docUrl(key);
+      if(u){ openDoc(u,d.title||'Document'); return; }
+      var p=await previewDoc(key);
+      if(p){ openDoc(p.url,(d.title||'Document'),{key:key,preview:p.preview_pages,total:p.total_pages,pct:p.pct}); return; }
+      window.__pendingDoc=key;
+      try{rtoast('Please sign in to open this document.');}catch(_){}
+      try{openSignin();}catch(_){}
+    }catch(e){ openDoc('',d.title||'Document'); }
+  };
   window.shareDoc=function(kind,key){var d=DOCS[key];if(!d)return;var url=location.origin+'/r.html?d='+key;try{logAct('share',key+'/'+kind);}catch(_){}if(kind==='wa'){window.open('https://wa.me/?text='+encodeURIComponent('GCCPROs Research, '+d.short+': '+url),'_blank');}else if(kind==='li'){window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url),'_blank');}else{try{navigator.clipboard.writeText(url);rtoast('Link copied. Recipients sign in to view.');}catch(e){rtoast(url);}}};
   function rtoast(m){var el=document.getElementById('rtoast');if(!el){el=document.createElement('div');el.id='rtoast';document.body.appendChild(el);}el.textContent=m;el.style.display='block';clearTimeout(window.__rt);window.__rt=setTimeout(function(){el.style.display='none';},2600);}
   async function renderThumbs(){var cvs=[].slice.call(document.querySelectorAll('canvas[data-key]'));if(!cvs.length)return;var lib;try{lib=await ensurePdfjs();}catch(e){return;}for(var i=0;i<cvs.length;i++){var c=cvs[i];if(c.dataset.done)continue;c.dataset.done='1';try{var key=c.getAttribute('data-key');var _u=await docUrl(key);if(!_u){continue;}var ab=await (await fetch(_u)).arrayBuffer();var doc=await lib.getDocument({data:new Uint8Array(ab)}).promise;var page=await doc.getPage(1);var w=(c.parentNode&&c.parentNode.clientWidth)||200;var v0=page.getViewport({scale:1});var vp=page.getViewport({scale:(w/v0.width)*(window.devicePixelRatio||1)});c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;c.style.display='block';var cov=c.parentNode&&c.parentNode.querySelector('[data-cover]');if(cov)cov.style.display='none';}catch(e){}}}
@@ -864,11 +1487,15 @@ try{
     });
     return pdfjsReady;
   }
-  window.openDoc=async function(url, title){
+  /* gate, when present, describes an opening share: {key, preview, total, pct}. It only
+     changes what is drawn after the last page; the file itself is already the short one. */
+  var curGate=null;
+  window.openDoc=async function(url, title, gate){
     var v=document.getElementById('viewer'), pages=document.getElementById('vpages');
-    document.getElementById('vTitle').textContent=title||'Document';
+    curGate=gate||null;
+    document.getElementById('vTitle').textContent=(title||'Document')+(curGate?' \u00b7 preview':'');
     v.style.display='flex'; pages.innerHTML='<div class="guard"></div>';
-    logAct('open_doc', title||url);
+    logAct(curGate?'open_preview':'open_doc', title||url);
     if(!url){ pages.innerHTML='<div class="guard"></div><p class="vmsg">This document is coming soon. We are putting the finishing touches on it. Check back shortly.</p>'; return; }
     try{
       var lib=await ensurePdfjs();
@@ -900,15 +1527,48 @@ try{
     }
     var cv=pages.querySelectorAll('canvas[data-p]');
     for(var k=0;k<Math.min(3,cv.length);k++){ cv[k].dataset.done='1'; renderPage(k+1, cv[k]); }
+    if(curGate) pages.appendChild(gateCard());
+  }
+
+  /* The end of the opening share. It states the real numbers, because the reader can count
+     the pages they were given and a vague "preview" would just look evasive. */
+  function gateCard(){
+    var g=curGate, wrap=document.createElement('div');
+    wrap.className='vgate';
+    wrap.innerHTML=
+      '<p class="vgate__eye">End of the free preview</p>'+
+      '<h3 class="vgate__t">You have read '+g.preview+' of '+g.total+' pages.</h3>'+
+      '<p class="vgate__p">The remaining '+(g.total-g.preview)+' pages are open to GCCPROs members. '+
+      'Membership is free, and the same account opens every report on this page.</p>'+
+      '<div class="vgate__row">'+
+        '<button class="btn btn-primary" type="button" data-gate-signin>Sign in or create an account</button>'+
+        '<button class="btn btn-ghost" type="button" onclick="closeViewer()">Back to the library</button>'+
+      '</div>';
+    wrap.addEventListener('click',function(e){
+      if(e.target.closest&&e.target.closest('[data-gate-signin]')){
+        window.__pendingDoc=g.key;
+        try{logAct('preview_gate_signin', g.key);}catch(_){}
+        try{closeViewer();}catch(_){}
+        try{openSignin();}catch(_){}
+      }
+    });
+    return wrap;
   }
   window.vZoom=function(dir){ curScale=Math.min(2.4,Math.max(0.8,curScale+dir*0.2)); if(curDoc) renderAll(); };
   window.closeViewer=function(){ document.getElementById('viewer').style.display='none'; curDoc=null; };
 
-  // ---- state handbooks (docs coming soon; states are live) ----
-  var STATE_DOCS={ 'Maharashtra':'/Maharashtra_GCC_Company_Benefits_and_Application_Guide.pdf', 'Uttar Pradesh':'' }; // add PDF URLs here when ready
+  /* State handbooks map to document KEYS, never to URLs. Maharashtra used to carry
+     '/Maharashtra_..._Guide.pdf', a path at the site root that nothing serves: it 404d, and
+     worse, it was a standing invitation to drop the real file there one day and publish a
+     gated report ungated without touching a line of code. Going through openSecureDoc gives
+     these the same treatment as everything else: members see all of it, everyone else sees
+     the opening share and then the gate. */
+  var STATE_DOCS={ 'Maharashtra':'maharashtra', 'Uttar Pradesh':'uttar-pradesh' };
   window.openState=function(name){
     logAct('open_state', name);
-    openDoc(STATE_DOCS[name]||'', name+' · GCC Policy, Simplified');
+    var key=STATE_DOCS[name];
+    if(key){ openSecureDoc(key); return; }
+    openDoc('', name+' · GCC Policy, Simplified');
   };
 
   // ---- chatbot ----
@@ -1073,6 +1733,538 @@ try{
       rzp.open(); reset();
     }catch(err){ fail('Network error. Please try again.'); }
   });
+})();
+</script>
+<script>
+/* The Knowledge Hub behaviour, merged in. It shares no function names with the
+   research shelf above: every entry point here is prefixed or hub-specific. */
+/* GCC Knowledge Hub.
+   The vote gate is the edge function's job, not this script's: the browser is never sent the
+   figures for a question the reader has not answered, so this only draws what it is given.
+   Every form lives in one overlay and is built at the moment it is asked for, so the landing
+   view carries no sign-up furniture at all.
+   App Check is deliberately not activated, the same as on /research, where it broke Firebase
+   Auth with auth/network-request-failed. */
+(function () {
+  'use strict';
+  var API = 'https://fufnvnvufmrhrzhcoeil.supabase.co/functions/v1/research-engage';
+  var THREAD = 'gcc-leaders-2026';
+  var LS_GUEST = 'gp_khub_guest', LS_PART = 'gp_khub_participant', LS_NAME = 'gp_khub_name';
+
+  var state = { questions: [], kind: 'guest', name: '', answered: 0, total: 19, filter: 'all',
+                replyTo: null, replyName: '', loaded: false,
+                /* which conversation the comment box posts to: the survey thread by default,
+                   or a reader topic once a moderator has approved it and a reader picks it */
+                thread: THREAD };
+  var idToken = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  };
+
+  /* The city chart takes its widths from the data-stat figures already in the markup, which
+     sync.js fills from the live database. Drawing them here rather than typing percentages
+     means the bars cannot drift out of step with the counts printed beside them. */
+  function drawCities() {
+    var box = document.getElementById('cityBars');
+    if (!box) return;
+    var rows = [].slice.call(box.querySelectorAll('.bar'));
+    if (!rows.length) return;
+
+    var pairs = rows.map(function (r) {
+      return { el: r, v: parseFloat((r.querySelector('.bar__v').textContent || '').replace(/[^0-9.]/g, '')) || 0 };
+    });
+
+    /* Sort by the live figure rather than trusting the order they were typed in. The counts
+       move every night, so a hard-coded order goes wrong silently: on 1 Jan 2027 Pune had
+       already overtaken Hyderabad in the markup order and the chart stopped descending.
+       Sorting here also means the teal "leading city" rule always lands on the real leader. */
+    pairs.sort(function (a, b) { return b.v - a.v; });
+    pairs.forEach(function (p) { box.appendChild(p.el); });
+
+    var max = pairs[0].v;
+    if (!max) return;
+    pairs.forEach(function (p) {
+      p.el.querySelector('.bar__f').style.width = Math.max(4, Math.round((p.v / max) * 100)) + '%';
+    });
+  }
+
+  /* A guest is recognised by a token this browser makes once, so a returning reader keeps
+     their own answers without ever being asked for anything. */
+  function guestToken() {
+    var t = store.get(LS_GUEST);
+    if (!t) { t = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); store.set(LS_GUEST, t); }
+    return t;
+  }
+
+  function call(payload, done) {
+    payload.guestToken = payload.guestToken || guestToken();
+    var p = store.get(LS_PART); if (p) payload.participantToken = p;
+    if (idToken) payload.idToken = idToken;
+    var n = store.get(LS_NAME); if (n && !payload.display_name) payload.displayName = n;
+    fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (j) { done(r.status, j); }); })
+      .catch(function () { done(0, { error: 'network' }); });
+  }
+
+  // ---------------------------------------------------------------- the overlay
+  var layer = $('layer'), layerBody = $('layerBody'), lastFocus = null;
+
+  function openLayer(html) {
+    lastFocus = document.activeElement;
+    layerBody.innerHTML = html;
+    layer.classList.add('is-on');
+    document.documentElement.style.overflow = 'hidden';
+    var f = layerBody.querySelector('input,textarea,button');
+    if (f) f.focus();
+  }
+  function closeLayer() {
+    layer.classList.remove('is-on');
+    layerBody.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function done(eyebrow, title, msg) {
+    layerBody.innerHTML = '<p class="layer__eye">' + esc(eyebrow) + '</p>' +
+      '<h2 class="layer__t" id="layerT">' + esc(title) + '</h2>' +
+      '<p class="layer__p">' + esc(msg) + '</p>' +
+      '<div class="layer__row"><button class="btn btn--ghost" type="button" data-close>Close</button></div>';
+  }
+  $('layerX').addEventListener('click', closeLayer);
+  layer.addEventListener('click', function (e) {
+    if (e.target === layer || (e.target.closest && e.target.closest('[data-close]'))) closeLayer();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && layer.classList.contains('is-on')) closeLayer();
+  });
+
+  function err(msg) {
+    var e = layerBody.querySelector('.layer__err');
+    if (e) { e.textContent = msg || ''; e.hidden = !msg; }
+  }
+
+  // ---- notify ------------------------------------------------------------------
+  function notifyLayer(study, title) {
+    openLayer(
+      '<p class="layer__eye">Coming soon</p>' +
+      '<h2 class="layer__t" id="layerT">' + esc(title) + '</h2>' +
+      '<p class="layer__p">One email on the day it publishes. Nothing else, and your address goes nowhere else.</p>' +
+      '<label for="nEmail">Your email</label>' +
+      '<input type="email" id="nEmail" autocomplete="email" inputmode="email" placeholder="you@company.com">' +
+      '<input type="text" class="hp" id="nHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="layer__err" hidden></p>' +
+      '<div class="layer__row"><button class="btn btn--primary" type="button" id="nGo" style="flex:1">Put me on the list</button></div>'
+    );
+    $('nGo').addEventListener('click', function () {
+      err('');
+      call({ action: 'notify', study_key: study, email: $('nEmail').value, website: $('nHp').value, source: 'knowledge-hub' },
+        function (status, j) {
+          if (status === 200) done('You are on the list', 'Thank you.', j.message || 'We will email you when it publishes.');
+          else { var e2 = (j && j.errors) || {}; err(e2.email || (j && j.message) || 'Please check that address.'); }
+        });
+    });
+  }
+
+  // ---- identity, then comment ----------------------------------------------------
+  function tierIcon(d) {
+    return '<span class="tier__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg></span>';
+  }
+
+  function joinLayer() {
+    if (state.kind !== 'guest') { commentLayer(); return; }
+    openLayer(
+      '<p class="layer__eye">Join the discussion</p>' +
+      '<h2 class="layer__t" id="layerT">How would you like to post?</h2>' +
+      '<p class="layer__p">All three can comment. The difference is how quickly your words appear.</p>' +
+      '<div class="tiers">' +
+        '<button class="tier" type="button" data-go="member">' + tierIcon('<path d="M12 3 2 8l10 5 10-5z"/><path d="M2 14l10 5 10-5"/>') +
+          '<span><b>I already use the GCC Database</b><span class="t-d">Sign in and your comments appear straight away.</span></span></button>' +
+        '<button class="tier" type="button" data-go="profile">' + tierIcon('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>') +
+          '<span><b>Make a quick profile</b><span class="t-d">Name, email and LinkedIn. No password. Read once by a moderator, then you post live.</span></span></button>' +
+        '<button class="tier" type="button" data-go="guest">' + tierIcon('<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-5.2A8.4 8.4 0 0 1 3.6 11 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/>') +
+          '<span><b>Just use my name</b><span class="t-d">Nothing else asked. Every comment is read by a moderator first.</span></span></button>' +
+      '</div>'
+    );
+    [].forEach.call(layerBody.querySelectorAll('[data-go]'), function (b) {
+      b.addEventListener('click', function () {
+        var go = b.getAttribute('data-go');
+        if (go === 'member') signinLayer();
+        else if (go === 'profile') profileLayer();
+        else commentLayer();
+      });
+    });
+  }
+
+  function profileLayer() {
+    openLayer(
+      '<p class="layer__eye">A quick profile</p>' +
+      '<h2 class="layer__t" id="layerT">Three fields, no password.</h2>' +
+      '<p class="layer__p">Your first comment is read by a moderator. After that your comments appear straight away.</p>' +
+      '<label for="pName">Your name</label><input type="text" id="pName" autocomplete="name" placeholder="Priya Menon">' +
+      '<label for="pEmail">Your email</label><input type="email" id="pEmail" autocomplete="email" inputmode="email" placeholder="you@company.com">' +
+      '<label for="pLi">Your LinkedIn profile</label><input type="url" id="pLi" placeholder="linkedin.com/in/your-name">' +
+      '<input type="text" class="hp" id="pHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="layer__err" hidden></p>' +
+      '<div class="layer__row"><button class="btn btn--primary" type="button" id="pGo" style="flex:1">Create my profile</button></div>' +
+      '<p class="layer__alt">Rather not? <button type="button" id="pSkip">Comment as a guest</button> with just a name.</p>'
+    );
+    $('pSkip').addEventListener('click', commentLayer);
+    $('pGo').addEventListener('click', function () {
+      err('');
+      call({ action: 'signup', display_name: $('pName').value, email: $('pEmail').value,
+             linkedin: $('pLi').value, website: $('pHp').value }, function (status, j) {
+        if (status === 200 && j.participantToken) {
+          store.set(LS_PART, j.participantToken);
+          store.set(LS_NAME, j.display_name || $('pName').value);
+          state.kind = 'participant';
+          state.name = j.display_name || $('pName').value;
+          commentLayer();
+          if (state.loaded) loadPoll();
+        } else {
+          var e2 = (j && j.errors) || {};
+          err(e2.linkedin || e2.email || e2.display_name || (j && j.message) || 'We could not create that profile.');
+        }
+      });
+    });
+  }
+
+  function signinLayer() {
+    if (typeof firebase === 'undefined' || !firebase.auth) { profileLayer(); return; }
+    openLayer(
+      '<p class="layer__eye">Members</p>' +
+      '<h2 class="layer__t" id="layerT">Sign in.</h2>' +
+      '<p class="layer__p">The same login you use for the GCC Database.</p>' +
+      '<label for="mEmail">Email</label><input type="email" id="mEmail" autocomplete="email" inputmode="email">' +
+      '<label for="mPass">Password</label><input type="password" id="mPass" autocomplete="current-password">' +
+      '<p class="layer__err" hidden></p>' +
+      '<div class="layer__row">' +
+        '<button class="btn btn--primary" type="button" id="mGo" style="flex:1">Sign in</button>' +
+        '<button class="btn btn--ghost" type="button" id="mGoogle">Continue with Google</button>' +
+      '</div>' +
+      '<p class="layer__alt">No account? <button type="button" id="mAlt">Make a quick profile</button> instead.</p>'
+    );
+    $('mAlt').addEventListener('click', profileLayer);
+    $('mGo').addEventListener('click', function () {
+      err('');
+      firebase.auth().signInWithEmailAndPassword(($('mEmail').value || '').trim(), $('mPass').value)
+        .then(function () { commentLayer(); })
+        .catch(function (e) { err(e && e.message ? e.message : 'Could not sign in.'); });
+    });
+    $('mGoogle').addEventListener('click', function () {
+      err('');
+      firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
+        .then(function () { commentLayer(); })
+        .catch(function (e) { err(e && e.message ? e.message : 'Could not sign in.'); });
+    });
+  }
+
+  function commentLayer() {
+    var isMember = state.kind === 'member';
+    var known = state.name || store.get(LS_NAME);
+    var nameField = isMember ? '' :
+      '<label for="cName">Your name</label><input type="text" id="cName" autocomplete="name" value="' + esc(known) + '" placeholder="How you want to be shown">';
+    var who = isMember ? 'Signed in as <b>' + esc(state.name || 'a member') + '</b>. Your comment appears straight away.'
+      : state.kind === 'participant' ? 'Posting as <b>' + esc(known) + '</b>.'
+      : 'Posting as a guest, so a moderator reads it first.';
+    openLayer(
+      '<p class="layer__eye">' + (state.replyTo ? 'Reply' : 'Your comment') + '</p>' +
+      '<h2 class="layer__t" id="layerT">' + (state.replyTo ? 'Replying to ' + esc(state.replyName) : 'Say your piece.') + '</h2>' +
+      '<p class="layer__p">' + who + '</p>' +
+      nameField +
+      '<label for="cBody">Your comment</label>' +
+      '<textarea id="cBody" placeholder="What does this match, or contradict, in your own centre?"></textarea>' +
+      '<input type="text" class="hp" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="layer__err" hidden></p>' +
+      '<div class="layer__row"><button class="btn btn--primary" type="button" id="cGo" style="flex:1">Post comment</button></div>' +
+      (state.kind === 'guest'
+        ? '<p class="layer__alt">Want your comments live without the wait? <button type="button" id="cUp">Make a quick profile</button>.</p>' : '')
+    );
+    var up = $('cUp'); if (up) up.addEventListener('click', profileLayer);
+    $('cGo').addEventListener('click', function () {
+      err('');
+      var payload = { action: 'comment', thread_key: state.thread, body: $('cBody').value, website: $('cHp').value };
+      var nf = $('cName'); if (nf) payload.display_name = nf.value;
+      if (state.replyTo) payload.parent_id = state.replyTo;
+      call(payload, function (status, j) {
+        if (status === 200 && j.status === 'ok') {
+          if (nf && nf.value) store.set(LS_NAME, nf.value);
+          state.replyTo = null; state.replyName = '';
+          done('Posted', 'Thank you.', j.message || 'Posted.');
+          loadComments();
+        } else {
+          var e2 = (j && j.errors) || {};
+          err(e2.body || e2.display_name || (j && j.message) || 'We could not post that.');
+        }
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------- the poll
+  function resultsHtml(r) {
+    var legend = '<div class="res__legend">' +
+      '<span><i style="background:var(--lead)"></i>' + esc(r.baseline_label) + '</span>' +
+      '<span><i style="background:var(--site)"></i>Readers of this page' + (r.live_total ? ' (' + r.live_total + ')' : '') + '</span></div>';
+    var rows = r.options.map(function (o) {
+      var mine = r.your_choice === o.key;
+      return '<div class="res__row' + (mine ? ' is-mine' : '') + '">' +
+        '<div class="res__label">' + esc(o.label) + (mine ? '<span class="res__you">Your answer</span>' : '') + '</div>' +
+        '<div class="res__pair">' +
+        '<div class="res__line"><span class="res__who">Leaders</span><span class="res__track">' +
+        '<i class="res__fill res__fill--lead" style="width:' + o.baseline_pct + '%"></i></span>' +
+        '<span class="res__pct">' + o.baseline_pct + '%</span></div>' +
+        '<div class="res__line"><span class="res__who">Readers</span><span class="res__track">' +
+        '<i class="res__fill res__fill--site" style="width:' + o.live_pct + '%"></i></span>' +
+        '<span class="res__pct">' + o.live_pct + '%</span></div>' +
+        '</div></div>';
+    }).join('');
+    return '<div class="res">' + legend + rows +
+      '<p class="res__foot">Answered by GCC leaders at the ' +
+      esc(String(r.baseline_label).replace('GCC leaders, ', '')) + ' summit. Shares are shown, not head counts.</p></div>';
+  }
+
+  function questionHtml(q) {
+    var city = String(q.baseline_label || '').indexOf('Hyderabad') > -1 ? 'Hyderabad' : 'Pune';
+    var badge = q.voted
+      ? '<span class="q__state q__state--done"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Answered</span>'
+      : '<span class="q__state q__state--todo">Answer to see</span>';
+    var inner = q.voted && q.results ? resultsHtml(q.results)
+      : '<p class="q__ask">Your answer first, then the figures.</p><div class="opts">' +
+        q.options.map(function (o) {
+          return '<button class="opt" type="button" data-q="' + esc(q.question_id) + '" data-o="' + esc(o.key) + '">' +
+            '<span class="opt__k">' + esc(o.key) + '</span><span>' + esc(o.label) + '</span></button>';
+        }).join('') + '</div>';
+    return '<article class="q" id="q-' + esc(q.question_id) + '" data-city="' + city + '" data-voted="' + (q.voted ? '1' : '0') + '">' +
+      '<button class="q__head" type="button" aria-expanded="false">' +
+      '<span><h4 class="q__q">' + esc(q.question) + '</h4>' +
+      '<span class="q__city">' + city + ' &middot; 2026</span></span>' + badge + '</button>' +
+      '<div class="q__body">' + inner + '</div></article>';
+  }
+
+  function paint() {
+    var list = $('qlist');
+    if (!state.questions.length) { list.innerHTML = '<p class="empty">No questions to show.</p>'; return; }
+    list.innerHTML = state.questions.map(questionHtml).join('');
+    applyFilter();
+    $('pAnswered').textContent = state.answered;
+    $('pTotal').textContent = state.total;
+    $('pProg').style.width = state.total ? Math.round((state.answered / state.total) * 100) + '%' : '0%';
+  }
+
+  function applyFilter() {
+    var f = state.filter;
+    [].forEach.call(document.querySelectorAll('.q'), function (el) {
+      var show = f === 'all' || (f === 'todo' ? el.getAttribute('data-voted') === '0' : el.getAttribute('data-city') === f);
+      el.classList.toggle('is-hidden', !show);
+    });
+  }
+
+  function loadPoll() {
+    call({ action: 'bootstrap' }, function (status, j) {
+      if (status !== 200 || !j.questions) {
+        $('qlist').innerHTML = '<p class="empty">We could not load the questions just now. Please refresh.</p>';
+        return;
+      }
+      state.questions = j.questions;
+      state.answered = j.answered;
+      state.total = j.total;
+      state.loaded = true;
+      if (j.identity) { state.kind = j.identity.kind; if (j.identity.display_name) state.name = j.identity.display_name; }
+      paint();
+    });
+  }
+
+  /* ------------------------------------------------------------ discussions
+     The page opens on the survey thread. Readers can propose their own topics, which a
+     moderator reads before they appear here: the server refuses comments on a thread that
+     is not approved, so an unreviewed topic cannot quietly collect replies either. */
+  function loadThreads() {
+    var box = $('threadTabs');
+    if (!box) return;
+    call({ action: 'threads' }, function (status, j) {
+      var extra = (status === 200 && j.threads) ? j.threads : [];
+      var tabs = [{ key: THREAD, title: 'What GCC leaders answered', body: '', n: null }].concat(
+        extra.map(function (t) {
+          return { key: t.thread_key, title: t.title, body: t.body || '', who: t.display_name, n: t.comments };
+        })
+      );
+      box.innerHTML = tabs.map(function (t) {
+        return '<button type="button" class="tt__b' + (t.key === state.thread ? ' is-on' : '') +
+          '" data-thread="' + esc(t.key) + '" data-title="' + esc(t.title) + '" data-body="' + esc(t.body) +
+          '" data-who="' + esc(t.who || '') + '">' + esc(t.title) +
+          (t.n ? '<i>' + t.n + '</i>' : '') + '</button>';
+      }).join('') +
+        (extra.length ? '' : '<span class="tt__none">Reader topics appear here once a moderator has read them.</span>');
+      paintThreadCtx();
+    });
+  }
+
+  function paintThreadCtx() {
+    var ctx = $('threadCtx');
+    if (!ctx) return;
+    var on = document.querySelector('.tt__b.is-on');
+    var body = on ? on.getAttribute('data-body') : '';
+    var who = on ? on.getAttribute('data-who') : '';
+    if (!body && !who) { ctx.hidden = true; ctx.textContent = ''; return; }
+    ctx.hidden = false;
+    ctx.innerHTML = (body ? esc(body) : '') + (who ? '<span>Started by ' + esc(who) + '</span>' : '');
+  }
+
+  /* Any reader may propose a topic, members included, and every proposal waits for a
+     moderator. A comment joins a conversation; a topic sets one, so it gets read first. */
+  function proposeLayer() {
+    var isMember = state.kind === 'member';
+    var known = state.name || store.get(LS_NAME);
+    openLayer(
+      '<p class="layer__eye">Start a discussion</p>' +
+      '<h2 class="layer__t" id="layerT">What should this page be arguing about?</h2>' +
+      '<p class="layer__p">A moderator reads every new topic before it opens for comments. That holds for members too.</p>' +
+      (isMember ? '' :
+        '<label for="tName">Your name</label><input type="text" id="tName" autocomplete="name" value="' + esc(known) + '" placeholder="How you want to be shown">') +
+      '<label for="tTitle">The question or topic</label>' +
+      '<input type="text" id="tTitle" maxlength="140" placeholder="Is the captive model still worth it below 200 people?">' +
+      '<label for="tBody">Why it matters, in a line or two</label>' +
+      '<textarea id="tBody" placeholder="Optional. Enough context that people know what you are asking."></textarea>' +
+      '<input type="text" class="hp" id="tHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="layer__err" hidden></p>' +
+      '<div class="layer__row"><button class="btn btn--primary" type="button" id="tGo" style="flex:1">Send it to the moderator</button></div>'
+    );
+    $('tGo').addEventListener('click', function () {
+      err('');
+      var payload = { action: 'proposeThread', title: $('tTitle').value, body: $('tBody').value, website: $('tHp').value };
+      var nf = $('tName'); if (nf) payload.display_name = nf.value;
+      call(payload, function (status, j) {
+        if (status === 200 && j.status === 'ok') {
+          if (nf && nf.value) store.set(LS_NAME, nf.value);
+          done('With the moderator', 'Thank you.',
+            j.message || 'A moderator will read your discussion before it opens for comments.');
+        } else {
+          var e2 = (j && j.errors) || {};
+          err(e2.title || e2.display_name || (j && j.message) || 'We could not save that.');
+        }
+      });
+    });
+  }
+
+  function loadComments() {
+    call({ action: 'comments', thread_key: state.thread }, function (status, j) {
+      var t = $('thread');
+      if (status !== 200 || !j.comments) { t.innerHTML = ''; return; }
+      if (!j.comments.length) { t.innerHTML = '<p class="empty">No comments yet. Yours would be the first.</p>'; return; }
+      t.innerHTML = j.comments.map(function (c) {
+        var d = new Date(c.created_at);
+        var when = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        return '<article class="cm' + (c.parent_id ? ' cm--reply' : '') + '">' +
+          '<div class="cm__top"><span class="cm__who">' + esc(c.display_name) + '</span>' +
+          '<span class="cm__tier' + (c.author_kind === 'member' ? ' cm__tier--member' : '') + '">' +
+          (c.author_kind === 'member' ? 'Member' : c.author_kind === 'participant' ? 'Profile' : 'Guest') + '</span>' +
+          '<span class="cm__when">' + when + '</span></div>' +
+          '<p class="cm__body">' + esc(c.body) + '</p>' +
+          (c.parent_id ? '' : '<div class="cm__act"><button type="button" data-reply="' + esc(c.id) +
+            '" data-name="' + esc(c.display_name) + '">Reply</button></div>') +
+          '</article>';
+      }).join('');
+    });
+  }
+
+  // ---------------------------------------------------------------- events
+  $('joinBtn').addEventListener('click', function () { state.replyTo = null; joinLayer(); });
+  var startBtn = $('startBtn');
+  if (startBtn) startBtn.addEventListener('click', proposeLayer);
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var nb = t.closest('[data-notify]');
+    if (nb) { ev.preventDefault(); notifyLayer(nb.getAttribute('data-notify'), nb.getAttribute('data-title')); return; }
+
+    var tb = t.closest('.tt__b');
+    if (tb) {
+      ev.preventDefault();
+      state.thread = tb.getAttribute('data-thread');
+      state.replyTo = null; state.replyName = '';
+      [].forEach.call(document.querySelectorAll('.tt__b'), function (b) { b.classList.toggle('is-on', b === tb); });
+      paintThreadCtx();
+      $('thread').innerHTML = '<p class="empty">Loading.</p>';
+      loadComments();
+      return;
+    }
+
+    var rep = t.closest('[data-reply]');
+    if (rep) { state.replyTo = rep.getAttribute('data-reply'); state.replyName = rep.getAttribute('data-name'); joinLayer(); return; }
+
+    var head = t.closest('.q__head');
+    if (head) {
+      var open = head.parentNode.classList.toggle('is-open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+
+    var opt = t.closest('.opt');
+    if (opt && !opt.disabled) {
+      var qid = opt.getAttribute('data-q');
+      [].forEach.call(opt.parentNode.querySelectorAll('.opt'), function (b) { b.disabled = true; });
+      call({ action: 'vote', question_id: qid, option_key: opt.getAttribute('data-o') }, function (status, j) {
+        if (status === 200 && j.results) {
+          if (j.guestToken) store.set(LS_GUEST, j.guestToken);
+          for (var i = 0; i < state.questions.length; i++) {
+            if (state.questions[i].question_id === qid) {
+              if (!state.questions[i].voted) state.answered += 1;
+              state.questions[i].voted = true;
+              state.questions[i].results = j.results;
+              break;
+            }
+          }
+          paint();
+          var now = document.getElementById('q-' + qid);
+          if (now) { now.classList.add('is-open'); now.querySelector('.q__head').setAttribute('aria-expanded', 'true'); }
+        } else {
+          [].forEach.call(document.querySelectorAll('[data-q="' + qid + '"]'), function (b) { b.disabled = false; });
+        }
+      });
+      return;
+    }
+
+    var fb = t.closest('.khub__filters button');
+    if (fb) {
+      state.filter = fb.getAttribute('data-city');
+      [].forEach.call(fb.parentNode.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', b === fb ? 'true' : 'false');
+      });
+      applyFilter();
+    }
+  });
+
+  // ---------------------------------------------------------------- Firebase
+  try {
+    firebase.initializeApp({
+      apiKey: 'AIzaSyDBiZl1CSAbqLQiqZJucrycWlxqbdeV_8w',
+      authDomain: 'gccpros-9aadb.firebaseapp.com',
+      projectId: 'gccpros-9aadb'
+    });
+    firebase.auth().onAuthStateChanged(function (u) {
+      if (!u) { idToken = null; return; }
+      u.getIdToken().then(function (tk) {
+        idToken = tk;
+        if (state.loaded) loadPoll();
+        loadComments();
+      });
+    });
+  } catch (e) { /* guests and quick profiles still work, which is most of the page */ }
+
+  /* The survey, the chart and the thread all draw on arrival: the survey is the reason most
+     people are here, so it is not hidden behind a click. Nothing asks the reader for anything
+     until they choose to act: the vote gate and the overlay do that work. */
+  drawCities();
+  loadPoll();
+  loadThreads();
+  loadComments();
 })();
 </script>
 </body>

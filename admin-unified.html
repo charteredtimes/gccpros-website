@@ -623,6 +623,7 @@ td.actions { white-space:nowrap; }
     <button class="tab active" onclick="khTab(event,'people')">Profiles</button>
     <button class="tab" onclick="khTab(event,'notify')">Report waiting lists</button>
     <button class="tab" onclick="khTab(event,'queue')">Comment queue</button>
+    <button class="tab" onclick="khTab(event,'topics')">Proposed topics</button>
   </div>
 
   <div id="kh-stats" class="kh-stats"></div>
@@ -664,6 +665,22 @@ td.actions { white-space:nowrap; }
       </div>
     </div>
     <div id="kh-queue-box"><p class="loading">Loading&hellip;</p></div>
+  </div>
+
+  <div id="kh-topics" class="kh-pane" style="display:none;">
+    <div class="panel-head"><h2>Proposed discussion topics</h2>
+      <div class="panel-actions">
+        <select id="kh-tstatus" onchange="khLoadTopics()">
+          <option value="pending">Waiting for a decision</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="hidden">Hidden</option>
+        </select>
+        <button onclick="khLoadTopics()">Refresh</button>
+      </div>
+    </div>
+    <p class="kh-mini">Discussions readers asked to start on /research. Nothing here is visible on the site, and nobody can comment on it, until you approve it. Approving opens it for comments straight away.</p>
+    <div id="kh-topics-box"><p class="loading">Loading&hellip;</p></div>
   </div>
 </div>
 
@@ -877,7 +894,7 @@ function pickDomain(name) {
 }
 
 /* ---------------------------------------------------------------------------
-   Knowledge Hub (/gcc-knowledge-hub)
+   Research engagement (/research)
    Reads through the research-engage function rather than Supabase directly: the
    research_* tables have their grants revoked from anon, so the service key is the
    only way in and that key must never reach this page. Same X-Admin-Key the rest of
@@ -899,12 +916,13 @@ const KH_STUDY_NAMES = {
 };
 
 function khTab(ev, which) {
-  ['people','notify','queue'].forEach(p => {
+  ['people','notify','queue','topics'].forEach(p => {
     document.getElementById('kh-' + p).style.display = (p === which) ? '' : 'none';
   });
   [].forEach.call(ev.target.parentNode.querySelectorAll('.tab'), b => b.classList.remove('active'));
   ev.target.classList.add('active');
   if (which === 'queue') khLoadQueue();
+  if (which === 'topics') khLoadTopics();
 }
 
 async function khPost(action, extra) {
@@ -1010,6 +1028,42 @@ async function khLoadQueue() {
 
 async function khModerate(id, decision) {
   try { await khPost('adminModerate', { ids: [id], decision: decision, by: 'admin-unified' }); khLoadQueue(); }
+  catch (e) { alert('Could not save that: ' + e.message); }
+}
+
+/* Topics readers asked to start. Approving one opens it for comments on /research
+   immediately: until then the site will not list it and the server refuses comments on it,
+   so there is no window where an unreviewed topic quietly collects replies. */
+async function khLoadTopics() {
+  const box = document.getElementById('kh-topics-box');
+  const st = document.getElementById('kh-tstatus').value;
+  box.innerHTML = '<p class="loading">Loading\u2026</p>';
+  try {
+    const r = await fetch(KH_URL + '?action=adminThreads&status=' + encodeURIComponent(st) + '&_t=' + Date.now(),
+      { method: 'POST', headers: { 'content-type': 'application/json', 'X-Admin-Key': ADMIN_KEY },
+        body: JSON.stringify({ action: 'adminThreads' }) });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error === 'unauthorized' ? 'Admin key refused' : (j.error || ('HTTP ' + r.status)));
+    const rows = j.rows || [];
+    if (!rows.length) { box.innerHTML = '<p class="loading">Nothing here.</p>'; return; }
+    box.innerHTML = '<table><thead><tr><th>Who</th><th>Topic</th><th>Proposed</th><th>Decision</th></tr></thead><tbody>' +
+      rows.map(t => '<tr>' +
+        '<td><b>' + khEsc(t.display_name) + '</b><br><span class="kh-tag">' + khEsc(t.author_kind) + '</span></td>' +
+        '<td><b>' + khEsc(t.title) + '</b>' +
+          (t.body ? '<br>' + khEsc(t.body) : '') +
+          '<br><span class="kh-mini">/research thread key: ' + khEsc(t.thread_key) + '</span></td>' +
+        '<td>' + khEsc(khDate(t.created_at)) + '</td>' +
+        '<td>' +
+          (t.status !== 'approved' ? '<button onclick="khThread(\'' + t.id + '\',\'approved\')">Approve</button> ' : '') +
+          (t.status !== 'rejected' ? '<button onclick="khThread(\'' + t.id + '\',\'rejected\')">Reject</button> ' : '') +
+          (t.status !== 'hidden' ? '<button onclick="khThread(\'' + t.id + '\',\'hidden\')">Hide</button>' : '') +
+        '</td></tr>').join('') + '</tbody></table>';
+  } catch (e) { box.innerHTML = '<p class="err">Could not load the topics: ' + khEsc(e.message) + '</p>'; }
+}
+
+async function khThread(id, decision) {
+  if (decision === 'approved' && !confirm('Approve this topic? It appears on /research straight away and anyone can comment on it.')) return;
+  try { await khPost('adminThreadModerate', { ids: [id], decision: decision, by: 'admin-unified' }); khLoadTopics(); }
   catch (e) { alert('Could not save that: ' + e.message); }
 }
 
