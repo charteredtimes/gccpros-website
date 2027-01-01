@@ -1,9 +1,20 @@
 <!DOCTYPE html>
 <!-- GCCPROs Unified Admin Console · build: admin-unified-2026-05-22-v16-deleted-archive
-     One page for everything: Database (credits + history), Opportunities
-     (jobs / apps / partners / referrals / users with smart-merge + Excel),
-     Community (insider + council applications). Three large domain cards;
-     click one to switch the workspace. Single sign-in.
+     One page for everything, as eight domain cards; click one to switch the
+     workspace. Single sign-in.
+
+     Database (credits + history), Opportunities (jobs / apps / partners /
+     referrals / users with smart-merge + Excel), Community (insider + council
+     applications), Book orders, Consulting leads, Event RSVPs, Newsletter, and
+     Research.
+
+     Research covers everything behind /research in one place: profiles,
+     report waiting lists, the comment queue, proposed discussions and the
+     member activity log. It was two cards, "Research Activity" and "Knowledge
+     Hub", until 2 Jan 2027; the hub name was retired on the site itself when
+     that page was merged into /research, and the split meant the people on the
+     page and what they did on it were two places to look.
+
      EVERYTHING export auto-prunes 100%-blank columns. -->
 <html lang="en">
 <head>
@@ -215,17 +226,14 @@ td.actions { white-space:nowrap; }
         <p>GCC Intelligence subscribers from the homepage: name, work email, LinkedIn profile and stated interests.</p>
         <div class="pills"><span>Name</span><span>LinkedIn</span><span>Interests</span></div>
       </div>
+      <!-- One card for /research. It was two, "Research Activity" and "Knowledge Hub", which
+           split a single page across two places in this portal: the people who signed up on it
+           sat under a name the site itself retired when the hub was merged into /research. -->
       <div class="domain-card research" onclick="pickDomain('research')" id="card-research">
       <div class="icon">&#128218;</div>
-      <h2>Research Activity</h2>
-      <p>Member activity in the gated Research &amp; Intelligence hub: sign-ins, tile &amp; document opens, and assistant questions.</p>
-      <div class="pills"><span>Views</span><span>Docs</span><span>Bot asks</span></div>
-    </div>
-    <div class="domain-card khub" onclick="pickDomain('khub')" id="card-khub">
-      <div class="icon">&#127891;</div>
-      <h2>Knowledge Hub</h2>
-      <p>Everyone who signed up on the GCC Knowledge Hub: quick profiles with LinkedIn, report waiting lists, and the comment queue.</p>
-      <div class="pills"><span>Profiles</span><span>Waiting lists</span><span>Moderation</span></div>
+      <h2>Research</h2>
+      <p>Everything behind /research: quick profiles with LinkedIn, report waiting lists, the comment queue, proposed discussions, and member activity in the gated reports.</p>
+      <div class="pills"><span>Profiles</span><span>Waiting lists</span><span>Moderation</span><span>Activity</span></div>
     </div>
   </div>
 
@@ -602,21 +610,21 @@ td.actions { white-space:nowrap; }
   <div id="nl-box"><p class="loading">Loading&hellip;</p></div>
 </div>
 
-<!-- KNOWLEDGE HUB DOMAIN -->
-<div id="domain-khub" class="domain-section" style="display:none;">
+<!-- RESEARCH DOMAIN: /research, everything behind it -->
+<div id="domain-research" class="domain-section" style="display:none;">
   <style>
-    #domain-khub table{width:100%;border-collapse:collapse;font-size:12.5px}
-    #domain-khub th{background:#14213D;color:#fff;text-align:left;padding:8px 9px;white-space:nowrap;position:sticky;top:0}
-    #domain-khub td{padding:8px 9px;border-bottom:1px solid #e5e9f0;vertical-align:top;max-width:300px;word-break:break-word}
-    #domain-khub tr:nth-child(even) td{background:#f8fbff}
-    #domain-khub .kh-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#EEF5FF;color:#125BD0;border:1px solid #CFE2FB}
-    #domain-khub .kh-tag.warn{background:#FBEAEC;color:#A32433;border-color:#F0CED3}
-    #domain-khub .kh-tag.ok{background:#E8F1EF;color:#2E6F66;border-color:#CADFD9}
-    #domain-khub .kh-stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-    #domain-khub .kh-stat{flex:1;min-width:130px;padding:12px 14px;border:1px solid #e5e9f0;border-radius:10px;background:#fff}
-    #domain-khub .kh-stat b{display:block;font-size:21px;color:#14213D;line-height:1.1}
-    #domain-khub .kh-stat span{font-size:11.5px;color:#667085;text-transform:uppercase;letter-spacing:.07em}
-    #domain-khub .kh-mini{font-size:11.5px;color:#667085}
+    #domain-research table{width:100%;border-collapse:collapse;font-size:12.5px}
+    #domain-research th{background:#14213D;color:#fff;text-align:left;padding:8px 9px;white-space:nowrap;position:sticky;top:0}
+    #domain-research td{padding:8px 9px;border-bottom:1px solid #e5e9f0;vertical-align:top;max-width:300px;word-break:break-word}
+    #domain-research tr:nth-child(even) td{background:#f8fbff}
+    #domain-research .kh-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#EEF5FF;color:#125BD0;border:1px solid #CFE2FB}
+    #domain-research .kh-tag.warn{background:#FBEAEC;color:#A32433;border-color:#F0CED3}
+    #domain-research .kh-tag.ok{background:#E8F1EF;color:#2E6F66;border-color:#CADFD9}
+    #domain-research .kh-stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+    #domain-research .kh-stat{flex:1;min-width:130px;padding:12px 14px;border:1px solid #e5e9f0;border-radius:10px;background:#fff}
+    #domain-research .kh-stat b{display:block;font-size:21px;color:#14213D;line-height:1.1}
+    #domain-research .kh-stat span{font-size:11.5px;color:#667085;text-transform:uppercase;letter-spacing:.07em}
+    #domain-research .kh-mini{font-size:11.5px;color:#667085}
   </style>
 
   <div class="tabs">
@@ -624,12 +632,13 @@ td.actions { white-space:nowrap; }
     <button class="tab" onclick="khTab(event,'notify')">Report waiting lists</button>
     <button class="tab" onclick="khTab(event,'queue')">Comment queue</button>
     <button class="tab" onclick="khTab(event,'topics')">Proposed topics</button>
+    <button class="tab" onclick="khTab(event,'activity')">Member activity</button>
   </div>
 
   <div id="kh-stats" class="kh-stats"></div>
 
   <div id="kh-people" class="kh-pane">
-    <div class="panel-head"><h2>Knowledge Hub profiles</h2>
+    <div class="panel-head"><h2>Research profiles</h2>
       <div class="panel-actions">
         <input type="search" id="kh-search" placeholder="Search name, email or LinkedIn" oninput="khRenderPeople()">
         <button onclick="khLoad(true)">Refresh</button>
@@ -682,9 +691,11 @@ td.actions { white-space:nowrap; }
     <p class="kh-mini">Discussions readers asked to start on /research. Nothing here is visible on the site, and nobody can comment on it, until you approve it. Approving opens it for comments straight away.</p>
     <div id="kh-topics-box"><p class="loading">Loading&hellip;</p></div>
   </div>
-</div>
 
-<div id="domain-research" class="domain-section" style="display:none;">
+  <!-- The member activity log. It was its own domain card next to this one, which meant the
+       people on /research and what they did on /research were two different places to look.
+       Same panes, same tab strip; only the wrapper went. -->
+  <div id="kh-activity" class="kh-pane" style="display:none;">
     <style>
       #research-box table{width:100%;border-collapse:collapse;font-size:12.5px}
       #research-box th{background:#14213D;color:#fff;text-align:left;padding:8px 9px;white-space:nowrap;position:sticky;top:0}
@@ -692,17 +703,17 @@ td.actions { white-space:nowrap; }
       #research-box tr:nth-child(even) td{background:#f8fbff}
       #research-box .pill-ev{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#EEF5FF;color:#125BD0;border:1px solid #CFE2FB}
     </style>
-    <div class="card">
-      <h3>Research &amp; Intelligence &middot; Member Activity Log</h3>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 8px">
-        <button class="btn" onclick="loadResearch()">&#8635; Refresh</button>
-        <button class="btn" onclick="exportResearch()">&#128202; Export CSV</button>
-        <input type="text" id="research-q" placeholder="Filter email, event, detail" oninput="renderResearch()" style="flex:1;min-width:200px;padding:8px 11px;border:1px solid #d9dee7;border-radius:8px">
-        <span id="research-stats" style="font-size:13px;color:#5B6B84"></span>
+    <div class="panel-head"><h2>Member activity</h2>
+      <div class="panel-actions">
+        <input type="search" id="research-q" placeholder="Filter email, event, detail" oninput="renderResearch()">
+        <button onclick="loadResearch()">Refresh</button>
+        <button onclick="exportResearch()">Export CSV</button>
       </div>
-      <div id="research-box" style="overflow:auto;max-height:70vh"><p class="loading">Click Refresh to load.</p></div>
     </div>
+    <p class="kh-mini">Sign-ins, tile and document opens, and assistant questions inside the gated reports. <span id="research-stats"></span></p>
+    <div id="research-box" style="overflow:auto;max-height:70vh"><p class="loading">Click Refresh to load.</p></div>
   </div>
+</div>
 
   <!-- BOOK ORDERS DOMAIN -->
   <div id="domain-book" class="domain-section" style="display:none;">
@@ -880,7 +891,7 @@ function showGateResult(msg, ok) { const r = document.getElementById('gate-resul
 
 function pickDomain(name) {
   CURRENT_DOMAIN = name;
-  ['database','opportunities','community','book','consult','rsvp','research','newsletter','khub'].forEach(d => {
+  ['database','opportunities','community','book','consult','rsvp','research','newsletter'].forEach(d => {
     document.getElementById('card-' + d).classList.toggle('active', d === name);
     document.getElementById('domain-' + d).style.display = (d === name) ? '' : 'none';
   });
@@ -888,9 +899,11 @@ function pickDomain(name) {
   if (name === 'book' && !BOOK_ROWS.length) loadBookOrders();
   if (name === 'consult' && !CONSULT_ROWS.length) loadConsultLeads();
   if (name === 'rsvp' && !RSVP_ROWS.length) loadRSVPs();
-  if (name === 'research' && !RESEARCH_ROWS.length) loadResearch();
-      if (name === 'newsletter' && !NL_ROWS.length) loadNewsletter();
-  if (name === 'khub' && !KH_PEOPLE.length && !KH_NOTIFY.length) khLoad();
+  if (name === 'newsletter' && !NL_ROWS.length) loadNewsletter();
+  /* Research opens on Profiles, so only that tab's data is fetched here. The activity log is
+     the one pane that does not load on open: it is the largest table and the least often
+     wanted, so khTab() fetches it the first time the tab is actually clicked. */
+  if (name === 'research' && !KH_PEOPLE.length && !KH_NOTIFY.length) khLoad();
 }
 
 /* ---------------------------------------------------------------------------
@@ -916,13 +929,21 @@ const KH_STUDY_NAMES = {
 };
 
 function khTab(ev, which) {
-  ['people','notify','queue','topics'].forEach(p => {
+  ['people','notify','queue','topics','activity'].forEach(p => {
     document.getElementById('kh-' + p).style.display = (p === which) ? '' : 'none';
   });
   [].forEach.call(ev.target.parentNode.querySelectorAll('.tab'), b => b.classList.remove('active'));
   ev.target.classList.add('active');
+  /* The profile and waiting-list panes are already in memory from khLoad(); these three fetch
+     their own. Activity is fetched once, on the first visit to the tab, rather than on every
+     click: it is the biggest of the tables and re-pulling it on each tab change is wasteful. */
   if (which === 'queue') khLoadQueue();
   if (which === 'topics') khLoadTopics();
+  if (which === 'activity' && !RESEARCH_ROWS.length) loadResearch();
+  /* The stat strip describes the people on the page, not the activity log, so it would read as
+     a caption on the wrong table. */
+  const st = document.getElementById('kh-stats');
+  if (st) st.style.display = (which === 'activity') ? 'none' : '';
 }
 
 async function khPost(action, extra) {
