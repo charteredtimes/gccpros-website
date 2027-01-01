@@ -407,13 +407,38 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 @media (max-width:880px) {.khub .mast__body {grid-template-columns:minmax(0,1fr);align-items:start}}
 
 /* the figure strip, the first thing that should land */
-.khub .figs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(50%,142px),1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
-.khub .fig {padding:15px 4px 17px;background:var(--bg);text-align:left}
-.khub .fig b {display:block;font-family:var(--serif);font-size:clamp(23px,2.9vw,34px);line-height:1;letter-spacing:-.03em;color:var(--brand);font-weight:700}
-.khub .fig span {display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
-/* Five figures over two columns leaves the last one beside an empty cell, which is the exact
+.khub .figs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.khub .fig {padding:19px 4px 21px;background:var(--bg);text-align:left}
+.khub .fig b {display:block;font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1;letter-spacing:-.03em;color:var(--brand);font-weight:700}
+/* DIRECT child only. A live figure is <b><span data-stat="world">, so a descendant selector
+   here also caught the number inside the b and painted it at the label's mono size: every
+   figure in this strip was rendering at 10px mono instead of the serif size set above, which
+   is why the strip read as unlabelled small print. The second rule keeps the slot on the b's
+   own type no matter what else is added later. */
+.khub .fig > span {display:block;margin-top:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.khub .fig b span {font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;display:inline}
+/* Three figures over two columns leaves the last one beside an empty cell, which is the exact
    blankness this page is trying to avoid. Let it take the full width instead. */
 @media (max-width:560px) {.khub .figs {grid-template-columns:repeat(2,minmax(0,1fr))}.khub .fig:last-child {grid-column:1/-1}}
+
+/* content types: what a reader can actually get here. Dark against the light masthead so the
+   strip reads as a band of its own rather than more of the figure row. */
+.khub .ctypes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:20px;background:rgba(168,198,230,.3);border:1px solid rgba(168,198,230,.34);border-radius:var(--r-lg);overflow:hidden}
+.khub .ctype {position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px 16px 19px;background:linear-gradient(162deg,#14294A 0%,#0B1526 100%);color:#fff;text-align:left;text-decoration:none;border:0;font:inherit;cursor:pointer;transition:background .22s var(--ease)}
+.khub .ctype:hover {background:linear-gradient(162deg,#1C3A64 0%,#102B4C 100%)}
+.khub .ctype:focus-visible {outline:2px solid var(--ice);outline-offset:-3px}
+.khub .ctype__ic {display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:rgba(168,198,230,.17);color:#9DC0EE;flex:none}
+.khub .ctype__ic svg {width:17px;height:17px}
+.khub .ctype__s {display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#9DC0EE}
+.khub .ctype__s--live {color:#6EDFAE}
+.khub .ctype__s--live i {width:6px;height:6px;border-radius:50%;background:currentColor;animation:ctpulse 2.2s var(--ease) infinite}
+@keyframes ctpulse {0%,100% {opacity:1} 50% {opacity:.32}}
+.khub .ctype__s--soon {color:rgba(206,223,240,.7)}
+.khub .ctype__t {font-family:var(--serif);font-size:15.5px;line-height:1.26;font-weight:700;letter-spacing:-.015em;color:#fff}
+.khub .ctype__d {font-size:12.5px;line-height:1.52;color:rgba(206,223,240,.78)}
+@media (prefers-reduced-motion:reduce) {.khub .ctype__s--live i {animation:none}}
+@media (max-width:860px) {.khub .ctypes {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px) {.khub .ctypes {grid-template-columns:minmax(0,1fr)}.khub .ctype {flex-direction:row;flex-wrap:wrap;align-items:center}.khub .ctype__t {width:100%}}
 
 /* ---------- section rules ---------- */
 .khub .sec-rule {display:flex;align-items:baseline;gap:13px;padding-bottom:9px;border-bottom:1px solid var(--ink);margin-bottom:clamp(18px,2.4vw,28px)}
@@ -530,7 +555,39 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .khub__filters {display:flex;gap:6px;flex-wrap:wrap}
 .khub .khub__filters button {min-height:32px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font:700 12px var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .khub .khub__filters button[aria-pressed="true"] {background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ---------- the question deck: one question at a time, in a square ---------- */
+.khub .qview {display:flex;gap:0;margin-left:auto;border:1.5px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--surface)}
+.khub .qview button {min-height:32px;padding:6px 13px;border:0;background:transparent;font:700 12px/1 var(--sans);color:var(--muted);cursor:pointer;transition:background .16s var(--ease),color .16s var(--ease)}
+.khub .qview button[aria-pressed="true"] {background:var(--brand);color:#fff}
+/* capped and centred: the stage is square, so letting it run the full width of the panel made
+   it 739px tall on a wide screen and pushed its own Back and Next controls off a laptop
+   viewport. 560 keeps the square whole and the controls reachable without scrolling. */
+.khub .qdeck {display:grid;gap:14px;width:min(100%,560px);margin-inline:auto}
+.khub .qdeck[hidden] {display:none}
+/* square, but min-content lets a long question with five options push it taller rather than
+   spill out of the box */
+.khub .qdeck__stage {position:relative;aspect-ratio:1/1;min-height:min-content;display:flex;flex-direction:column;gap:clamp(12px,1.5vw,18px);padding:clamp(20px,2.8vw,34px);border:1px solid var(--line-2);border-radius:var(--r-lg);background:linear-gradient(168deg,var(--surface) 0%,var(--brand-50) 130%);box-shadow:var(--sh-1);overflow:hidden}
+.khub .qdeck__meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.khub .qdeck__n {font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--brand);font-weight:700}
+.khub .qdeck__city {font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.khub .qdeck__state {margin-left:auto}
+.khub .qdeck__q {font-family:var(--serif);font-size:clamp(19px,2.3vw,27px);line-height:1.22;letter-spacing:-.02em;font-weight:700;color:var(--ink);margin:0}
+.khub .qdeck__body {flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.khub .qdeck__bar {display:flex;align-items:center;gap:12px}
+.khub .qdeck__nav {display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:10px 16px;border:1.5px solid var(--line-2);border-radius:999px;background:var(--surface);font:700 13px/1 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .16s var(--ease),background .16s var(--ease)}
+.khub .qdeck__nav svg {width:15px;height:15px}
+.khub .qdeck__nav:hover:not(:disabled) {border-color:var(--brand);background:var(--brand-50)}
+.khub .qdeck__nav:disabled {opacity:.4;cursor:default}
+.khub .qdeck__nav--next {margin-left:auto;background:var(--brand);border-color:var(--brand);color:#fff}
+.khub .qdeck__nav--next:hover:not(:disabled) {background:var(--brand-600);border-color:var(--brand-600)}
+.khub .qdeck__dots {display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1}
+.khub .qdeck__dot {width:7px;height:7px;border-radius:50%;background:var(--line-2);transition:background .16s var(--ease),transform .16s var(--ease)}
+.khub .qdeck__dot.is-done {background:var(--teal)}
+.khub .qdeck__dot.is-now {background:var(--brand);transform:scale(1.5)}
+@media (max-width:620px) {.khub .qdeck__stage {aspect-ratio:auto}.khub .qdeck__dots {display:none}.khub .qview {margin-left:0}}
+
 .khub .qlist {display:grid;gap:10px}
+.khub .qlist[hidden] {display:none}
 .khub .q {border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:box-shadow .3s var(--ease)}
 .khub .q.is-open {box-shadow:var(--sh-1)}
 .khub .q.is-hidden {display:none}
@@ -602,7 +659,13 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .layer input, .khub .layer textarea {width:100%;padding:11px 13px;border:1.5px solid var(--line-2);border-radius:10px;font:400 15px var(--sans);color:var(--ink);background:var(--surface)}
 .khub .layer input:focus, .khub .layer textarea:focus {outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
 .khub .layer textarea {min-height:116px;resize:vertical;line-height:1.6}
-.khub .layer .hp {position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* the standard visually-hidden clip, not left:-9999px, which can still widen a scrolling
+   panel. A bot fills this; a reader must never see it. */
+.khub .layer .hp {position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.khub .layer__hint {display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.khub .layer__count {font-family:var(--mono);font-size:11px;color:var(--muted);flex:none}
+.khub .layer__count.is-low {color:var(--err)}
+.khub .layer__note {margin:14px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted)}
 .khub .layer__err {margin:11px 0 0;font-size:12.5px;color:var(--err);font-weight:700}
 .khub .layer__row {display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
 .khub .layer__alt {margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
@@ -639,8 +702,17 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .pcard:last-child{border-bottom:0}
 .khub .pcard:hover{background:var(--brand-50)}
 .khub .pcard .cov{aspect-ratio:16/7;border-radius:var(--r);margin-bottom:12px}
-.khub .pcard .cov__t{font-size:clamp(17px,2vw,21px)}
-.khub .pcard .cov__kick{font-size:9px}
+/* colour, not just size: .khub .pcard h3 below sets var(--ink), and a cover title is an h3
+   inside .pcard, so it beat .cov__t on specificity and both covers drew their own title in
+   navy on a navy cover. Three classes here outrank it. */
+.khub .pcard .cov__t{font-size:clamp(18px,2.1vw,23px);color:#fff;text-shadow:0 1px 14px rgba(5,12,24,.6)}
+.khub .pcard .cov__kick{font-size:9.5px;color:rgba(255,255,255,.88)}
+.khub .pcard .cov__art text{font-family:var(--sans)}
+.khub .pcard .cov__art .m{font-family:var(--mono)}
+/* the art now carries real figures on the right, so the title keeps to the left half and the
+   two can never sit on top of each other */
+.khub .pcard .cov__lay{max-width:52%}
+@media (max-width:980px){.khub .pcard .cov__lay{max-width:60%}}
 .khub .pcard__chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .khub .pcard h3{font-family:var(--serif);font-size:16.5px;line-height:1.3;margin:0 0 6px;color:var(--ink)}
 .khub .pcard p{margin:0 0 11px;font-size:13.5px;line-height:1.58;color:var(--ink-2)}
@@ -706,7 +778,7 @@ try{
   window.__auth=firebase.auth();
 }catch(e){ window.__authErr=e&&e.message; }
 </script>
-<script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/research#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/research&quot;,&quot;name&quot;:&quot;GCC Research, State Policies &amp; GCC Industry @ 2030&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.gccpros.com/research#webpage","url":"https://www.gccpros.com/research","name":"GCC Research, State Policies & GCC Industry @ 2030","inLanguage":"en-IN","dateModified":"2027-01-01","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
+<script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;https://www.gccpros.com/research#webpage&quot;,&quot;url&quot;:&quot;https://www.gccpros.com/research&quot;,&quot;name&quot;:&quot;GCC Research, State Policies &amp; GCC Industry @ 2030&quot;,&quot;inLanguage&quot;:&quot;en-IN&quot;,&quot;dateModified&quot;:&quot;{{updated_iso}}&quot;,&quot;isPartOf&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#website&quot;},&quot;publisher&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;},&quot;author&quot;:{&quot;@id&quot;:&quot;https://www.gccpros.com/#org&quot;}}">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.gccpros.com/research#webpage","url":"https://www.gccpros.com/research","name":"GCC Research, State Policies & GCC Industry @ 2030","inLanguage":"en-IN","dateModified":"2027-01-02","isPartOf":{"@id":"https://www.gccpros.com/#website"},"publisher":{"@id":"https://www.gccpros.com/#org"},"author":{"@id":"https://www.gccpros.com/#org"}}</script>
 <script type="application/ld+json" data-stat-tpl="{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;FAQPage&quot;,&quot;mainEntity&quot;:[{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;What research does GCCPROs publish?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;Original research on the GCC industry, drawn from the verified database of {{world}} centres: the book GCC Industry @ 2030, the GCC Wave Report, state GCC policy handbooks written in plain English, and city and industry breakdowns.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;What is GCC Industry @ 2030?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;A practitioner’s outlook on where India’s GCC industry is headed: talent, technology, cities and operating models. It was unveiled on stage at the GCC Leadership Summit in Pune in August 2026, in the presence of the Chief Minister of Maharashtra. It can be ordered as a physical copy, and members read it in the browser.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;Are the state GCC policy handbooks free?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;The handbooks summarise each state’s GCC policy in plain English, without the legal drafting. Members of the research library read them in full in the browser.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;Can I cite GCCPROs research?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;Yes, with attribution. Cite the page and the date it carries, for example: GCCPROs, \&quot;How many GCCs are there in India?\&quot;, 22 September 2026. Every figure is rebuilt from the live database nightly and carries the date shown.&quot;}},{&quot;@type&quot;:&quot;Question&quot;,&quot;name&quot;:&quot;Who writes the research?&quot;,&quot;acceptedAnswer&quot;:{&quot;@type&quot;:&quot;Answer&quot;,&quot;text&quot;:&quot;The GCCPROs research team, working from the verified database. More about who we are.&quot;}}]}">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What research does GCCPROs publish?","acceptedAnswer":{"@type":"Answer","text":"Original research on the GCC industry, drawn from the verified database of 4,815 centres: the book GCC Industry @ 2030, the GCC Wave Report, state GCC policy handbooks written in plain English, and city and industry breakdowns."}},{"@type":"Question","name":"What is GCC Industry @ 2030?","acceptedAnswer":{"@type":"Answer","text":"A practitioner’s outlook on where India’s GCC industry is headed: talent, technology, cities and operating models. It was unveiled on stage at the GCC Leadership Summit in Pune in August 2026, in the presence of the Chief Minister of Maharashtra. It can be ordered as a physical copy, and members read it in the browser."}},{"@type":"Question","name":"Are the state GCC policy handbooks free?","acceptedAnswer":{"@type":"Answer","text":"The handbooks summarise each state’s GCC policy in plain English, without the legal drafting. Members of the research library read them in full in the browser."}},{"@type":"Question","name":"Can I cite GCCPROs research?","acceptedAnswer":{"@type":"Answer","text":"Yes, with attribution. Cite the page and the date it carries, for example: GCCPROs, \"How many GCCs are there in India?\", 22 September 2026. Every figure is rebuilt from the live database nightly and carries the date shown."}},{"@type":"Question","name":"Who writes the research?","acceptedAnswer":{"@type":"Answer","text":"The GCCPROs research team, working from the verified database. More about who we are."}}]}</script>
 </head>
 <body class="gp" data-line="intel">
@@ -780,7 +852,7 @@ try{
       <div class="mast__kick">
         <span class="mast__name">GCC Research</span>
         <span class="mast__meta">Surveys &middot; Rankings &middot; Policy</span>
-        <span class="mast__meta" style="margin-left:auto"><b>Updated</b> <time data-updated datetime="2027-01-01">1 January 2027</time></span>
+        <span class="mast__meta" style="margin-left:auto"><b>Updated</b> <time data-updated datetime="2027-01-02">2 January 2027</time></span>
       </div>
       <div class="mast__body">
         <h1>From the research lens of<br><em>practitioners</em>, not news makers.</h1>
@@ -790,8 +862,34 @@ try{
         <div class="fig"><b><span data-stat="world">4,815</span></b><span>Verified centres</span></div>
         <div class="fig"><b><span data-stat="countries">63</span></b><span>Countries</span></div>
         <div class="fig"><b><span data-stat="india">2,528</span></b><span>In India</span></div>
-        <div class="fig"><b>19</b><span>Survey questions</span></div>
-        <div class="fig"><b>50</b><span>Ranked worldwide</span></div>
+      </div>
+      <!-- What a reader can actually get here. This replaced two figures, 19 survey questions
+           and 50 ranked worldwide, which only restated what the sections below already say. -->
+      <div class="ctypes">
+        <a class="ctype" href="#survey">
+          <span class="ctype__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg></span>
+          <span class="ctype__s ctype__s--live"><i></i>Live now</span>
+          <span class="ctype__t">Live surveys of GCC CXOs</span>
+          <span class="ctype__d">Nineteen questions. Answer one, see how the leaders answered it.</span>
+        </a>
+        <a class="ctype" href="#library">
+          <span class="ctype__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg></span>
+          <span class="ctype__s ctype__s--out">Out now</span>
+          <span class="ctype__t">Research reports</span>
+          <span class="ctype__d">The Global 50 ranking and the GCC Wave Report.</span>
+        </a>
+        <a class="ctype" href="#library">
+          <span class="ctype__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 12h8M8 16h5"/></svg></span>
+          <span class="ctype__s ctype__s--out">Out now</span>
+          <span class="ctype__t">Whitepapers and policy guides</span>
+          <span class="ctype__d">State benefit handbooks, read in full on the page.</span>
+        </a>
+        <button class="ctype" type="button" data-notify="gcc-podcast-2027" data-title="The GCCPROs podcast">
+          <span class="ctype__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>
+          <span class="ctype__s ctype__s--soon">Coming 2027</span>
+          <span class="ctype__t">Podcasts</span>
+          <span class="ctype__d">The people who built the industry, on the record.</span>
+        </button>
       </div>
     </div>
   </section>
@@ -809,7 +907,7 @@ try{
         <!-- the survey -->
         <div class="panel">
           <div class="panel__h">
-            <span class="chip chip--survey">Original research &middot; Pune and Hyderabad, 2026</span>
+            <span class="chip chip--survey">Original research</span>
             <h2>Nineteen questions. Answer one, see how GCC leaders answered it.</h2>
             <p>We put these to GCC leaders at our summits. They answered anonymously, in the session, on the day. The figures for a question stay hidden until you have answered that one, which is the only way the comparison means anything.</p>
           </div>
@@ -823,8 +921,28 @@ try{
                 <button type="button" data-city="Hyderabad" aria-pressed="false">Hyderabad</button>
                 <button type="button" data-city="todo" aria-pressed="false">Not answered</button>
               </span>
+              <span class="qview" role="group" aria-label="How to show the questions">
+                <button type="button" data-view="deck" aria-pressed="true">One at a time</button>
+                <button type="button" data-view="list" aria-pressed="false">See all</button>
+              </span>
             </div>
-            <div class="qlist" id="qlist"><p class="empty">Loading the questions.</p></div>
+            <!-- One question at a time. The same .opt buttons as the list, so a vote travels the
+                 same path and the per-question gate is unchanged. -->
+            <div class="qdeck" id="qdeck">
+              <div class="qdeck__stage" id="qdeckStage"><p class="empty">Loading the questions.</p></div>
+              <div class="qdeck__bar">
+                <button class="qdeck__nav" type="button" data-deck="prev" aria-label="Previous question">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+                  <span>Back</span>
+                </button>
+                <div class="qdeck__dots" id="qdeckDots" aria-hidden="true"></div>
+                <button class="qdeck__nav qdeck__nav--next" type="button" data-deck="next">
+                  <span>Next question</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="qlist" id="qlist" hidden><p class="empty">Loading the questions.</p></div>
           </div>
         </div>
 
@@ -870,18 +988,28 @@ try{
           <!-- Global 50 -->
           <a class="pcard" href="/global50">
             <div class="cov cov--g50">
-              <svg class="cov__art" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
-                <g fill="#A8C6E6" opacity=".34">
-                  <rect x="0" y="12" width="208" height="8" rx="4"/>
-                  <rect x="0" y="28" width="186" height="8" rx="4"/>
-                  <rect x="0" y="44" width="163" height="8" rx="4"/>
-                  <rect x="0" y="60" width="141" height="8" rx="4"/>
-                  <rect x="0" y="76" width="122" height="8" rx="4"/>
-                  <rect x="0" y="92" width="104" height="8" rx="4"/>
-                </g>
-                <g fill="#CEDFF0">
-                  <rect x="0" y="12" width="208" height="8" rx="4"/>
-                  <rect x="0" y="28" width="186" height="8" rx="4"/>
+              <!-- The real top five, with the figures the ranking actually publishes. The viewBox
+                   is 240x105 because the cover is 16/7: at 8/5 the slice cropped the lower rows.
+                   Everything sits right of x=122 so the badge and the title keep their own space. -->
+              <svg class="cov__art" viewBox="0 0 240 105" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <text class="m" x="126" y="13.5" font-size="4.9" letter-spacing=".9" fill="#9DC0EE" opacity=".92">TOP FIVE BY PEOPLE</text>
+                <line x1="126" y1="17" x2="230" y2="17" stroke="#9DC0EE" stroke-width=".6" opacity=".34"/>
+                <g font-size="5.9">
+                  <rect x="126" y="21.5" width="70" height="9.4" rx="2" fill="#3D6FBF"/>
+                  <text x="129" y="28.2" fill="#fff" font-weight="600">JPMorgan Chase</text>
+                  <text class="m" x="230" y="28.2" text-anchor="end" fill="#DCE9F8" font-weight="700">55,000</text>
+                  <rect x="126" y="33.9" width="59" height="9.4" rx="2" fill="#3663AE"/>
+                  <text x="129" y="40.6" fill="#fff" font-weight="600">HSBC</text>
+                  <text class="m" x="230" y="40.6" text-anchor="end" fill="#DCE9F8" font-weight="700">46,410</text>
+                  <rect x="126" y="46.3" width="42" height="9.4" rx="2" fill="#2F5DA8"/>
+                  <text x="129" y="53" fill="#fff" font-weight="600">Citigroup</text>
+                  <text class="m" x="230" y="53" text-anchor="end" fill="#CBDDF2" font-weight="700">33,000</text>
+                  <rect x="126" y="58.7" width="42" height="9.4" rx="2" fill="#2F5DA8" opacity=".82"/>
+                  <text x="129" y="65.4" fill="#fff" font-weight="600">Optum</text>
+                  <text class="m" x="230" y="65.4" text-anchor="end" fill="#CBDDF2" font-weight="700">33,000</text>
+                  <rect x="126" y="71.1" width="40" height="9.4" rx="2" fill="#2F5DA8" opacity=".66"/>
+                  <text x="129" y="77.8" fill="#fff" font-weight="600">Barclays</text>
+                  <text class="m" x="230" y="77.8" text-anchor="end" fill="#CBDDF2" font-weight="700">31,319</text>
                 </g>
               </svg>
               <span class="cov__scrim"></span>
@@ -899,15 +1027,27 @@ try{
           <!-- GCC Industry @ 2030 -->
           <a class="pcard" href="#library">
             <div class="cov cov--book">
-              <svg class="cov__art" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
-                <g stroke="#A8C6E6" fill="none" stroke-width="1.5" opacity=".42">
-                  <path d="M-10 124 Q 60 106 120 112 T 250 92"/>
-                  <path d="M-10 108 Q 60 88 120 96 T 250 74"/>
-                  <path d="M-10 92 Q 60 70 120 80 T 250 56"/>
-                  <path d="M-10 76 Q 60 52 120 64 T 250 38"/>
-                  <path d="M-10 60 Q 60 34 120 48 T 250 20"/>
+              <!-- The book's own subject: India's capability-centre market on its way to $180bn.
+                   240x105 to match the 16/7 cover, with the callout top right so it clears both
+                   the badge on the left and the title below it. -->
+              <svg class="cov__art" viewBox="0 0 240 105" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g2030" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#6EDFAE" stop-opacity=".4"/>
+                    <stop offset="1" stop-color="#6EDFAE" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="#A8E6C6" stroke-width=".45" opacity=".17">
+                  <line x1="0" y1="40" x2="240" y2="40"/>
+                  <line x1="0" y1="60" x2="240" y2="60"/>
+                  <line x1="0" y1="80" x2="240" y2="80"/>
                 </g>
-                <path d="M-10 44 Q 60 16 120 32 T 250 2" stroke="#CEDFF0" stroke-width="2.4" fill="none"/>
+                <path d="M0 92 C 48 89 86 82 120 70 S 192 36 240 26 L240 105 L0 105 Z" fill="url(#g2030)"/>
+                <path d="M0 92 C 48 89 86 82 120 70 S 192 36 240 26" stroke="#6EDFAE" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+                <circle cx="228" cy="28.6" r="2.9" fill="#6EDFAE"/>
+                <circle cx="228" cy="28.6" r="5.6" fill="none" stroke="#6EDFAE" stroke-width=".7" opacity=".45"/>
+                <text x="230" y="17" text-anchor="end" font-size="13.5" font-weight="700" fill="#fff">$180bn</text>
+                <text class="m" x="230" y="23.5" text-anchor="end" font-size="4.4" letter-spacing=".75" fill="#A8E6C6" opacity=".88">INDIA GCC MARKET BY 2030</text>
               </svg>
               <span class="cov__scrim"></span>
               <span class="cov__badge cov__badge--out"><i></i>Out now</span>
@@ -1308,11 +1448,22 @@ try{
   </div>
 </main>
 
-<!-- The single overlay. Built on demand, never part of the landing view. -->
-<div class="layer" id="layer" role="dialog" aria-modal="true" aria-labelledby="layerT">
-  <div class="layer__panel">
-    <button class="layer__x" type="button" id="layerX" aria-label="Close">&times;</button>
-    <div id="layerBody"></div>
+<!-- The single overlay. Built on demand, never part of the landing view.
+
+     The .khub WRAPPER is load-bearing. This sits outside <main>, and all seventeen rules that
+     style it are written as ".khub .layer ...", a descendant selector, so without an ancestor
+     carrying the class none of them matched: labels and fields in every overlay form rendered
+     as raw inline HTML, and ".khub .layer .hp" did not match either, which put the spam
+     honeypot on screen as an unlabelled box. Anything a reader typed there made the server
+     read a real submission as spam and drop it. Putting both classes on the one element does
+     NOT work, since ".khub .layer" needs an ancestor, not a compound. .khub only declares
+     custom properties, so the wrapper changes nothing else. -->
+<div class="khub">
+  <div class="layer" id="layer" role="dialog" aria-modal="true" aria-labelledby="layerT">
+    <div class="layer__panel">
+      <button class="layer__x" type="button" id="layerX" aria-label="Close">&times;</button>
+      <div id="layerBody"></div>
+    </div>
   </div>
 </div>
 
@@ -1761,6 +1912,8 @@ try{
   var LS_GUEST = 'gp_khub_guest', LS_PART = 'gp_khub_participant', LS_NAME = 'gp_khub_name';
 
   var state = { questions: [], kind: 'guest', name: '', answered: 0, total: 19, filter: 'all',
+                /* the survey opens one question at a time; 'list' is the old full roll */
+                view: 'deck', deckIdx: 0, deckStickId: null,
                 replyTo: null, replyName: '', loaded: false,
                 /* which conversation the comment box posts to: the survey thread by default,
                    or a reader topic once a moderator has approved it and a reader picks it */
@@ -2016,8 +2169,11 @@ try{
 
   // ---------------------------------------------------------------- the poll
   function resultsHtml(r) {
+    /* baseline_label arrives as "GCC leaders, Pune 2026"; only the part before the comma is
+       shown, so the legend names who answered without the city and year */
+    var who = String(r.baseline_label || 'GCC leaders').split(',')[0];
     var legend = '<div class="res__legend">' +
-      '<span><i style="background:var(--lead)"></i>' + esc(r.baseline_label) + '</span>' +
+      '<span><i style="background:var(--lead)"></i>' + esc(who) + '</span>' +
       '<span><i style="background:var(--site)"></i>Readers of this page' + (r.live_total ? ' (' + r.live_total + ')' : '') + '</span></div>';
     var rows = r.options.map(function (o) {
       var mine = r.your_choice === o.key;
@@ -2032,27 +2188,94 @@ try{
         '<span class="res__pct">' + o.live_pct + '%</span></div>' +
         '</div></div>';
     }).join('');
+    /* The summit and year used to be named here. They are off the question cards now, so this
+       keeps the part that carries the weight, that leaders answered it live and anonymously,
+       without putting the city and year back under every set of figures. */
     return '<div class="res">' + legend + rows +
-      '<p class="res__foot">Answered by GCC leaders at the ' +
-      esc(String(r.baseline_label).replace('GCC leaders, ', '')) + ' summit. Shares are shown, not head counts.</p></div>';
+      '<p class="res__foot">Answered by GCC leaders at our summit, in the session, on the day. ' +
+      'Shares are shown, not head counts.</p></div>';
   }
 
-  function questionHtml(q) {
-    var city = String(q.baseline_label || '').indexOf('Hyderabad') > -1 ? 'Hyderabad' : 'Pune';
-    var badge = q.voted
+  function qCity(q) { return String(q.baseline_label || '').indexOf('Hyderabad') > -1 ? 'Hyderabad' : 'Pune'; }
+
+  function qState(q) {
+    return q.voted
       ? '<span class="q__state q__state--done"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Answered</span>'
       : '<span class="q__state q__state--todo">Answer to see</span>';
-    var inner = q.voted && q.results ? resultsHtml(q.results)
-      : '<p class="q__ask">Your answer first, then the figures.</p><div class="opts">' +
-        q.options.map(function (o) {
-          return '<button class="opt" type="button" data-q="' + esc(q.question_id) + '" data-o="' + esc(o.key) + '">' +
-            '<span class="opt__k">' + esc(o.key) + '</span><span>' + esc(o.label) + '</span></button>';
-        }).join('') + '</div>';
-    return '<article class="q" id="q-' + esc(q.question_id) + '" data-city="' + city + '" data-voted="' + (q.voted ? '1' : '0') + '">' +
+  }
+
+  /* The options, or the figures once this one has been answered. Shared by both views so the
+     gate has a single implementation: a question without q.voted never renders a result. */
+  function qInner(q) {
+    if (q.voted && q.results) return resultsHtml(q.results);
+    return '<p class="q__ask">Your answer first, then the figures.</p><div class="opts">' +
+      q.options.map(function (o) {
+        return '<button class="opt" type="button" data-q="' + esc(q.question_id) + '" data-o="' + esc(o.key) + '">' +
+          '<span class="opt__k">' + esc(o.key) + '</span><span>' + esc(o.label) + '</span></button>';
+      }).join('') + '</div>';
+  }
+
+  /* data-city drives the filter and stays on the element; it is no longer printed beside the
+     question, which is where it read as clutter. The summit is still named under the figures. */
+  function questionHtml(q) {
+    return '<article class="q" id="q-' + esc(q.question_id) + '" data-city="' + qCity(q) + '" data-voted="' + (q.voted ? '1' : '0') + '">' +
       '<button class="q__head" type="button" aria-expanded="false">' +
-      '<span><h4 class="q__q">' + esc(q.question) + '</h4>' +
-      '<span class="q__city">' + city + ' &middot; 2026</span></span>' + badge + '</button>' +
-      '<div class="q__body">' + inner + '</div></article>';
+      '<span><h4 class="q__q">' + esc(q.question) + '</h4></span>' + qState(q) + '</button>' +
+      '<div class="q__body">' + qInner(q) + '</div></article>';
+  }
+
+  /* The questions the current filter leaves on screen; the deck walks this, not the full set.
+     The card on screen is always included, even once it stops matching: under "Not answered",
+     answering a question drops it from the filter, and without this the reader's own result
+     would vanish in the same tick it arrived. */
+  function visibleQuestions() {
+    var f = state.filter, stick = state.deckStickId;
+    return state.questions.filter(function (q) {
+      if (stick && q.question_id === stick) return true;
+      if (f === 'all') return true;
+      if (f === 'todo') return !q.voted;
+      return qCity(q) === f;
+    });
+  }
+
+  function paintDeck() {
+    var stage = $('qdeckStage'), dots = $('qdeckDots');
+    if (!stage) return;
+    var vis = visibleQuestions();
+    if (!vis.length) {
+      stage.innerHTML = '<p class="empty">Nothing to show with that filter. Try All.</p>';
+      dots.innerHTML = '';
+      return;
+    }
+    if (state.deckIdx >= vis.length) state.deckIdx = vis.length - 1;
+    if (state.deckIdx < 0) state.deckIdx = 0;
+    var q = vis[state.deckIdx];
+    state.deckStickId = q.question_id;
+    var n = String(state.deckIdx + 1);
+    if (n.length < 2) n = '0' + n;
+    stage.innerHTML =
+      '<div class="qdeck__meta"><span class="qdeck__n">' + n + ' / ' + vis.length + '</span>' +
+      '<span class="qdeck__state">' + qState(q) + '</span></div>' +
+      '<h4 class="qdeck__q">' + esc(q.question) + '</h4>' +
+      '<div class="qdeck__body">' + qInner(q) + '</div>';
+    dots.innerHTML = vis.map(function (x, i) {
+      return '<i class="qdeck__dot' + (i === state.deckIdx ? ' is-now' : (x.voted ? ' is-done' : '')) + '"></i>';
+    }).join('');
+    var prev = document.querySelector('[data-deck="prev"]'), next = document.querySelector('[data-deck="next"]');
+    if (prev) prev.disabled = state.deckIdx === 0;
+    if (next) {
+      next.disabled = state.deckIdx >= vis.length - 1;
+      next.querySelector('span').textContent = state.deckIdx >= vis.length - 1 ? 'That is all' : 'Next question';
+    }
+  }
+
+  function applyView() {
+    var deck = $('qdeck'), list = $('qlist');
+    if (deck) deck.hidden = state.view !== 'deck';
+    if (list) list.hidden = state.view !== 'list';
+    [].forEach.call(document.querySelectorAll('.qview button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-view') === state.view ? 'true' : 'false');
+    });
   }
 
   function paint() {
@@ -2060,6 +2283,8 @@ try{
     if (!state.questions.length) { list.innerHTML = '<p class="empty">No questions to show.</p>'; return; }
     list.innerHTML = state.questions.map(questionHtml).join('');
     applyFilter();
+    paintDeck();
+    applyView();
     $('pAnswered').textContent = state.answered;
     $('pTotal').textContent = state.total;
     $('pProg').style.width = state.total ? Math.round((state.answered / state.total) * 100) + '%' : '0%';
@@ -2137,12 +2362,24 @@ try{
         '<label for="tName">Your name</label><input type="text" id="tName" autocomplete="name" value="' + esc(known) + '" placeholder="How you want to be shown">') +
       '<label for="tTitle">The question or topic</label>' +
       '<input type="text" id="tTitle" maxlength="140" placeholder="Is the captive model still worth it below 200 people?">' +
+      '<p class="layer__hint"><span>Ask something people can take a side on. At least 8 characters.</span>' +
+      '<span class="layer__count" id="tCount">0 / 140</span></p>' +
       '<label for="tBody">Why it matters, in a line or two</label>' +
       '<textarea id="tBody" placeholder="Optional. Enough context that people know what you are asking."></textarea>' +
       '<input type="text" class="hp" id="tHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<p class="layer__err" hidden></p>' +
-      '<div class="layer__row"><button class="btn btn--primary" type="button" id="tGo" style="flex:1">Send it to the moderator</button></div>'
+      '<div class="layer__row"><button class="btn btn--primary" type="button" id="tGo" style="flex:1">Send it to the moderator</button></div>' +
+      '<p class="layer__note">Nothing appears on the page until a moderator has read it, and your topic opens for comments once it does.</p>'
     );
+    var ti = $('tTitle'), tc = $('tCount');
+    if (ti && tc) {
+      var count = function () {
+        tc.textContent = ti.value.length + ' / 140';
+        tc.classList.toggle('is-low', ti.value.length > 0 && ti.value.length < 8);
+      };
+      ti.addEventListener('input', count);
+      count();
+    }
     $('tGo').addEventListener('click', function () {
       err('');
       var payload = { action: 'proposeThread', title: $('tTitle').value, body: $('tBody').value, website: $('tHp').value };
@@ -2246,8 +2483,58 @@ try{
       [].forEach.call(fb.parentNode.querySelectorAll('button'), function (b) {
         b.setAttribute('aria-pressed', b === fb ? 'true' : 'false');
       });
+      /* the filter changes which questions the deck walks, so start it at the first one
+         rather than leaving it pointing into the middle of a set the reader cannot see, and
+         drop the held card so the old one cannot survive a filter it does not match */
+      state.deckIdx = 0;
+      state.deckStickId = null;
       applyFilter();
+      paintDeck();
+      return;
     }
+
+    var vb = t.closest('.qview button');
+    if (vb) { state.view = vb.getAttribute('data-view'); applyView(); paintDeck(); return; }
+
+    var db = t.closest('[data-deck]');
+    if (db && !db.disabled) { deckGo(db.getAttribute('data-deck') === 'next' ? 1 : -1); return; }
+  });
+
+  /* Steps by identity, not by index. Moving on releases the card we were holding, which can
+     shrink the visible set under "Not answered", so the index is re-resolved from the set as
+     it stands after that release rather than carried across two different lists. */
+  function deckGo(step) {
+    var vis = visibleQuestions();
+    var to = state.deckIdx + step;
+    if (to < 0 || to >= vis.length) return;
+    var target = vis[to];
+    state.deckStickId = target.question_id;
+    var after = visibleQuestions(), idx = 0;
+    for (var i = 0; i < after.length; i++) {
+      if (after[i].question_id === target.question_id) { idx = i; break; }
+    }
+    state.deckIdx = idx;
+    paintDeck();
+    var stage = $('qdeckStage');
+    if (stage) {
+      var r = stage.getBoundingClientRect();
+      /* only pull the card back into view when it has scrolled off, so pressing Next while
+         the whole card is already on screen does not jump the page under the reader */
+      if (r.top < 70 || r.bottom > window.innerHeight) stage.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+
+  document.addEventListener('keydown', function (ev) {
+    if (state.view !== 'deck' || !state.loaded) return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var deck = $('qdeck');
+    if (!deck || deck.hidden) return;
+    var tag = (ev.target && ev.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    var r = deck.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); deckGo(1); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); deckGo(-1); }
   });
 
   // ---------------------------------------------------------------- Firebase
