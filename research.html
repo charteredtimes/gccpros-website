@@ -462,7 +462,7 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .cov__t {font-family:var(--serif);font-size:clamp(16px,1.75vw,21px);line-height:1.14;letter-spacing:-.02em;font-weight:700;margin:0}
 .khub .cov__badge {position:absolute;top:11px;left:11px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;background:rgba(255,255,255,.93);color:var(--brand-700);font-weight:600}
 .khub .cov__badge i {width:5px;height:5px;border-radius:50%;background:currentColor}
-.khub .cov__badge--out {color:var(--teal)}
+.khub .cov__badge--live {color:var(--teal)}
 
 /* ---------- the shelf ---------- */
 .khub .shelf {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:clamp(15px,1.9vw,26px)}
@@ -520,12 +520,18 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
    top of the page. The forthcoming items are a list, not a gallery: a line each, because a
    big tile for something that does not exist yet is just a blank canvas. */
 .khub .top {display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:start}
+/* the left column: the survey, then the evidence note that used to sit in the rail */
+.khub .tcol {display:flex;flex-direction:column;gap:18px;min-width:0}
 @media (max-width:980px) {.khub .top {grid-template-columns:minmax(0,1fr)}}
 
 .khub .panel {border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-1);overflow:hidden}
 .khub .panel__h {padding:clamp(16px,2vw,24px);border-bottom:1px solid var(--line)}
 .khub .panel__h h2 {font-family:var(--serif);font-size:clamp(19px,2.2vw,26px);line-height:1.16;letter-spacing:-.022em;font-weight:700;margin:9px 0 7px;color:var(--ink)}
-.khub .panel__h p {margin:0;font-size:13.8px;line-height:1.55;color:var(--muted);max-width:62ch}
+/* 62ch wrapped the description well short of the panel edge and left a ragged last line under
+   a much wider heading. The panel is its own measure, so the paragraph can use it; pretty
+   keeps the rag even and stops a single word being left on the last line. */
+.khub .panel__h p {margin:0;font-size:13.8px;line-height:1.55;color:var(--muted);max-width:none;text-wrap:pretty}
+.khub .panel__h h2 {text-wrap:balance}
 .khub .panel__b {padding:clamp(14px,1.8vw,20px)}
 
 /* the forthcoming rail */
@@ -556,9 +562,6 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .khub__filters button {min-height:32px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font:700 12px var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .khub .khub__filters button[aria-pressed="true"] {background:var(--ink);color:#fff;border-color:var(--ink)}
 /* ---------- the question deck: one question at a time, in a square ---------- */
-.khub .qview {display:flex;gap:0;margin-left:auto;border:1.5px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--surface)}
-.khub .qview button {min-height:32px;padding:6px 13px;border:0;background:transparent;font:700 12px/1 var(--sans);color:var(--muted);cursor:pointer;transition:background .16s var(--ease),color .16s var(--ease)}
-.khub .qview button[aria-pressed="true"] {background:var(--brand);color:#fff}
 /* capped and centred: the stage is square, so letting it run the full width of the panel made
    it 739px tall on a wide screen and pushed its own Back and Next controls off a laptop
    viewport. 560 keeps the square whole and the controls reachable without scrolling. */
@@ -572,7 +575,20 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .qdeck__city {font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .khub .qdeck__state {margin-left:auto}
 .khub .qdeck__q {font-family:var(--serif);font-size:clamp(19px,2.3vw,27px);line-height:1.22;letter-spacing:-.02em;font-weight:700;color:var(--ink);margin:0}
-.khub .qdeck__body {flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+/* justify-content:center with overflow-y:auto is the classic broken pair: once the options are
+   taller than the card, the first ones overflow PAST the top edge and no scrolling brings them
+   back, which is why question 02 lost option A entirely and sliced option B in half under the
+   heading. "safe" centres only while everything fits and falls back to start when it does not.
+   The plain flex-start before it is what an engine without "safe" keeps, which top-aligns
+   rather than clipping. scrollbar-gutter keeps the card from twitching as the bar appears. */
+.khub .qdeck__body {flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;justify-content:safe center;overflow-y:auto;scrollbar-gutter:stable;padding-top:2px}
+/* A scrolled row fades out under the question instead of being cut hard against it. Only the
+   edge that still has content off-screen fades: at-top and at-end turn the respective fade off,
+   so a card scrolled to the bottom does not imply there is more below it. */
+.khub .qdeck__body.is-scrollable {--mt:14px;--mb:14px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--mt),#000 calc(100% - var(--mb)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--mt),#000 calc(100% - var(--mb)),transparent 100%)}
+.khub .qdeck__body.is-scrollable.at-top {--mt:0px}
+.khub .qdeck__body.is-scrollable.at-end {--mb:0px}
+@media (prefers-reduced-motion:reduce) {.khub .qdeck__body.is-scrollable {-webkit-mask-image:none;mask-image:none}}
 .khub .qdeck__bar {display:flex;align-items:center;gap:12px}
 .khub .qdeck__nav {display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:10px 16px;border:1.5px solid var(--line-2);border-radius:999px;background:var(--surface);font:700 13px/1 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .16s var(--ease),background .16s var(--ease)}
 .khub .qdeck__nav svg {width:15px;height:15px}
@@ -584,10 +600,8 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .qdeck__dot {width:7px;height:7px;border-radius:50%;background:var(--line-2);transition:background .16s var(--ease),transform .16s var(--ease)}
 .khub .qdeck__dot.is-done {background:var(--teal)}
 .khub .qdeck__dot.is-now {background:var(--brand);transform:scale(1.5)}
-@media (max-width:620px) {.khub .qdeck__stage {aspect-ratio:auto}.khub .qdeck__dots {display:none}.khub .qview {margin-left:0}}
+@media (max-width:620px) {.khub .qdeck__stage {aspect-ratio:auto}.khub .qdeck__dots {display:none}}
 
-.khub .qlist {display:grid;gap:10px}
-.khub .qlist[hidden] {display:none}
 .khub .q {border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;transition:box-shadow .3s var(--ease)}
 .khub .q.is-open {box-shadow:var(--sh-1)}
 .khub .q.is-hidden {display:none}
@@ -869,17 +883,17 @@ try{
           <span class="ctype__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg></span>
           <span class="ctype__s ctype__s--live"><i></i>Live now</span>
           <span class="ctype__t">Live surveys of GCC CXOs</span>
-          <span class="ctype__d">Nineteen questions. Answer one, see how the leaders answered it.</span>
+          <span class="ctype__d">Brutally honest patterns of GCCs, surveyed with 180+ GCC CXOs.</span>
         </a>
         <a class="ctype" href="#library">
           <span class="ctype__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg></span>
-          <span class="ctype__s ctype__s--out">Out now</span>
+          <span class="ctype__s ctype__s--live"><i></i>Live now</span>
           <span class="ctype__t">Research reports</span>
           <span class="ctype__d">The Global 50 ranking and the GCC Wave Report.</span>
         </a>
         <a class="ctype" href="#library">
           <span class="ctype__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 12h8M8 16h5"/></svg></span>
-          <span class="ctype__s ctype__s--out">Out now</span>
+          <span class="ctype__s ctype__s--live"><i></i>Live now</span>
           <span class="ctype__t">Whitepapers and policy guides</span>
           <span class="ctype__d">State benefit handbooks, read in full on the page.</span>
         </a>
@@ -904,29 +918,37 @@ try{
 
       <div class="top">
         <!-- the survey -->
+        <!-- The left column. railev sits here rather than in the rail so the two columns
+             finish near the same height: with the survey shown one question at a time the
+             panel is about 994px against the rail’s 1892px, and without this there is ~900px
+             of blank page beside the rail. On one column it simply follows the survey. -->
+        <div class="tcol">
         <div class="panel">
           <div class="panel__h">
             <span class="chip chip--survey">Original research</span>
-            <h2>Nineteen questions. Answer one, see how GCC leaders answered it.</h2>
+            <h2>Brutally honest patterns of GCCs, surveyed with 180+ GCC CXOs.</h2>
             <p>We put these to GCC leaders at our summits. They answered anonymously, in the session, on the day. The figures for a question stay hidden until you have answered that one, which is the only way the comparison means anything.</p>
           </div>
           <div class="panel__b">
             <div class="khub__bar">
               <span class="khub__count">Answered <b id="pAnswered">0</b> of <b id="pTotal">19</b></span>
               <span class="khub__prog" aria-hidden="true"><i id="pProg"></i></span>
+              <!-- Filtered by subject, not by the summit city it was asked at. The city told a
+                   reader nothing about what a question was about; the category does. The values
+                   come from research_poll_questions.category, so this list and the database
+                   cannot drift apart. -->
               <span class="khub__filters" role="group" aria-label="Filter questions">
-                <button type="button" data-city="all" aria-pressed="true">All</button>
-                <button type="button" data-city="Pune" aria-pressed="false">Pune</button>
-                <button type="button" data-city="Hyderabad" aria-pressed="false">Hyderabad</button>
-                <button type="button" data-city="todo" aria-pressed="false">Not answered</button>
-              </span>
-              <span class="qview" role="group" aria-label="How to show the questions">
-                <button type="button" data-view="deck" aria-pressed="true">One at a time</button>
-                <button type="button" data-view="list" aria-pressed="false">See all</button>
+                <button type="button" data-cat="all" aria-pressed="true">All</button>
+                <button type="button" data-cat="Talent" aria-pressed="false">Talent</button>
+                <button type="button" data-cat="Retention" aria-pressed="false">Retention</button>
+                <button type="button" data-cat="Skills &amp; AI" aria-pressed="false">Skills &amp; AI</button>
+                <button type="button" data-cat="Customer" aria-pressed="false">Customer</button>
+                <button type="button" data-cat="todo" aria-pressed="false">Not answered</button>
               </span>
             </div>
-            <!-- One question at a time. The same .opt buttons as the list, so a vote travels the
-                 same path and the per-question gate is unchanged. -->
+            <!-- One question at a time. This is the only way the survey is shown: the "See all"
+                 list was removed, so qInner() below is the single renderer and the per-question
+                 gate has one path through it rather than two to keep in step. -->
             <div class="qdeck" id="qdeck">
               <div class="qdeck__stage" id="qdeckStage"><p class="empty">Loading the questions.</p></div>
               <div class="qdeck__bar">
@@ -941,11 +963,30 @@ try{
                 </button>
               </div>
             </div>
-            <div class="qlist" id="qlist" hidden><p class="empty">Loading the questions.</p></div>
           </div>
         </div>
 
         <!-- what is coming -->
+        <div class="railev">
+            <div class="railev__h"><i></i><span>The evidence base</span></div>
+            <div class="railev__b">
+              <p>Every study here stands on the same verified count. Not other people’s estimates: <b><span data-stat="world">4,815+</span></b> centres across <b><span data-stat="countries">63+</span></b> countries, each one checked, <b><span data-stat="india">2,528+</span></b> of them in India.</p>
+              <div class="bars" id="cityBars">
+                        <div class="bar"><span class="bar__n">Bengaluru</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="bengaluru">1,357+</span></span></div>
+                        <div class="bar"><span class="bar__n">Hyderabad</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="hyderabad">534+</span></span></div>
+                        <div class="bar"><span class="bar__n">NCR</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="ncr">431+</span></span></div>
+                        <div class="bar"><span class="bar__n">Mumbai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="mumbai">298+</span></span></div>
+                        <div class="bar"><span class="bar__n">Pune</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="pune">554+</span></span></div>
+                        <div class="bar"><span class="bar__n">Chennai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="chennai">359+</span></span></div>
+                      </div>
+              <div class="railev__go">
+                <a href="/data">Search the database &rarr;</a>
+                <a href="/gcc-india-atlas">Open the Atlas &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <aside class="rail">
           <div class="soon" id="coming" aria-labelledby="comingH">
           <div class="soon__h"><i></i><span id="comingH">Coming soon</span></div>
@@ -1012,7 +1053,7 @@ try{
                 </g>
               </svg>
               <span class="cov__scrim"></span>
-              <span class="cov__badge cov__badge--out"><i></i>Out now</span>
+              <span class="cov__badge cov__badge--live"><i></i>Live now</span>
               <div class="cov__lay">
                 <span class="cov__kick">GCCPROs Ranking</span>
                 <h3 class="cov__t">The Global 50</h3>
@@ -1049,7 +1090,7 @@ try{
                 <text class="m" x="230" y="23.5" text-anchor="end" font-size="4.4" letter-spacing=".75" fill="#A8E6C6" opacity=".88">INDIA GCC MARKET BY 2030</text>
               </svg>
               <span class="cov__scrim"></span>
-              <span class="cov__badge cov__badge--out"><i></i>Out now</span>
+              <span class="cov__badge cov__badge--live"><i></i>Live now</span>
               <div class="cov__lay">
                 <span class="cov__kick">GCCPROs &middot; Published</span>
                 <h3 class="cov__t">GCC Industry @ 2030</h3>
@@ -1060,24 +1101,6 @@ try{
             <p>The book, and the state-by-state policy handbooks that sit behind it. Free to read, with no form in the way.</p>
             <span class="pcard__cta">Open the library<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
           </a>
-          </div>
-          <div class="railev">
-            <div class="railev__h"><i></i><span>The evidence base</span></div>
-            <div class="railev__b">
-              <p>Every study here stands on the same verified count. Not other people’s estimates: <b><span data-stat="world">4,815+</span></b> centres across <b><span data-stat="countries">63+</span></b> countries, each one checked, <b><span data-stat="india">2,528+</span></b> of them in India.</p>
-              <div class="bars" id="cityBars">
-                        <div class="bar"><span class="bar__n">Bengaluru</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="bengaluru">1,357+</span></span></div>
-                        <div class="bar"><span class="bar__n">Hyderabad</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="hyderabad">534+</span></span></div>
-                        <div class="bar"><span class="bar__n">NCR</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="ncr">431+</span></span></div>
-                        <div class="bar"><span class="bar__n">Mumbai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="mumbai">298+</span></span></div>
-                        <div class="bar"><span class="bar__n">Pune</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="pune">554+</span></span></div>
-                        <div class="bar"><span class="bar__n">Chennai</span><span class="bar__t"><i class="bar__f"></i></span><span class="bar__v"><span data-stat="chennai">359+</span></span></div>
-                      </div>
-              <div class="railev__go">
-                <a href="/data">Search the database &rarr;</a>
-                <a href="/gcc-india-atlas">Open the Atlas &rarr;</a>
-              </div>
-            </div>
           </div>
         </aside>
       </div>
@@ -1912,7 +1935,7 @@ try{
 
   var state = { questions: [], kind: 'guest', name: '', answered: 0, total: 19, filter: 'all',
                 /* the survey opens one question at a time; 'list' is the old full roll */
-                view: 'deck', deckIdx: 0, deckStickId: null,
+                deckIdx: 0, deckStickId: null,
                 replyTo: null, replyName: '', loaded: false,
                 /* which conversation the comment box posts to: the survey thread by default,
                    or a reader topic once a moderator has approved it and a reader picks it */
@@ -2195,7 +2218,11 @@ try{
       'Shares are shown, not head counts.</p></div>';
   }
 
-  function qCity(q) { return String(q.baseline_label || '').indexOf('Hyderabad') > -1 ? 'Hyderabad' : 'Pune'; }
+  /* The subject group, straight from the database via bootstrap. It replaced qCity(), which
+     derived the summit city from baseline_label: a reader filtering by "Pune" learned nothing
+     about what the questions were about. A question with no category falls outside every group
+     but All rather than being hidden. */
+  function qCat(q) { return String(q.category || ''); }
 
   function qState(q) {
     return q.voted
@@ -2203,8 +2230,9 @@ try{
       : '<span class="q__state q__state--todo">Answer to see</span>';
   }
 
-  /* The options, or the figures once this one has been answered. Shared by both views so the
-     gate has a single implementation: a question without q.voted never renders a result. */
+  /* The options, or the figures once this one has been answered. The single implementation of
+     the gate, now that the deck is the only view: a question without q.voted never renders a
+     result. */
   function qInner(q) {
     if (q.voted && q.results) return resultsHtml(q.results);
     return '<p class="q__ask">Your answer first, then the figures.</p><div class="opts">' +
@@ -2212,15 +2240,6 @@ try{
         return '<button class="opt" type="button" data-q="' + esc(q.question_id) + '" data-o="' + esc(o.key) + '">' +
           '<span class="opt__k">' + esc(o.key) + '</span><span>' + esc(o.label) + '</span></button>';
       }).join('') + '</div>';
-  }
-
-  /* data-city drives the filter and stays on the element; it is no longer printed beside the
-     question, which is where it read as clutter. The summit is still named under the figures. */
-  function questionHtml(q) {
-    return '<article class="q" id="q-' + esc(q.question_id) + '" data-city="' + qCity(q) + '" data-voted="' + (q.voted ? '1' : '0') + '">' +
-      '<button class="q__head" type="button" aria-expanded="false">' +
-      '<span><h4 class="q__q">' + esc(q.question) + '</h4></span>' + qState(q) + '</button>' +
-      '<div class="q__body">' + qInner(q) + '</div></article>';
   }
 
   /* The questions the current filter leaves on screen; the deck walks this, not the full set.
@@ -2233,7 +2252,7 @@ try{
       if (stick && q.question_id === stick) return true;
       if (f === 'all') return true;
       if (f === 'todo') return !q.voted;
-      return qCity(q) === f;
+      return qCat(q) === f;
     });
   }
 
@@ -2266,41 +2285,53 @@ try{
       next.disabled = state.deckIdx >= vis.length - 1;
       next.querySelector('span').textContent = state.deckIdx >= vis.length - 1 ? 'That is all' : 'Next question';
     }
+    markScrollable(stage.querySelector('.qdeck__body'));
   }
 
-  function applyView() {
-    var deck = $('qdeck'), list = $('qlist');
-    if (deck) deck.hidden = state.view !== 'deck';
-    if (list) list.hidden = state.view !== 'list';
-    [].forEach.call(document.querySelectorAll('.qview button'), function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-view') === state.view ? 'true' : 'false');
-    });
+  /* Only a card whose options actually overflow gets the fade at its edges. Applied to every
+     card regardless, the mask would dim the first and last option of a card that fits, which
+     reads as a rendering fault rather than as "there is more below". */
+  function markScrollable(body) {
+    if (!body) return;
+    var over = body.scrollHeight > body.clientHeight + 1;
+    body.classList.toggle('is-scrollable', over);
+    if (over && !body.__sw) {
+      body.__sw = 1;
+      body.addEventListener('scroll', function () {
+        body.classList.toggle('at-top', body.scrollTop <= 1);
+        body.classList.toggle('at-end', body.scrollTop + body.clientHeight >= body.scrollHeight - 1);
+      }, { passive: true });
+    }
+    body.classList.toggle('at-top', body.scrollTop <= 1);
+    body.classList.toggle('at-end', !over || body.scrollTop + body.clientHeight >= body.scrollHeight - 1);
   }
+  /* the card is re-measured on resize: a width change alters how the options wrap, and with it
+     whether they still overflow */
+  window.addEventListener('resize', function () {
+    var b = document.querySelector('.qdeck__body');
+    if (b) markScrollable(b);
+  }, { passive: true });
 
+  /* The deck is the only view. applyView(), applyFilter() and questionHtml() went with the
+     "See all" list: the filter is now read straight out of visibleQuestions() when the deck
+     paints, rather than being applied a second time by hiding rows in a list that no longer
+     exists. One renderer, one place the gate lives. */
   function paint() {
-    var list = $('qlist');
-    if (!state.questions.length) { list.innerHTML = '<p class="empty">No questions to show.</p>'; return; }
-    list.innerHTML = state.questions.map(questionHtml).join('');
-    applyFilter();
+    var stage = $('qdeckStage');
+    if (!state.questions.length) {
+      if (stage) stage.innerHTML = '<p class="empty">No questions to show.</p>';
+      return;
+    }
     paintDeck();
-    applyView();
     $('pAnswered').textContent = state.answered;
     $('pTotal').textContent = state.total;
     $('pProg').style.width = state.total ? Math.round((state.answered / state.total) * 100) + '%' : '0%';
   }
 
-  function applyFilter() {
-    var f = state.filter;
-    [].forEach.call(document.querySelectorAll('.q'), function (el) {
-      var show = f === 'all' || (f === 'todo' ? el.getAttribute('data-voted') === '0' : el.getAttribute('data-city') === f);
-      el.classList.toggle('is-hidden', !show);
-    });
-  }
-
   function loadPoll() {
     call({ action: 'bootstrap' }, function (status, j) {
       if (status !== 200 || !j.questions) {
-        $('qlist').innerHTML = '<p class="empty">We could not load the questions just now. Please refresh.</p>';
+        $('qdeckStage').innerHTML = '<p class="empty">We could not load the questions just now. Please refresh.</p>';
         return;
       }
       state.questions = j.questions;
@@ -2478,7 +2509,7 @@ try{
 
     var fb = t.closest('.khub__filters button');
     if (fb) {
-      state.filter = fb.getAttribute('data-city');
+      state.filter = fb.getAttribute('data-cat');
       [].forEach.call(fb.parentNode.querySelectorAll('button'), function (b) {
         b.setAttribute('aria-pressed', b === fb ? 'true' : 'false');
       });
@@ -2487,13 +2518,9 @@ try{
          drop the held card so the old one cannot survive a filter it does not match */
       state.deckIdx = 0;
       state.deckStickId = null;
-      applyFilter();
       paintDeck();
       return;
     }
-
-    var vb = t.closest('.qview button');
-    if (vb) { state.view = vb.getAttribute('data-view'); applyView(); paintDeck(); return; }
 
     var db = t.closest('[data-deck]');
     if (db && !db.disabled) { deckGo(db.getAttribute('data-deck') === 'next' ? 1 : -1); return; }
@@ -2524,7 +2551,7 @@ try{
   }
 
   document.addEventListener('keydown', function (ev) {
-    if (state.view !== 'deck' || !state.loaded) return;
+    if (!state.loaded) return;
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
     var deck = $('qdeck');
     if (!deck || deck.hidden) return;
