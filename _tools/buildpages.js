@@ -569,7 +569,12 @@ function atlasPage() {
              AI report) and carried no editorial link to Consulting or Talent at all. A third
              and fourth button would crowd the row, so the two products get a sentence with
              anchor text that says what they are, which is worth more than a bare label. -->
-        <p class="muted" style="margin-top:14px">Setting one up, or hiring for one? <a href="/consult">Talk to a GCC setup advisor</a> or <a href="/talent">hire GCC talent in India</a>.</p></div>
+        <p class="muted" style="margin-top:14px">Setting one up, or hiring for one? <a href="/consult">Talk to a GCC setup advisor</a> or <a href="/talent">hire GCC talent in India</a>.</p>
+        <!-- The study, linked 2 Jan 2027. It launched with one inbound editorial link, from
+             /research, which itself sits at position 22.8. This page took 1,102 impressions in
+             Google's AI features over the 28 days to 31 Dec, so the link belongs here. It goes
+             in the generator and not in the built HTML, or the next build drops it. -->
+        <p class="muted" style="margin-top:10px">For what comes next for this workforce, read the January 2027 study, <a href="/future-of-work-in-gccs">America pulls, AI kills? The future of work in GCCs</a>.</p></div>
       </div>
     </div>
   </section>
@@ -699,7 +704,11 @@ function whatIsPage() {
         <!-- "Explore the data first" goes to the Atlas, not to /data, so this page had no link
              to the database at all and none to Talent, despite 294 AI citations on Bing's
              14 Dec 2026 report. Both now get one, with anchor text that names the product. -->
-        <p class="muted" style="margin-top:14px">Or go straight to the records: <a href="/data">search the GCC database</a>, or <a href="/talent">hire GCC talent in India</a>.</p></div>
+        <p class="muted" style="margin-top:14px">Or go straight to the records: <a href="/data">search the GCC database</a>, or <a href="/talent">hire GCC talent in India</a>.</p>
+        <!-- Same reasoning as the Atlas above: this explainer is where someone learning what a
+             GCC is would want to know where the model is heading, and it is the site's second
+             largest source of impressions. -->
+        <p class="muted" style="margin-top:10px">For where this model is heading, read the January 2027 study, <a href="/future-of-work-in-gccs">America pulls, AI kills? The future of work in GCCs</a>.</p></div>
       </div>
     </div>
   </section>
