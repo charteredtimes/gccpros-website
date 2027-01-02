@@ -1,4 +1,5 @@
 /* Study reader: sign-in card, pages, comments. Used with assets/js/gp-reader.js */
+.rd,.rd-talk{scroll-margin-top:96px}
 .rd [hidden],.rd-talk [hidden]{display:none!important}
 .rd-gate{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);box-shadow:var(--sh-2);max-width:1080px;margin-inline:auto;scroll-margin-top:96px}
 .rd-pitch{background:var(--navy);color:#CCD6E4;padding:clamp(24px,3.4vw,48px)}

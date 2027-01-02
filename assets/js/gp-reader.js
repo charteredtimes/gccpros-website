@@ -80,7 +80,7 @@
       j.docs.forEach(function (d, i) { var b = el('button', 'rd-tab', d.title); b.type = 'button'; b.setAttribute('aria-pressed', String(!i)); b.addEventListener('click', function () { [].forEach.call(tabs.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); show(d); }); tabs.appendChild(b); });
       if (j.docs.length) show(j.docs[0]); else $('.rd-pages', root).appendChild(el('p', 'rd-wait', 'The pages are being added. Please come back in a few minutes.'));
       if (jump) { view.scrollIntoView({ block: 'start' }); $('.rd-tabs button', root) && $('.rd-tabs button', root).focus({ preventScroll: true }); }
-    }, function (x) { if (x.status === 401) out(); else { tell(x.message); } });
+    }, function (x) { if (x.status === 401) out(); else { gate.hidden = false; tell(x.message); } });
   }
 
   /* ---- pages: fetched one by one as they come near, drawn with the reader's email across them ---- */
@@ -127,5 +127,5 @@
   [].forEach.call(document.querySelectorAll('[data-read]'), function (a) { a.addEventListener('click', function () { var d = a.getAttribute('data-read'); if (me) { var t = [].filter.call(root.querySelectorAll('.rd-tab'), function (x) { return x.textContent === d; })[0]; if (t) t.click(); } else setTimeout(function () { f.elements.name.focus({ preventScroll: true }); }, 500); }); });
   ask('hello', null, '&tz=' + encodeURIComponent(TZ)).then(function (j) { if (!touched) f.elements.subscribe.checked = !!j.preticked; }, function () { });
   talkState(); loadComments();
-  if (LS.get(TK)) open(false);
+  if (LS.get(TK)) { gate.hidden = true; open(false); }
 })();

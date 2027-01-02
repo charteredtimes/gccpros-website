@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Reader check | GCCPROs</title>
-<link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/gp.css?v=d24213be"><link rel="stylesheet" href="/assets/css/gp-reader.css?v=599b8cce"></head>
+<link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/gp.css?v=d24213be"><link rel="stylesheet" href="/assets/css/gp-reader.css?v=690ede9c"></head>
 <body class="gp"><main class="gp-main"><section class="section"><div class="shell">
-<form id="up" hidden style="display:grid;gap:12px;max-width:480px;margin-bottom:40px"><label for="upf">Page bundle</label><input id="upf" type="file"><p id="ups" role="status"></p></form>
+<form id="up" hidden style="max-width:480px;margin-bottom:40px"><label for="upf">Page bundle</label><input id="upf" type="file"><p id="ups" role="status"></p></form>
 <div class="rd" id="read" data-study="reader-check">
         <div class="rd-gate">
           <div class="rd-pitch"><h2 class="h2">Reader check</h2><p>This page tests the sign-in with sample pages.</p><ul><li>Sample pages only</li></ul></div>
@@ -44,7 +44,7 @@
         <p class="rd-none muted" style="margin-top:20px">No comments yet. Yours could be the first.</p>
         <ul class="rd-list"></ul>
       </div></div></section></main>
-<script src="/assets/js/gp-reader.js?v=34d71c82" defer></script>
+<script src="/assets/js/gp-reader.js?v=cd862c6f" defer></script>
 <script>(function(){var g=location.hash.slice(1);if(g.length<30)return;history.replaceState(null,'',location.pathname);var s=document.getElementById('ups');document.getElementById('up').hidden=false;
 document.getElementById('upf').addEventListener('change',function(){s.textContent='Sending';fetch('https://fufnvnvufmrhrzhcoeil.supabase.co/functions/v1/study-reader?action=upload',{method:'POST',headers:{'x-upload-grant':g},body:this.files[0]}).then(function(r){return r.json();}).then(function(j){s.textContent=JSON.stringify(j);},function(e){s.textContent='Failed: '+e;});});})();</script>
 </body></html>
