@@ -574,7 +574,7 @@ function atlasPage() {
              /research, which itself sits at position 22.8. This page took 1,102 impressions in
              Google's AI features over the 28 days to 31 Dec, so the link belongs here. It goes
              in the generator and not in the built HTML, or the next build drops it. -->
-        <p class="muted" style="margin-top:10px">For what comes next for this workforce, read the January 2027 study, <a href="/future-of-work-in-gccs">America pulls, AI kills? The future of work in GCCs</a>.</p></div>
+        <p class="muted" style="margin-top:10px">For what comes next for this workforce, read the January 2027 study, <a href="/future-of-work-in-gccs">America pulls, AI shrinks? The future of work in GCCs</a>.</p></div>
       </div>
     </div>
   </section>
@@ -708,7 +708,7 @@ function whatIsPage() {
         <!-- Same reasoning as the Atlas above: this explainer is where someone learning what a
              GCC is would want to know where the model is heading, and it is the site's second
              largest source of impressions. -->
-        <p class="muted" style="margin-top:10px">For where this model is heading, read the January 2027 study, <a href="/future-of-work-in-gccs">America pulls, AI kills? The future of work in GCCs</a>.</p></div>
+        <p class="muted" style="margin-top:10px">For where this model is heading, read the January 2027 study, <a href="/future-of-work-in-gccs">America pulls, AI shrinks? The future of work in GCCs</a>.</p></div>
       </div>
     </div>
   </section>
