@@ -620,6 +620,7 @@ td.actions { white-space:nowrap; }
     <button class="tab active" onclick="khTab(event,'people')">Profiles</button>
     <button class="tab" onclick="khTab(event,'newsletter')">Newsletter</button>
     <button class="tab" onclick="khTab(event,'notify')">Report waiting lists</button>
+    <button class="tab" onclick="khTab(event,'readers')">Report readers</button>
     <button class="tab" onclick="khTab(event,'queue')">Comment queue</button>
     <button class="tab" onclick="khTab(event,'topics')">Proposed topics</button>
     <button class="tab" onclick="khTab(event,'activity')">Member activity</button>
@@ -663,6 +664,29 @@ td.actions { white-space:nowrap; }
     <div id="kh-notify-box"><p class="loading">Loading&hellip;</p></div>
   </div>
 
+  <div id="kh-readers" class="kh-pane" style="display:none;">
+    <div class="panel-head"><h2>Report readers</h2>
+      <div class="panel-actions">
+        <input type="search" id="rd-search" placeholder="Search name, email, LinkedIn or country" oninput="rdRender()">
+        <select id="rd-filter" onchange="rdRender()">
+          <option value="">Everyone</option>
+          <option value="google">Signed in with Google</option>
+          <option value="unproven">Email not verified</option>
+          <option value="sub">Subscribed to research</option>
+          <option value="nosub">Not subscribed</option>
+        </select>
+        <button onclick="rdLoad(true)">Refresh</button>
+        <button onclick="rdExport()">Export CSV</button>
+      </div>
+    </div>
+    <p class="kh-mini">Everyone who signed up to read a published report. A typed email is marked
+      <strong>email not verified</strong>, because the reader was let in without a code. Signing in with
+      Google proves the address. A person who signs up again keeps the record they already have: only the
+      visit count and last seen move, so the first name and choice they gave are what you see here.</p>
+    <div id="rd-stats" class="nl-stats"></div>
+    <div id="rd-box"><p class="loading">Loading&hellip;</p></div>
+  </div>
+
   <div id="kh-queue" class="kh-pane" style="display:none;">
     <div class="panel-head"><h2>Comment queue</h2>
       <div class="panel-actions">
@@ -704,6 +728,13 @@ td.actions { white-space:nowrap; }
       #research-box td{padding:8px 9px;border-bottom:1px solid #e5e9f0;vertical-align:top;max-width:320px;word-break:break-word}
       #research-box tr:nth-child(even) td{background:#f8fbff}
       #research-box .pill-ev{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#EEF5FF;color:#125BD0;border:1px solid #CFE2FB}
+      /* How an email was established, on the Report readers tab. "Not verified" is a caution and
+         not an error, so it is slate rather than red, and nothing here is amber: the usual colour
+         for a warning is one the house style does not allow. */
+      #rd-box .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+      #rd-box .pill.ok{background:#E7F5EF;color:#056B4A;border:1px solid #BFE6D6}
+      #rd-box .pill.warn{background:#EEF2F7;color:#5A6377;border:1px solid #D6DEE9}
+      #rd-box .empty,#rd-box .loading{color:var(--muted);font-size:12.5px;padding:10px 0}
     </style>
     <div class="panel-head"><h2>Member activity</h2>
       <div class="panel-actions">
@@ -930,7 +961,7 @@ const KH_STUDY_NAMES = {
 };
 
 function khTab(ev, which) {
-  ['people','newsletter','notify','queue','topics','activity'].forEach(p => {
+  ['people','newsletter','notify','readers','queue','topics','activity'].forEach(p => {
     document.getElementById('kh-' + p).style.display = (p === which) ? '' : 'none';
   });
   [].forEach.call(ev.target.parentNode.querySelectorAll('.tab'), b => b.classList.remove('active'));
@@ -942,10 +973,11 @@ function khTab(ev, which) {
   if (which === 'topics') khLoadTopics();
   if (which === 'activity' && !RESEARCH_ROWS.length) loadResearch();
   if (which === 'newsletter' && !NL_ROWS.length) loadNewsletter();
-  /* The stat strip describes the profiles, and both of these panes carry their own figures or
-     none, so it would caption the wrong table. */
+  if (which === 'readers' && !RD_ROWS.length) rdLoad();
+  /* The stat strip describes the profiles, and these panes carry their own figures or none, so it
+     would caption the wrong table. */
   const st = document.getElementById('kh-stats');
-  if (st) st.style.display = (which === 'activity' || which === 'newsletter') ? 'none' : '';
+  if (st) st.style.display = (which === 'activity' || which === 'newsletter' || which === 'readers') ? 'none' : '';
 }
 
 async function khPost(action, extra) {
@@ -3592,6 +3624,114 @@ function renderNewsletter(){
         '<td>' + nlEsc(new Date(x.created_at).toLocaleString()) + '</td></tr>';
     }).join('') + '</tbody></table></div>';
 }
+/* ---------------------------------------------------------------------------
+   Report readers (/future-of-work-in-gccs and any later study)
+
+   Read through the study-reader function, not Supabase directly: study_readers has
+   its grants revoked from anon, so the service key is the only way in and that key
+   must never reach this page. Same X-Admin-Key as the rest of this console.
+
+   The function's adminReaders action already leaves out the hidden reader-check
+   study, so this list is real readers only.
+   --------------------------------------------------------------------------- */
+const RD_URL = 'https://fufnvnvufmrhrzhcoeil.supabase.co/functions/v1/study-reader';
+let RD_ROWS = [];
+
+/* How the address was established. A typed email is let in without a code, so it is marked
+   plainly rather than being left to look the same as a proved one. */
+const rdProof = r => r.method === 'google'
+  ? { label: 'Signed in with Google', cls: 'ok' }
+  : { label: 'Email not verified', cls: 'warn' };
+
+async function rdLoad(force){
+  const box = document.getElementById('rd-box');
+  if (RD_ROWS.length && !force) { rdRender(); return; }
+  box.innerHTML = '<p class="loading">Loading&hellip;</p>';
+  try {
+    const r = await fetch(RD_URL + '?action=adminReaders', { headers: { 'X-Admin-Key': ADMIN_KEY } });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.message || ('HTTP ' + r.status));
+    RD_ROWS = j.rows || [];
+    rdRender();
+  } catch (e) {
+    box.innerHTML = '<p class="empty">Could not load the readers: ' + khEsc(e.message) +
+      '. Check the admin key above, then press Refresh.</p>';
+  }
+}
+
+function rdFiltered(){
+  const q = (document.getElementById('rd-search').value || '').trim().toLowerCase();
+  const f = document.getElementById('rd-filter').value;
+  return RD_ROWS.filter(function(x){
+    if (f === 'google'   && x.method !== 'google')   return false;
+    if (f === 'unproven' && x.method === 'google')   return false;
+    if (f === 'sub'      && !x.subscribed)           return false;
+    if (f === 'nosub'    && x.subscribed)            return false;
+    if (!q) return true;
+    return [x.full_name, x.email, x.linkedin_url, x.subscribe_country, x.source]
+      .some(v => String(v == null ? '' : v).toLowerCase().includes(q));
+  });
+}
+
+function rdRender(){
+  const rows = rdFiltered(), box = document.getElementById('rd-box');
+  const all = RD_ROWS.length, sub = RD_ROWS.filter(x => x.subscribed).length;
+  const goog = RD_ROWS.filter(x => x.method === 'google').length;
+  document.getElementById('rd-stats').innerHTML =
+    '<span><strong>' + all + '</strong> readers</span>' +
+    '<span><strong>' + goog + '</strong> proved by Google</span>' +
+    '<span><strong>' + (all - goog) + '</strong> email not verified</span>' +
+    '<span><strong>' + sub + '</strong> subscribed to research</span>';
+
+  if (!rows.length) {
+    box.innerHTML = '<p class="empty">' + (all ? 'No reader matches that search.'
+      : 'Nobody has signed up to read a report yet.') + '</p>';
+    return;
+  }
+  const head = ['Name','Email','How we know the email','LinkedIn','Subscribed','Where','Visits','First seen','Last seen'];
+  box.innerHTML = '<div class="tablewrap"><table><thead><tr>' +
+    head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.map(function(x){
+      const p = rdProof(x);
+      return '<tr>' +
+        '<td>' + khEsc(x.full_name) + '</td>' +
+        '<td><a href="mailto:' + khEsc(x.email) + '">' + khEsc(x.email) + '</a></td>' +
+        '<td><span class="pill ' + p.cls + '">' + p.label + '</span></td>' +
+        '<td>' + (x.linkedin_url ? '<a href="' + khEsc(x.linkedin_url) +
+            '" target="_blank" rel="noopener noreferrer">Profile</a>' : '<span class="kh-mini">none</span>') + '</td>' +
+        '<td>' + (x.subscribed ? 'Yes' : 'No') +
+            (x.unsubscribed_at ? ' <span class="kh-mini">(left ' + khDate(x.unsubscribed_at) + ')</span>' : '') + '</td>' +
+        '<td>' + khEsc(x.subscribe_country || '') + '</td>' +
+        '<td>' + (x.visits || 1) + '</td>' +
+        '<td>' + khDate(x.created_at) + '</td>' +
+        '<td>' + khDate(x.last_seen_at) + '</td>' +
+      '</tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+function rdExport(){
+  const rows = rdFiltered();
+  if (!rows.length) return;
+  /* The consent columns travel with the export: if anyone ever asks how an address reached the
+     list, the wording shown, whether the box started ticked, who set it and when are all here. */
+  const head = ['Study','Source','Full name','Email','How we know the email','LinkedIn URL',
+    'Subscribed','Box started ticked','Set by','Wording shown','Where','Subscribed at',
+    'Unsubscribed at','Visits','First seen','Last seen'];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"';
+  const csv = [head.map(q).join(',')].concat(rows.map(function(x){
+    return [x.study_key, x.source, x.full_name, x.email,
+      x.method === 'google' ? 'Signed in with Google' : 'Email not verified',
+      x.linkedin_url, x.subscribed ? 'Yes' : 'No', x.subscribe_preticked ? 'Yes' : 'No',
+      x.subscribe_set_by, x.subscribe_wording, x.subscribe_country, x.subscribe_at,
+      x.unsubscribed_at, x.visits, x.created_at, x.last_seen_at].map(q).join(',');
+  })).join('\r\n');
+  const a = document.createElement('a');
+  /* \uFEFF so Excel opens it as UTF-8 and names with accents survive. */
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'gccpros-report-readers-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
 function exportNewsletter(){
   var rows = nlFiltered();
   if (!rows.length) return;

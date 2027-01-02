@@ -547,7 +547,7 @@ body{background:#FFFFFF;color:#243246;font-family:'Manrope',system-ui,sans-serif
 .khub .soon__tag {display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:color-mix(in srgb,var(--cat) 12%,transparent);color:var(--cat);font-weight:700;margin-bottom:8px}
 .khub .soon__i h3 {font-family:var(--serif);font-size:16px;line-height:1.22;letter-spacing:-.018em;font-weight:700;margin:0 0 6px;color:var(--ink)}
 .khub .soon__i p {margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted)}
-.khub .soon__go {display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:700 12.5px var(--sans);color:var(--cat);cursor:pointer}
+.khub .soon__go {text-decoration:none;display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:700 12.5px var(--sans);color:var(--cat);cursor:pointer}
 .khub .soon__go svg {width:12px;height:12px;flex:none}
 .khub .soon__go:hover {opacity:.75}
 .khub .soon__foot {padding:13px 16px;border-top:1px solid var(--line);background:var(--bg-2);font-size:12.5px;line-height:1.55;color:var(--muted)}
@@ -871,7 +871,7 @@ try{
       </div>
       <div class="mast__body">
         <h1>From the research lens of<br><em>practitioners</em>, not news makers.</h1>
-        <p class="mast__dek">Every study here is built by people who have run capability centres, on a database we verify ourselves. The first ranking of the world&rsquo;s largest GCCs, a technical study of US policy, and 19 questions GCC leaders answered with no name attached.</p>
+        <p class="mast__dek">Every study here is built by people who have run capability centres, on a database we verify ourselves. The first ranking of the world&rsquo;s largest GCCs, a study of the future of work in GCCs, and 19 questions GCC leaders answered with no name attached.</p>
       </div>
       <div class="figs">
         <div class="fig"><b><span data-stat="world">4,803+</span></b><span>Verified centres</span></div>
@@ -990,18 +990,22 @@ try{
         </div>
 
         <aside class="rail">
-          <div class="soon" id="coming" aria-labelledby="comingH">
-          <div class="soon__h"><i></i><span id="comingH">Coming soon</span></div>
+          <div class="soon" aria-labelledby="liveNowH">
+          <div class="soon__h"><i></i><span id="liveNowH">Live now</span></div>
 
           <div class="soon__i soon__i--policy">
-            <span class="soon__tag">Next study</span>
-            <h3>The Impact of US Policy Changes on GCC Jobs</h3>
-            <p>Visas, the tax treatment of offshore work and procurement rules are all moving at once. Which GCC roles carry the risk, and where demand goes instead.</p>
-            <button class="soon__go" type="button" data-notify="us-policy-2027" data-title="US policy and GCC jobs">
-              Tell me when it publishes
+            <span class="soon__tag">New study</span>
+            <h3>America pulls, AI kills? The future of work in GCCs</h3>
+            <p>Which office jobs are worth keeping, and for whom, when American controls and AI both press on GCCs and outsourcing firms.</p>
+            <a class="soon__go" href="/future-of-work-in-gccs">
+              Read the report
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </button>
+            </a>
           </div>
+          </div>
+
+          <div class="soon" id="coming" aria-labelledby="comingH">
+          <div class="soon__h"><i></i><span id="comingH">Coming soon</span></div>
 
           <div class="soon__i soon__i--annual">
             <span class="soon__tag">Annual report</span>
