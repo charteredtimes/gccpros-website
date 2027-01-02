@@ -5,20 +5,21 @@
   var root = document.querySelector('[data-study]'); if (!root) return;
   var FN = 'https://fufnvnvufmrhrzhcoeil.supabase.co/functions/v1/study-reader', KEY = root.getAttribute('data-study');
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var gate = $('.rd-gate', root), view = $('.rd-view', root), talk = $('.rd-talk'), f = $('.rd-form', root), codeBox = $('.rd-code', root), listEl = $('.rd-list'), say = $('.rd-say', root);
+  var gate = $('.rd-gate', root), view = $('.rd-view', root), talk = $('.rd-talk'), f = $('.rd-form', root), listEl = $('.rd-list'), say = $('.rd-say', root);
   var mem = {}, LS = { get: function (k) { try { var v = localStorage.getItem('gp-read:' + k); return v === null ? (k in mem ? mem[k] : null) : v; } catch (e) { return k in mem ? mem[k] : null; } },
     set: function (k, v) { mem[k] = v; try { localStorage.setItem('gp-read:' + k, v); } catch (e) { /* private window */ } },
     del: function (k) { delete mem[k]; try { localStorage.removeItem('gp-read:' + k); } catch (e) { /* private window */ } } };
-  var TK = KEY + ':t', PK = KEY + ':p', me = null, pending = null, touched = false, returning = false, t0 = 0;
+  var TK = KEY + ':t', me = null, touched = false, t0 = 0;
   var UA = navigator.userAgent || '', inApp = /LinkedInApp|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Twitter|MicroMessenger|Snapchat|; wv\)/i.test(UA) || (/iPhone|iPad|iPod/.test(UA) && /AppleWebKit/.test(UA) && !/Safari\//.test(UA));
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  var TZ = ''; try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* unknown */ }
   function call(a, body, extra) {
-    var h = { }, t = LS.get(TK), u = FN + '?action=' + a + '&study=' + encodeURIComponent(KEY) + (extra || '');
+    var h = { }, t = LS.get(TK), u = FN + '?action=' + a + '&study=' + encodeURIComponent(KEY) + '&forceFunctionRegion=ap-southeast-1' + (extra || '');
     if (t) h['x-reader-token'] = t; if (body) h['content-type'] = 'application/json';
-    return fetch(u, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(Object.assign({ study: KEY }, body)) : undefined, cache: 'no-store', credentials: 'omit' })
+    return fetch(u, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(Object.assign({ study: KEY, tz: TZ }, body)) : undefined, cache: 'no-store', credentials: 'omit' })
       .catch(function () { throw { message: 'We couldn\u2019t connect. Please check your internet and try again.' }; });
   }
-  function ask(a, body) { return call(a, body).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw { error: j.error, field: j.field, message: j.message || 'Something went wrong. Please try again.', status: r.status }; return j; }); }); }
+  function ask(a, body, extra) { return call(a, body, extra).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw { error: j.error, field: j.field, message: j.message || 'Something went wrong. Please try again.', status: r.status }; return j; }); }); }
 
   /* ---- checks as people type, the same as on the server ---- */
   var check = {
@@ -36,38 +37,16 @@
   f.elements.subscribe.addEventListener('change', function () { touched = true; });
   function tell(t, good) { say.textContent = t || ''; say.classList.toggle('good', !!good); }
   function busy(b, on, label) { if (on) { b.dataset.was = b.textContent; b.textContent = label; b.disabled = true; } else { b.disabled = false; if (b.dataset.was) b.textContent = b.dataset.was; } }
-  function setReturning(on) { returning = on; gate.classList.toggle('is-back', on); $('.rd-back', root).textContent = on ? 'New here? Sign up' : 'Signed up before? Use just your email'; tell(''); mark('name', ''); mark('linkedin', ''); }
-  $('.rd-back', root).addEventListener('click', function () { setReturning(!returning); f.elements[returning ? 'email' : 'name'].focus(); });
-  function form() { return { name: returning ? '' : f.elements.name.value, email: f.elements.email.value.trim(), linkedin: returning ? '' : f.elements.linkedin.value, subscribe: f.elements.subscribe.checked, subscribeTouched: touched, returning: returning }; }
-  function showErr(x) { if (x.field && x.field !== 'code' && f.elements[x.field] && !f.hidden) { mark(x.field, x.message); f.elements[x.field].focus(); tell(''); } else tell(x.message); }
+  function form() { return { name: f.elements.name.value, email: f.elements.email.value.trim(), linkedin: f.elements.linkedin.value, website: f.elements.website.value, subscribe: f.elements.subscribe.checked, subscribeTouched: touched }; }
+  function showErr(x) { if (x.field && f.elements[x.field]) { mark(x.field, x.message); f.elements[x.field].focus(); tell(''); } else tell(x.message); }
 
   f.addEventListener('submit', function (e) {
     e.preventDefault(); var bad = null, v = form();
-    (returning ? ['email'] : ['name', 'email', 'linkedin']).forEach(function (n) { var m = check[n](f.elements[n].value); if (/^Did you mean/.test(m) && f.elements[n].dataset.ok === f.elements[n].value) m = ''; if (/^Did you mean/.test(m)) f.elements[n].dataset.ok = f.elements[n].value; mark(n, m); if (m && !bad) bad = n; });
+    ['name', 'email', 'linkedin'].forEach(function (n) { var m = check[n](f.elements[n].value); if (/^Did you mean/.test(m) && f.elements[n].dataset.ok === f.elements[n].value) m = ''; if (/^Did you mean/.test(m)) f.elements[n].dataset.ok = f.elements[n].value; mark(n, m); if (m && !bad) bad = n; });
     if (bad) { f.elements[bad].focus(); return; }
-    var b = $('.rd-go', root);
-    if (pending && pending.need) { pending = Object.assign(pending, { name: v.name, linkedin: v.linkedin, subscribe: v.subscribe, subscribeTouched: v.subscribeTouched }); busy(b, true, 'Opening\u2026'); return verify(pending.code, b); }
-    busy(b, true, 'Sending\u2026'); tell('');
-    ask('start', v).then(function () { pending = Object.assign(v, { at: Date.now() }); LS.set(PK, JSON.stringify(pending)); showCode(true); }, showErr).then(function () { busy(b, false); });
+    var b = $('.rd-go', root); busy(b, true, 'Opening\u2026'); tell('');
+    ask('join', v).then(enter, showErr).then(function () { busy(b, false); });
   });
-  function showCode(focus) {
-    f.hidden = true; codeBox.hidden = false; tell(''); $('.rd-to', root).textContent = pending.email; var i = $('#rd-code'); i.value = ''; $('#rd-e-code').textContent = '';
-    if (focus) i.focus(); var r = $('.rd-again', root); r.disabled = true; clearInterval(showCode.t);
-    showCode.t = setInterval(function () { var s = Math.ceil((pending.at + 46e3 - Date.now()) / 1e3); if (s > 0) r.textContent = 'Send a new code in ' + s + 's'; else { clearInterval(showCode.t); r.disabled = false; r.textContent = 'Send a new code'; } }, 500);
-  }
-  function showForm() { f.hidden = false; codeBox.hidden = true; clearInterval(showCode.t); tell(''); }
-  $('.rd-again', root).addEventListener('click', function () { var r = this; r.disabled = true; ask('start', pending).then(function () { pending.at = Date.now(); LS.set(PK, JSON.stringify(pending)); showCode(true); tell('A new code is on its way.', true); }, function (x) { tell(x.message); r.disabled = false; }); });
-  $('.rd-change', root).addEventListener('click', function () { pending = null; LS.del(PK); showForm(); f.elements.email.focus(); });
-  $('#rd-code').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 6); $('#rd-e-code').textContent = ''; if (this.value.length === 6) verify(this.value, $('.rd-open', root)); });
-  codeBox.addEventListener('submit', function (e) { e.preventDefault(); verify($('#rd-code').value, $('.rd-open', root)); });
-  var checking = false;
-  function verify(code, b) {
-    if (checking) return; checking = true; var was = b.disabled; if (!was) busy(b, true, 'Checking\u2026');
-    ask('verify', Object.assign({}, pending, { code: code })).then(function (j) {
-      if (j.need === 'name') { pending.need = true; pending.code = code; setReturning(false); showForm(); f.elements.email.readOnly = true; $('.rd-go', root).dataset.was = 'Open the report'; tell('That\u2019s your email checked. Just add your name and you\u2019re in.', true); f.elements.name.focus(); return; }
-      enter(j);
-    }, function (x) { if (!codeBox.hidden) { $('#rd-e-code').textContent = x.message; $('#rd-code').select(); } else { if (x.error === 'expired') { pending = null; f.elements.email.readOnly = false; } showErr(x); } }).then(function () { checking = false; busy(b, false); });
-  }
 
   /* ---- Google, through the sign-in the site already has; hidden inside apps that block it ---- */
   var gBtn = $('.rd-google', root), fb = null;
@@ -83,16 +62,16 @@
   var auth = null;
   if (!inApp) { $('.rd-g', root).hidden = false; if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting && !me) { io.disconnect(); firebaseReady().then(function (a) { auth = a; }); } }, { rootMargin: '400px' }); io.observe(gate); } else firebaseReady().then(function (a) { auth = a; }); }
   gBtn.addEventListener('click', function () {
-    var m = check.linkedin(f.elements.linkedin.value); if (m && !returning) { mark('linkedin', m); f.elements.linkedin.focus(); return; }
+    var m = check.linkedin(f.elements.linkedin.value); if (m) { mark('linkedin', m); f.elements.linkedin.focus(); return; }
     if (!auth) { tell('Google is still loading. Please tap again in a second.'); firebaseReady().then(function (a) { auth = a; tell(''); }); return; }
     var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); gBtn.disabled = true; tell('');
     auth.signInWithPopup(p).then(function (r) { return r.user.getIdToken(); }).then(function (t) { var v = form(); tell('Opening\u2026', true); return ask('google', { idToken: t, name: check.name(v.name) ? '' : v.name, linkedin: v.linkedin, subscribe: v.subscribe, subscribeTouched: v.subscribeTouched }); }).then(function (j) { auth.signOut(); enter(j); })
-      .catch(function (x) { if (/popup-closed|cancelled-popup/.test(x.code || '')) tell(''); else tell(x.code ? 'Google sign-in isn\u2019t working in this browser. Please use an emailed code.' : x.message); }).then(function () { gBtn.disabled = false; });
+      .catch(function (x) { if (/popup-closed|cancelled-popup/.test(x.code || '')) tell(''); else tell(x.code ? 'Google sign-in isn\u2019t working in this browser. Please use the form above.' : x.message); }).then(function () { gBtn.disabled = false; });
   });
 
   /* ---- signed in ---- */
-  function enter(j) { LS.set(TK, j.token); LS.del(PK); pending = null; if (t0) root.dataset.seconds = Math.round((Date.now() - t0) / 1e3); tell(''); open(true); }
-  function out(msg) { me = null; LS.del(TK); blobs = {}; view.hidden = true; $('.rd-pages', root).textContent = ''; gate.hidden = false; showForm(); f.elements.email.readOnly = false; talkState(); if (msg) tell(msg); }
+  function enter(j) { LS.set(TK, j.token); if (t0) root.dataset.seconds = Math.round((Date.now() - t0) / 1e3); tell(''); open(true); }
+  function out(msg) { me = null; LS.del(TK); blobs = {}; view.hidden = true; $('.rd-pages', root).textContent = ''; gate.hidden = false; talkState(); if (msg) tell(msg); }
   $('.rd-out', root).addEventListener('click', function () { ask('signout', {}).catch(function () { }).then(function () { out(); gate.scrollIntoView({ block: 'center' }); }); });
   function open(jump) {
     return ask('me').then(function (j) {
@@ -145,9 +124,8 @@
   }
 
   /* ---- start ---- */
-  [].forEach.call(document.querySelectorAll('[data-read]'), function (a) { a.addEventListener('click', function () { var d = a.getAttribute('data-read'); if (me) { var t = [].filter.call(root.querySelectorAll('.rd-tab'), function (x) { return x.textContent === d; })[0]; if (t) t.click(); } else setTimeout(function () { f.hidden || f.elements[returning ? 'email' : 'name'].focus({ preventScroll: true }); }, 500); }); });
-  ask('hello').then(function (j) { if (!touched) f.elements.subscribe.checked = !!j.preticked; }, function () { });
+  [].forEach.call(document.querySelectorAll('[data-read]'), function (a) { a.addEventListener('click', function () { var d = a.getAttribute('data-read'); if (me) { var t = [].filter.call(root.querySelectorAll('.rd-tab'), function (x) { return x.textContent === d; })[0]; if (t) t.click(); } else setTimeout(function () { f.elements.name.focus({ preventScroll: true }); }, 500); }); });
+  ask('hello', null, '&tz=' + encodeURIComponent(TZ)).then(function (j) { if (!touched) f.elements.subscribe.checked = !!j.preticked; }, function () { });
   talkState(); loadComments();
   if (LS.get(TK)) open(false);
-  else { try { var p = JSON.parse(LS.get(PK) || 'null'); if (p && Date.now() - p.at < 6e5) { pending = p; touched = p.subscribeTouched; ['name', 'email', 'linkedin'].forEach(function (n) { f.elements[n].value = p[n] || ''; }); f.elements.subscribe.checked = p.subscribe; if (p.returning) setReturning(true); showCode(false); } } catch (e) { /* ignore */ } }
 })();

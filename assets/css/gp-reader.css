@@ -10,7 +10,7 @@
 .rd-side{padding:clamp(22px,3vw,44px)}
 .rd-side h3{margin:0 0 4px;font-size:24px}
 .rd-fast{margin:0 0 20px;color:var(--brand);font-weight:700}
-.rd-form,.rd-code{display:grid;gap:14px;margin:0}
+.rd-form{display:grid;gap:14px;margin:0}
 .rd .input,.rd-talk textarea{font-size:16px}
 .rd .input.rd-ok{border-color:var(--ok)}
 .rd .input[aria-invalid=true]{border-color:var(--err)}
@@ -27,14 +27,12 @@
 .rd-gnote{font-size:14px;color:var(--muted);margin:10px 0 0;text-align:center}
 .rd-txt{background:none;border:0;padding:10px 4px;font:600 15px var(--sans);color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .rd-txt:disabled{color:var(--muted);text-decoration:none;cursor:default}
-.rd-row{display:flex;flex-wrap:wrap;gap:4px 20px}
+.rd-pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rd-say{margin:12px 0 0;color:var(--err);font-weight:600}
 .rd-say.good{color:var(--ok)}
 .rd-say:empty{display:none}
 .rd-keep{font-size:13.5px;line-height:1.55;color:var(--muted);margin:14px 0 0;border-top:1px solid var(--line);padding-top:14px}
 .rd-keep a{color:var(--brand);text-decoration:underline}
-.rd-gate.is-back .rd-new{display:none}
-#rd-code{font:700 30px var(--mono);letter-spacing:.35em;text-align:center;min-height:68px;padding-left:.5em}
 .rd-view{scroll-margin-top:84px}
 .rd-bar{position:sticky;top:var(--nav-h);z-index:5;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 14px;box-shadow:var(--sh-1)}
 .rd-tabs,.rd-tools{display:flex;gap:6px;align-items:center}
