@@ -503,7 +503,7 @@ function atlasPage() {
         <a class="btn btn--primary btn--magnetic" href="#atlas">Explore the data <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn--ghost" href="/data">Open the full database</a>
       </div>
-      ${statStrip([[fmt(t), 'GCCs in India'], [fmt(D.meta.total_global), 'GCCs worldwide'], [fmt(D.meta.multi_city), 'run multiple cities'], [String(D.cities.length + D.cities_single), 'cities covered']])}
+      ${statStrip([[fmt(t), 'GCCs in India'], [fmt(D.meta.total_global), 'GCCs worldwide'], [fmt(D.meta.multi_city), 'run multiple cities'], [fmt(D.cities.length + D.cities_single), 'cities covered']])}
     </div>
   </section>
 

@@ -51,8 +51,37 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No figures changed."
           else
-            git commit -m "Auto: refresh GCC figures from the database ($(TZ=Asia/Kolkata date +%Y-%m-%d))"
-            git push
+            MSG="Auto: refresh GCC figures from the database ($(TZ=Asia/Kolkata date +%Y-%m-%d))"
+            git commit -m "$MSG"
+            # A bare push fails whenever anyone pushed while this run was building, and this job
+            # runs eight times a day against a branch people push to all day. The failure is
+            # silent in practice: the run goes red, nobody is watching, and the site sits on
+            # stale figures until someone notices the numbers are wrong on the page.
+            #
+            # So retry onto whatever arrived. The figures are generated from the database and
+            # never hand-edited, so the right resolution is always to rebuild rather than to
+            # replay this commit: reset to origin, run refresh again, commit what differs. That
+            # cannot conflict, and it picks up the other push's content at the same time.
+            pushed=false
+            for attempt in 1 2 3 4 5; do
+              if git push; then pushed=true; break; fi
+              echo "Push $attempt was rejected; rebuilding on top of origin/main and retrying."
+              sleep $((attempt * 5))
+              git fetch origin main
+              git reset --hard origin/main
+              node _tools/refresh.js
+              git add -A
+              if git diff --staged --quiet; then
+                echo "Nothing left to publish: the other push already carried these figures."
+                pushed=true
+                break
+              fi
+              git commit -m "$MSG"
+            done
+            if [ "$pushed" != true ]; then
+              echo "::error::Could not publish refreshed figures after five attempts; the site is behind the database."
+              exit 1
+            fi
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 

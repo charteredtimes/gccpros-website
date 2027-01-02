@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <!-- GCCPROs Unified Admin Console · build: admin-unified-2026-05-22-v16-deleted-archive
-     One page for everything, as eight domain cards; click one to switch the
+     One page for everything, as seven domain cards; click one to switch the
      workspace. Single sign-in.
 
      Database (credits + history), Opportunities (jobs / apps / partners /
      referrals / users with smart-merge + Excel), Community (insider + council
-     applications), Book orders, Consulting leads, Event RSVPs, Newsletter, and
-     Research.
+     applications), Book orders, Consulting leads, Event RSVPs, and Research.
 
-     Research covers everything behind /research in one place: profiles,
-     report waiting lists, the comment queue, proposed discussions and the
-     member activity log. It was two cards, "Research Activity" and "Knowledge
-     Hub", until 2 Jan 2027; the hub name was retired on the site itself when
-     that page was merged into /research, and the split meant the people on the
-     page and what they did on it were two places to look.
+     Research holds the whole research audience in one place, as six tabs:
+     profiles, newsletter subscribers, report waiting lists, the comment queue,
+     proposed discussions and the member activity log. It was three cards until
+     2 Jan 2027 - "Research Activity", "Knowledge Hub" and "Newsletter" - which
+     split one readership three ways, under a name the site itself retired when
+     that page was merged into /research.
+
+     Note the tabs keep their original id prefixes, kh-* and nl-*, because only
+     the wrappers moved. pickDomain's array and khTab's pane list must stay in
+     step with the markup: a name in one and not the other throws on a null.
 
      EVERYTHING export auto-prunes 100%-blank columns. -->
 <html lang="en">
@@ -220,20 +223,14 @@ td.actions { white-space:nowrap; }
       <p>Interest captured from the Events page: city, company, designation &amp; topics.</p>
       <div class="pills"><span>City</span><span>Interest</span><span>Topics</span></div>
     </div>
-    <div class="domain-card newsletter" onclick="pickDomain('newsletter')" id="card-newsletter">
-        <div class="icon">&#128231;</div>
-        <h2>Newsletter</h2>
-        <p>GCC Intelligence subscribers from the homepage: name, work email, LinkedIn profile and stated interests.</p>
-        <div class="pills"><span>Name</span><span>LinkedIn</span><span>Interests</span></div>
-      </div>
-      <!-- One card for /research. It was two, "Research Activity" and "Knowledge Hub", which
-           split a single page across two places in this portal: the people who signed up on it
-           sat under a name the site itself retired when the hub was merged into /research. -->
+    <!-- One card for the research audience. It was three: "Research Activity", "Knowledge Hub"
+         and "Newsletter". They split a single readership across three places, under a name the
+         site itself retired when the hub was merged into /research. -->
       <div class="domain-card research" onclick="pickDomain('research')" id="card-research">
       <div class="icon">&#128218;</div>
       <h2>Research</h2>
-      <p>Everything behind /research: quick profiles with LinkedIn, report waiting lists, the comment queue, proposed discussions, and member activity in the gated reports.</p>
-      <div class="pills"><span>Profiles</span><span>Waiting lists</span><span>Moderation</span><span>Activity</span></div>
+      <p>Everyone who reads the research and everything they do: newsletter subscribers, quick profiles with LinkedIn, report waiting lists, the comment queue, proposed discussions, and member activity in the gated reports.</p>
+      <div class="pills"><span>Subscribers</span><span>Profiles</span><span>Waiting lists</span><span>Moderation</span><span>Activity</span></div>
     </div>
   </div>
 
@@ -602,14 +599,6 @@ td.actions { white-space:nowrap; }
     </div>
   </div>
 
-  <div id="domain-newsletter" style="display:none;">
-  <div class="panel-head"><h2>GCC Intelligence subscribers</h2>
-    <div class="panel-actions"><input type="search" id="nl-search" placeholder="Search name, email or LinkedIn" oninput="renderNewsletter()"><button onclick="loadNewsletter(true)">Refresh</button><button onclick="exportNewsletter()">Export CSV</button></div>
-  </div>
-  <div id="nl-stats" class="nl-stats"></div>
-  <div id="nl-box"><p class="loading">Loading&hellip;</p></div>
-</div>
-
 <!-- RESEARCH DOMAIN: /research, everything behind it -->
 <div id="domain-research" class="domain-section" style="display:none;">
   <style>
@@ -629,6 +618,7 @@ td.actions { white-space:nowrap; }
 
   <div class="tabs">
     <button class="tab active" onclick="khTab(event,'people')">Profiles</button>
+    <button class="tab" onclick="khTab(event,'newsletter')">Newsletter</button>
     <button class="tab" onclick="khTab(event,'notify')">Report waiting lists</button>
     <button class="tab" onclick="khTab(event,'queue')">Comment queue</button>
     <button class="tab" onclick="khTab(event,'topics')">Proposed topics</button>
@@ -647,6 +637,18 @@ td.actions { white-space:nowrap; }
     </div>
     <p class="kh-mini">Anyone who made a quick profile to comment. People who signed in with their GCC Database login appear under <b>Database &rarr; User accounts</b>, not here, because that is the same account.</p>
     <div id="kh-people-box"><p class="loading">Loading&hellip;</p></div>
+  </div>
+
+  <!-- The newsletter list. It was its own domain card; it is the same readership as the
+       profiles beside it, so it sits in the same workspace rather than one card along. The
+       ids and functions stay nl-*, since only the wrapper moved. -->
+  <div id="kh-newsletter" class="kh-pane" style="display:none;">
+    <div class="panel-head"><h2>GCC Intelligence subscribers</h2>
+      <div class="panel-actions"><input type="search" id="nl-search" placeholder="Search name, email or LinkedIn" oninput="renderNewsletter()"><button onclick="loadNewsletter(true)">Refresh</button><button onclick="exportNewsletter()">Export CSV</button></div>
+    </div>
+    <p class="kh-mini">People who asked for the GCC Intelligence email from the homepage. Signing up here does not make a profile, so someone can appear on this list and not under Profiles.</p>
+    <div id="nl-stats" class="nl-stats"></div>
+    <div id="nl-box"><p class="loading">Loading&hellip;</p></div>
   </div>
 
   <div id="kh-notify" class="kh-pane" style="display:none;">
@@ -891,7 +893,7 @@ function showGateResult(msg, ok) { const r = document.getElementById('gate-resul
 
 function pickDomain(name) {
   CURRENT_DOMAIN = name;
-  ['database','opportunities','community','book','consult','rsvp','research','newsletter'].forEach(d => {
+  ['database','opportunities','community','book','consult','rsvp','research'].forEach(d => {
     document.getElementById('card-' + d).classList.toggle('active', d === name);
     document.getElementById('domain-' + d).style.display = (d === name) ? '' : 'none';
   });
@@ -899,7 +901,6 @@ function pickDomain(name) {
   if (name === 'book' && !BOOK_ROWS.length) loadBookOrders();
   if (name === 'consult' && !CONSULT_ROWS.length) loadConsultLeads();
   if (name === 'rsvp' && !RSVP_ROWS.length) loadRSVPs();
-  if (name === 'newsletter' && !NL_ROWS.length) loadNewsletter();
   /* Research opens on Profiles, so only that tab's data is fetched here. The activity log is
      the one pane that does not load on open: it is the largest table and the least often
      wanted, so khTab() fetches it the first time the tab is actually clicked. */
@@ -929,21 +930,22 @@ const KH_STUDY_NAMES = {
 };
 
 function khTab(ev, which) {
-  ['people','notify','queue','topics','activity'].forEach(p => {
+  ['people','newsletter','notify','queue','topics','activity'].forEach(p => {
     document.getElementById('kh-' + p).style.display = (p === which) ? '' : 'none';
   });
   [].forEach.call(ev.target.parentNode.querySelectorAll('.tab'), b => b.classList.remove('active'));
   ev.target.classList.add('active');
-  /* The profile and waiting-list panes are already in memory from khLoad(); these three fetch
-     their own. Activity is fetched once, on the first visit to the tab, rather than on every
-     click: it is the biggest of the tables and re-pulling it on each tab change is wasteful. */
+  /* The profile and waiting-list panes are already in memory from khLoad(); these fetch their
+     own, each once, on the first visit to the tab rather than on every click. Activity and the
+     newsletter are the two biggest tables, so re-pulling them on each tab change is wasteful. */
   if (which === 'queue') khLoadQueue();
   if (which === 'topics') khLoadTopics();
   if (which === 'activity' && !RESEARCH_ROWS.length) loadResearch();
-  /* The stat strip describes the people on the page, not the activity log, so it would read as
-     a caption on the wrong table. */
+  if (which === 'newsletter' && !NL_ROWS.length) loadNewsletter();
+  /* The stat strip describes the profiles, and both of these panes carry their own figures or
+     none, so it would caption the wrong table. */
   const st = document.getElementById('kh-stats');
-  if (st) st.style.display = (which === 'activity') ? 'none' : '';
+  if (st) st.style.display = (which === 'activity' || which === 'newsletter') ? 'none' : '';
 }
 
 async function khPost(action, extra) {
@@ -3612,7 +3614,10 @@ function exportNewsletter(){
 .nl-table td{padding:11px 12px;border-bottom:1px solid #EDF1F6;vertical-align:top}
 .nl-table a{color:#27477D}
 .nl-table tr:hover td{background:#F4F1EC}
-#domain-newsletter .tablewrap{overflow-x:auto}
+/* The newsletter table moved into the Research workspace, so this is scoped to its pane now.
+   Left on #domain-newsletter it matched nothing, and the widest column would have pushed the
+   page sideways instead of scrolling inside the table. */
+#kh-newsletter .tablewrap{overflow-x:auto}
 </style>
 </body>
 </html>
