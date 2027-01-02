@@ -311,7 +311,10 @@ a.globe-chip:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
         <a class="stat" href="/data" aria-label="Open the GCC database: every verified Global Capability Centre"><div class="stat__num"><span data-stat="world">4,803+</span></div><div class="stat__label">Verified Global Capability Centres</div></a>
         <a class="stat" href="/data" aria-label="Open the GCC database and browse by country"><div class="stat__num"><span data-stat="countries">63+</span></div><div class="stat__label">Countries covered</div></a>
         <a class="stat" href="/consult#expert-search" aria-label="Browse the GCCPROs practitioner expert network"><div class="stat__num" data-count="124">124<span class="u">+</span></div><div class="stat__label">Practitioner experts onboarded</div></a>
-        <a class="stat" href="/event#story" aria-label="Read the recap of the Pune GCC Leadership Summit"><div class="stat__num" data-count="100">100<span class="u">+</span></div><div class="stat__label">GCC leaders at our Pune summit, with the Hon&rsquo;ble Chief Minister &amp; Industry Minister</div></a>
+        <!-- A live slot like the first two, not a data-count: the India total moves with the
+               database, so it is read from site-stats rather than typed and animated. The summit
+               card this replaced was a fixed 100+, and that story is still told on /event. -->
+          <a class="stat" href="/gcc-india-atlas" aria-label="Open the GCC India Atlas: capability centres by city, industry and maturity"><div class="stat__num"><span data-stat="india">2,538+</span></div><div class="stat__label">GCCs in India</div></a>
       </div>
     </div>
   </section>

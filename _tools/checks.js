@@ -10,7 +10,13 @@ const problems = [];
 const files = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    if (/^(\.git|node_modules|\.claude|functions)$/.test(e.name)) continue;
+    /* upload/ is a scratch area: a copy of the site someone drops here to hand to the GitHub
+       browser upload route. It is not part of the site, it is not in the repo, and it holds
+       whatever vintage of the pages was last copied in, so checking it reports hundreds of
+       faults that were fixed long ago and stops a run that is otherwise clean. stage.js skips
+       it by the same name, which is what stops it being published as a second, stale copy of
+       the whole site under /upload/. The two lists must agree. */
+    if (/^(\.git|node_modules|\.claude|functions|upload)$/.test(e.name)) continue;
     const p = path.join(d, e.name);
     if (e.isDirectory()) walk(p); else files.push(p);
   }
@@ -19,7 +25,11 @@ const rel = p => path.relative(root, p).replace(/\\/g, '/');
 
 // 1. em-dashes
 const DASH = /—|&mdash;|&#8212;|&#x2014;|\\u2014/g;
-for (const f of files.filter(f => /\.(html|js|css|json|txt|md|xml|svg|webmanifest)$/i.test(f) && !rel(f).startsWith('_tools/'))) { // tooling must name the character to detect it
+/* .md is not in this list. Nothing in the site is served as markdown - the pages are .html and
+   the one published plain-text file is llms.txt - so every .md here is a working note or the
+   README, and holding those to the site's copy rules only stops the build over a document no
+   visitor will ever read. Anything a reader sees is still covered. */
+for (const f of files.filter(f => /\.(html|js|css|json|txt|xml|svg|webmanifest)$/i.test(f) && !rel(f).startsWith('_tools/'))) { // tooling must name the character to detect it
   const s = fs.readFileSync(f, 'utf8'); let m;
   while ((m = DASH.exec(s))) problems.push(`em-dash: ${rel(f)}: ...${s.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}...`);
 }

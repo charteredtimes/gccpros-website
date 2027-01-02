@@ -1,3 +1,18 @@
 # Local editor and preview config, not part of the site
 .claude/
 node_modules/
+
+# Working files that get dropped into the site folder but are not the site.
+#
+# upload/ is a scratch copy of the pages, staged by hand for the GitHub browser upload route.
+# Left untracked it is one `git add -A` away from publishing a second, stale copy of every
+# page under /upload/: live, crawlable, and duplicating the real pages to Google.
+#
+# gccpros-offsite-pack.md is an internal backlink and outreach audit. Nothing in the site
+# links to it, but GitHub Pages serves any file in the root, so it would have been readable
+# by anyone who guessed the name.
+#
+# Both arrived on 2 Jan 2027. _tools/checks.js and _work/stage.js skip upload/ by name as
+# well; if that name ever changes, change it in all three places.
+/upload/
+/gccpros-offsite-pack.md
